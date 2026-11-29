@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import re
 from pathlib import Path
+from unittest.mock import AsyncMock, patch
 
 from sts2_harness.client.models import NativeCategory
 from sts2_harness.entry_materials import MaterialContext
-from sts2_harness.knowledge import MaterialRole, SkillRead
+from sts2_harness.knowledge import MaterialRole, SkillRead, SubjectId
 
 from sts2_short_guides import SOURCES, entry_materials
+from sts2_short_guides.entry import main as cli_main
 
 DOCS_DIR = Path(__file__).resolve().parent.parent / "src" / "sts2_short_guides" / "docs"
 
@@ -156,3 +159,49 @@ def test_documents_read_clean_and_within_budget() -> None:
 
     total_bytes = asyncio.run(_check())
     assert total_bytes <= MAX_PACK_BYTES, f"Pack too large: {total_bytes} bytes"
+
+
+def test_lookup_delivery_and_cli_forwarding() -> None:
+    async def _check_lookup() -> None:
+        docs = entry_materials().documents(MaterialContext(ascension=10, minimal=True))
+        orobas = await docs.lookup(
+            (SubjectId(category=NativeCategory.EVENT, definition_id="EVENT.OROBAS"),)
+        )
+        assert [item.id for item in orobas if MaterialRole.RUN in item.auto_roles] == [
+            "guides/ancient/orobas"
+        ]
+
+        fool_deck = await docs.lookup(
+            (
+                SubjectId(category=NativeCategory.CHARACTER, definition_id="CHARACTER.FOOL"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.BLOSSOM_SHOT"),
+            )
+        )
+        assert {item.id for item in fool_deck if MaterialRole.DECK in item.auto_roles} == {
+            "guides/character/fool",
+            "guides/card/blossom-shot",
+        }
+
+        combat_docs = await docs.lookup(
+            (
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.SHROUD"),
+                SubjectId(
+                    category=NativeCategory.ENCOUNTER,
+                    definition_id="ENCOUNTER.AEONGLASS_BOSS",
+                ),
+            )
+        )
+        assert [item.id for item in combat_docs if MaterialRole.COMBAT in item.auto_roles] == [
+            "guides/boss/aeonglass"
+        ]
+
+    asyncio.run(_check_lookup())
+
+    with (
+        patch.dict(os.environ, {"LLM_AUTH": "none", "LLM_MODEL": "offline-test"}, clear=True),
+        patch("sts2_harness.cli._start", new_callable=AsyncMock) as mock_start,
+    ):
+        rc = cli_main(["start", "--env-file", "/__no_env__", "--minimal"])
+        assert rc == 0
+        assert mock_start.await_args is not None
+        assert mock_start.await_args.args[3].settings.entry_documents_enabled is True

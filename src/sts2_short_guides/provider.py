@@ -1020,7 +1020,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/infested-prisms",
         "ENCOUNTER.INFESTED_PRISMS_ELITE",
-        '`MONSTER.INFESTED_PRISM` (171 HP, A8+) starts with 3...',
+        '`MONSTER.INFESTED_PRISM` (171 HP, A8+) never blocks and opens with 3...',
         "elite-infested-prisms.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.INFESTED_PRISMS_ELITE",

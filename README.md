@@ -33,7 +33,16 @@ This extension provides curated short entries (`EntryMaterials`) covering all 6 
 
 ## Running with the guides
 
-Headless run (recommended A10 configuration):
+Attached user or external-launcher run (Windows, Linux, and macOS — against an already-running Mod-enabled game):
+
+```bash
+uv run sts2-short-guides start \
+  --env-file ../slay-the-spire-2-harness/.env \
+  --minimal \
+  --mod-url http://127.0.0.1:8080
+```
+
+Isolated headless run (note: `sts2-harness headless` is currently macOS-only; on Linux or Windows, launch the Mod-enabled game externally and use `sts2-short-guides start --mod-url ...` above):
 
 ```bash
 uv run sts2-short-guides headless \
@@ -51,11 +60,7 @@ uv run sts2-short-guides headless \
   --output "<output-dir>"
 ```
 
-Attached user run (against an already-running Mod-enabled game):
-
-```bash
-uv run sts2-short-guides --env-file ../slay-the-spire-2-harness/.env --minimal
-```
+Note on packaging: `pyproject.toml` references `../slay-the-spire-2-harness` as an editable sibling dependency for local checkouts. If installing from a built wheel, make sure `sts2-harness` is also installed or resolvable in the target environment.
 
 ## Development checks
 
