@@ -1,0 +1,1 @@
+`CARD.ECHO_FORM` (3E Rare Power, `Ethereal`; upgrade removes `Ethereal`): doubles your first card each turn. Cornerstone scaling engine—doubling `CARD.GLACIER`, `CARD.DEFRAGMENT`, `CARD.COOLANT`, or `CARD.THUNDER` carries long Act 2/3 Boss fights once deployed. Priority upgrade off `Ethereal`; lead turns cleanly.

@@ -1,0 +1,1 @@
+`CARD.BREAKTHROUGH` (1 Energy Attack): lose 1 unblockable HP and deal 9 (13 upgraded) damage to all enemies. Weak Act 1 AoE trap—9 damage rarely ends multi-enemy fights cleanly while steadily taxing HP every deck cycle, and it falls off completely by Act 2. Skip unless early Act 1 lacks AoE or you already scale `CARD.RUPTURE`.

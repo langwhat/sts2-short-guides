@@ -1,0 +1,1 @@
+`CARD.CAPTURE_SPIRIT` (1E Skill): low-tempo trap that spends 1E for tiny immediate damage and inserts `CARD.SOUL` cards at random positions in your draw pile, diluting pre-reshuffle draws; playing those Souls also feeds `ENCOUNTER.AEONGLASS_BOSS`. Take only with surplus energy plus Exhaust payoffs.

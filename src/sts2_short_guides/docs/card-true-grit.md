@@ -1,0 +1,1 @@
+`CARD.TRUE_GRIT` (1 Energy Skill): gains 7 (9 upgraded) Block and Exhausts 1 random card in hand (upgrade lets you choose). Random Exhaust risks burning key Powers or attacks for low Block; even upgraded, prefer stronger defense unless you already run `CARD.FEEL_NO_PAIN`, `CARD.DARK_EMBRACE`, or heavy Status bloat.

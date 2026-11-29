@@ -1,0 +1,1 @@
+`RELIC.SWORD_OF_STONE` transforms into `RELIC.SWORD_OF_JADE` (+3 Strength at the start of every combat) after you defeat 5 Elites. Route aggressively into Elites across Acts 1-2 whenever your HP and potions allow so the Strength unlocks before late-game Bosses; stop forcing risky Elites if 5 are no longer reachable.

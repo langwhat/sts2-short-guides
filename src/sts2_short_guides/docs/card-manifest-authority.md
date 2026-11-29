@@ -1,0 +1,1 @@
+`CARD.MANIFEST_AUTHORITY` (1E Skill): 7 (8+) Block and adds 1 random Colorless card to hand (Upgraded if `CARD.MANIFEST_AUTHORITY` is upgraded). Core value engine all run: blocks while fueling `CARD.PILLAR_OF_CREATION` and `CARD.MAKE_IT_SO`. High-priority upgrade because upgrading every generated card scales far beyond +1 Block.

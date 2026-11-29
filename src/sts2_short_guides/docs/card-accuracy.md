@@ -1,0 +1,1 @@
+`CARD.ACCURACY` (1 Energy Power): grants 4 (6 upgraded) `POWER.ACCURACY_POWER` (+4/+6 damage to `CARD.SHIV`s). Speculative trap: blank alone, and `CARD.BLADE_DANCE` exhausts in STS2, making sustained Shiv output rarer than Poison scaling. Only draft after holding multiple Shiv generators (`CARD.INFINITE_BLADES`, `CARD.BLADE_DANCE`).

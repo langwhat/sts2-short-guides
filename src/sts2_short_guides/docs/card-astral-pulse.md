@@ -1,0 +1,1 @@
+`CARD.ASTRAL_PULSE` (0E, 3-Star Attack): deals 6x2 (8x2+) AoE damage. Expensive 3-Star drain that competes directly with `CARD.GAMMA_BLAST` and `CARD.MANIFEST_AUTHORITY` while giving zero utility or defense. Skip unless early Act 1 lacks AoE with abundant Star generation or Strength.

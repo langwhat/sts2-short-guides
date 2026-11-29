@@ -1,0 +1,1 @@
+`RELIC.RUNIC_PYRAMID` prevents your hand from discarding at end of turn. Prioritize energy generation, 0-cost cards, Exhaust/Discard outlets, and timing-dependent combos while removing dead Strikes/Defends. Avoid Curse or Status generators that cause hand-lock, especially on `CHARACTER.REGENT` and `CHARACTER.NECROBINDER`.

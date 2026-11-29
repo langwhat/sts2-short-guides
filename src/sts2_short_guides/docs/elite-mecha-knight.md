@@ -1,0 +1,1 @@
+`MONSTER.MECHA_KNIGHT` (320 HP, A8+) starts with 3 `POWER.ARTIFACT_POWER`, opens with 30 then loops `12 + 4 CARD.BURN (hand) -> 15 Block + 5 Str -> 40 Cleave` (A9+). Pre-fight: carry cheap debuffs if relying on Weak/Vulnerable through 3 Artifact, block/draw through 4 Burns, and scaling before Strength snowballs.

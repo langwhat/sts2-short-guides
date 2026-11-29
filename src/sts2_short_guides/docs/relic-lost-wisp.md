@@ -1,0 +1,1 @@
+`RELIC.LOST_WISP` deals 8 unpowered damage to all enemies whenever you play a Power card. Value cheap, draw-positive, or repeatable Powers higher as built-in AoE clear for multi-enemy fights and swarms; avoid adding slow, low-impact Powers solely for 8 damage if they hurt early-turn tempo.

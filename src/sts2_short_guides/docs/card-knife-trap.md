@@ -1,0 +1,1 @@
+`CARD.KNIFE_TRAP` (2E Rare Skill): replays each Shiv in your Exhaust pile at target (or all enemies with `CARD.FAN_OF_KNIVES`), with upgrade upgrading eligible Shivs first (4 -> 6 base). Dead in early acts without heavy Shiv generation; only worth taking once your deck already produces many exhausted Shivs.

@@ -1,0 +1,1 @@
+`CARD.NO_ESCAPE` (1E Skill): applies 10 (15+) `POWER.DOOM_POWER` plus 5 per full 10 existing Doom on the target. Core single-target boss/elite closer that compounds Doom from `CARD.DEATHBRINGER`, `CARD.COUNTDOWN`, or `CARD.NEGATIVE_PULSE` while triggering `POWER.SHROUD_POWER` and `CARD.DEATHS_DOOR`. Upgrade (+5 base) shines in Acts 1-2.

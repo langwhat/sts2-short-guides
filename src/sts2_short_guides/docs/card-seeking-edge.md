@@ -1,0 +1,1 @@
+`CARD.SEEKING_EDGE` (1E Power): slow Forge trap; 1E buys small immediate Forge and still requires playing `CARD.SOVEREIGN_BLADE` (2E base, 1E upgraded, before discounts) to clear multi-enemy fights. Skip; Regent's Star, Colorless, and Skill engines handle AoE fights without Forge setup.

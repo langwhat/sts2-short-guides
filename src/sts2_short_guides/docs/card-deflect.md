@@ -1,0 +1,1 @@
+`CARD.DEFLECT` (0 Energy Skill): gains 4 (7 upgraded) Block. Dependable 0-cost defensive glue that pairs with `CARD.FOOTWORK` (`POWER.DEXTERITY_POWER`) and `RELIC.RING_OF_THE_SNAKE`, freeing Energy for 2-cost setup cards. Strong +3 Block upgrade; avoid over-spamming low-impact copies into `ENCOUNTER.AEONGLASS_BOSS`.

@@ -1,0 +1,1 @@
+`CARD.SWORD_SAGE` (2E -> 1E+ Power): adds +1 Replay to existing and future `CARD.SOVEREIGN_BLADE` cards, but payoff still requires playing a Blade and burns 2E with no defense on the setup turn. Too slow in Acts 1-2; narrow Act 3 exception only with a heavily Forged `CARD.SOVEREIGN_BLADE` and safe setup turns.

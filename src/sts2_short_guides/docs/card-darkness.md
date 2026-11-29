@@ -1,0 +1,1 @@
+`CARD.DARKNESS` (1E Skill): channels 1 Dark Orb and triggers all Dark passives once (twice upgraded), starting the new Orb at 12 (18+) stored damage at 0 Focus. Still a slow trap: Evoke hits the lowest-current-HP hittable enemy (wasted on minions) and disrupts `CARD.THUNDER`/`CARD.CHILL` loops. Only pick with `CARD.LOOP`/`CARD.MULTI_CAST`.

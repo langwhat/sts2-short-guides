@@ -1,0 +1,1 @@
+`CARD.QUIVER` (1E Uncommon Power; upgrade adds `Innate`): immediately adds +1 Arrow slot. Relieves Fool's 1-Arrow bottleneck so you can fire multiple Shoot cards per turn, keep an Arrow held for `CARD.CHO_FIRM` while an enemy is impaled, and trigger `CARD.EXPLOSIVE_ARROWS` more often.

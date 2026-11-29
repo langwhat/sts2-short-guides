@@ -1,0 +1,1 @@
+`RELIC.VELVET_CHOKER`: viable on Silent/Necrobinder, cripples Defect/Regent spam. Grants +1 Max Energy and blocks new plays once 6 plays have started that turn (including auto-plays; an in-progress replay sequence finishes). Draft high-impact 2-3 cost cards, Powers, and X-cost sinks; skip 0-cost spam and draw chains.

@@ -1,0 +1,1 @@
+`CARD.EXPLOSIVE_ARROWS` (1E Uncommon Power): deals 8 (11+) unpowered AoE damage to all hittable enemies whenever your Arrow impales (`POWER.EXPLOSIVE_ARROWS_POWER`). Strong AoE and multi-enemy answer that snowballs with `CARD.QUIVER` and fast Arrow retrieval.

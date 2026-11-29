@@ -1,0 +1,1 @@
+`CARD.BLOOD_WALL` (2E Skill): lose 2 unblockable HP for 16 (20+) Block. Poor rate for 2E that taxes net HP (cutting into `RELIC.BURNING_BLOOD` recovery) and stalls offense. Skip normally; only justifiable as a late Block patch when you already own `CARD.RUPTURE` or surplus healing.

@@ -1,0 +1,1 @@
+`CARD.STORM` (1E Power): after each subsequent Power play, channels 1 Lightning per pre-existing `POWER.STORM_POWER` stack (1 stack base, 2 upgraded; does not trigger itself). Turns Power-heavy decks (`CARD.COOLANT`, `CARD.THUNDER`, `CARD.ECHO_FORM`, `CARD.CAPACITOR`) into relentless Evokes; skip in Power-light decks.

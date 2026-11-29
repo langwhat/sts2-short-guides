@@ -1,0 +1,1 @@
+`MONSTER.SOUL_NEXUS` (254 HP, A8+) fires non-repeating heavy attacks including a 4-hit barrage and a Vulnerable+Weak Drain. Pre-fight: ensure reliable mitigation against a Vulnerable 4-hit turn and fast single-target damage.

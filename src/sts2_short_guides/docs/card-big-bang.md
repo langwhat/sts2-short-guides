@@ -1,0 +1,1 @@
+`CARD.BIG_BANG` (0E Exhaust): pure zero-cost tempo accelerator across all acts. Its Star helps fund 3-Star plays (`CARD.GAMMA_BLAST`), counts toward `CARD.MAKE_IT_SO`, Forges 5 (creating a Retain `CARD.SOVEREIGN_BLADE` if you have no unexhausted Blade), and exits the deck cleanly. Upgrade adds Innate for consistent turn-1 setup.

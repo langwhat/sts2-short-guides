@@ -1,0 +1,1 @@
+`CARD.NOXIOUS_FUMES` (1E Power): applies 2 (3+) `POWER.POISON_POWER` to all hittable enemies at your turn start. All-act scaling staple: strips `POWER.ARTIFACT_POWER`, clears multi-enemy and long boss fights with minimal plays, and keeps `CARD.BUBBLE_BUBBLE`, `CARD.ACCELERANT`, and `CARD.MIRAGE` live.

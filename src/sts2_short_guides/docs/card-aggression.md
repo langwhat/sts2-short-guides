@@ -1,0 +1,1 @@
+`CARD.AGGRESSION` (1E Power; upgrade adds `Innate`): starting next turn, returns up to 1 random Attack per stack from Discard before draw and upgrades it for combat. Strong from Act 1 onward for free value and recurring `CARD.UPPERCUT` or `CARD.FIGHT_ME`; `Innate` deploys it on Turn 1 so Turn 1 Attacks are already recurrable.

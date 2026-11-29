@@ -1,0 +1,1 @@
+`CARD.SPLASH` (1E Rare Colorless Skill; no `Exhaust`): optionally pick 1 of 3 distinct unlocked Attacks (excluding your own pool when another is unlocked; upgraded if `CARD.SPLASH` is upgraded) at 0 fixed Energy until first play or turn end (X costs spend normally). Repeatable early frontload, but adds off-class deck bloat on reshuffle; avoid overpaying late.

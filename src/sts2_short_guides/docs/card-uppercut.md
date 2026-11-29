@@ -1,0 +1,1 @@
+`CARD.UPPERCUT` (2E Attack): compresses frontload, `POWER.WEAK_POWER`, and `POWER.VULNERABLE_POWER` into one card, enabling `CARD.COLOSSUS`. Attempts Weak then Vulnerable, stripping up to two `POWER.ARTIFACT_POWER` stacks (against one stack, Weak strips it so Vulnerable lands). Priority upgrade to 2 turns; strong all run.

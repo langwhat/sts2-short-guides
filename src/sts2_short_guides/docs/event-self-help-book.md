@@ -1,0 +1,1 @@
+In `EVENT.SELF_HELP_BOOK`, default to `READ_ENTIRE_BOOK` (enchant an eligible unenchanted Power with Swift 2, drawing 2 cards when it first resolves) whenever a core Power qualifies. Eliminating Power setup tempo loss dwarfs +2 Attack damage.

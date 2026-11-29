@@ -1,0 +1,1 @@
+`CARD.ROYAL_GAMBLE` (0E, 5-Star Exhaust): unreliable in Acts 1-2 because 5 Stars cannot fire off `RELIC.DIVINE_RIGHT`'s 3 starting Stars without prior Star generation (such as `CARD.VENERATE`), risking early bricks. Narrow Act 3 exception only in Star-flood decks with expensive Star finishers.

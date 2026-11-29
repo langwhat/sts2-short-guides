@@ -1,0 +1,1 @@
+`CARD.DEMON_FORM` (3E Power): supplies +3 (+4+) `POWER.STRENGTH_POWER` each turn start, giving reliable Act 2/3 Boss scaling once deployed and supercharging multi-hit Attacks. Costs a heavy setup turn, so pair with `CARD.STONE_ARMOR`, Weak, or extra Energy; rarely needs upgrade over tempo cards.

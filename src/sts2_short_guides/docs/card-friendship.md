@@ -1,0 +1,1 @@
+`CARD.FRIENDSHIP` (1E Power): -2 (-1+) `POWER.STRENGTH_POWER` and +1 max Energy per turn (`POWER.FRIENDSHIP_POWER`). Near-free energy scaling because `POWER.DOOM_POWER`, `POWER.SLEIGHT_OF_FLESH_POWER`, and Osty attacks ignore your Strength loss. Powers `CARD.DEATHBRINGER` and `CARD.DEMESNE`; low upgrade priority outside attack decks.

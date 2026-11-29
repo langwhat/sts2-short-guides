@@ -1,0 +1,1 @@
+`CARD.NEGATIVE_PULSE` (1E Skill): 5 (6+) Block and 7 (11+) `POWER.DOOM_POWER` to All Enemies. Workhorse 1E glue card: defends while priming `CARD.DEATHS_DOOR` on the same turn and multi-triggering `POWER.SHROUD_POWER` and `POWER.SLEIGHT_OF_FLESH_POWER` in multi-enemy fights. Upgrade (+4 AoE Doom, +1 Block) delivers strong Act 1 tempo.

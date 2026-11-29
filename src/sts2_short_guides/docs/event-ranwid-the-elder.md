@@ -1,0 +1,1 @@
+In `EVENT.RANWID_THE_ELDER`, prefer trading a Potion (or 100g) for +1 net Relic over sacrificing an existing Relic for 2 random relics. Only take the Relic trade when the offered relic is genuinely useless to your deck.

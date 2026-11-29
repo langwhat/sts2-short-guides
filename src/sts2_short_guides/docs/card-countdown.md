@@ -1,0 +1,1 @@
+`CARD.COUNTDOWN` (1E Power): key Acts 1-2 engine. Before normal card play, it attempts to apply 6 (9+) `POWER.DOOM_POWER` to one random hittable enemy; when it lands (not stripped by `POWER.ARTIFACT_POWER`), it triggers `POWER.SHROUD_POWER` and `POWER.SLEIGHT_OF_FLESH_POWER` and primes `CARD.DEATHS_DOOR`. Strong upgrade for boss clocks.

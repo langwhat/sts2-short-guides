@@ -1,0 +1,1 @@
+`CARD.ACCELERANT` (1E Power): makes enemy `POWER.POISON_POWER` tick up to `1 + stacks` times at enemy turn start (each tick decrements Poison by 1, so 7 Poison deals 7+6=13 with 1 stack or 7+6+5=18 with 2). Greatly speeds boss clocks; pair with `CARD.NOXIOUS_FUMES` or `CARD.BUBBLE_BUBBLE` to replenish stacks.

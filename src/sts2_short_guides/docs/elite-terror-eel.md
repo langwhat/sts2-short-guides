@@ -1,0 +1,1 @@
+`MONSTER.TERROR_EEL` (150 HP, A8+) alternates 18 and `4x3` (A9+; +6 `POWER.VIGOR_POWER` at all Ascensions). At A8+, an unblocked hit leaving it at <=75 HP triggers `POWER.SHRIEK_POWER`: 1 stunned turn, then Terror applies 99 `POWER.VULNERABLE_POWER` (2 non-attacking turns total). Pre-fight: verify early burst to 75 HP plus block or lethal reach under heavy Vulnerable.

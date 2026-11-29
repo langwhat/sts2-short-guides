@@ -1,0 +1,1 @@
+`MONSTER.INFESTED_PRISM` (171 HP, A8+) starts with 3 `POWER.VITAL_SPARK_POWER` (A9+; applying `POWER.TAINTED_POWER` when taking unblocked damage) and never blocks: A9+ loops `17 -> 17 -> 6x3 -> 10 + 1 POWER.VULNERABLE_POWER + 3 POWER.VITAL_SPARK_POWER`. Pre-fight: bring steady damage and Block/Weak for the `6x3` and Vulnerable window.

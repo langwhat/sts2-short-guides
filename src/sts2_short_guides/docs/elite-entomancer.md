@@ -1,0 +1,1 @@
+`MONSTER.ENTOMANCER` (165 HP, A8+) shuffles `POWER.PERSONAL_HIVE_POWER` `CARD.DAZED` on every attack hit (even blocked) while scaling Hive and Strength. Pre-fight: favor heavy single-hit or non-attack damage over spam multi-hits, plus draw/exhaust against Dazed locks.

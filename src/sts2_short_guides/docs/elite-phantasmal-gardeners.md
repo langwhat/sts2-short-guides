@@ -1,0 +1,1 @@
+Four `MONSTER.PHANTASMAL_GARDENER` (27-32 HP, A8+) stagger attacks and +3 Strength buffs; `POWER.SKITTISH_POWER` grants each gardener 7 Block (A8+) once per turn after a card attack whose first hit against that gardener deals unblocked HP damage. Pre-fight: pack AoE or big single hits instead of tiny pings.

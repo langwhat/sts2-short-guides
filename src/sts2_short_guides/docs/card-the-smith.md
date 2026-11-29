@@ -1,0 +1,1 @@
+`CARD.THE_SMITH` (1E, 4-Star Skill): slow Forge trap with zero immediate damage or block. Cannot fire off `RELIC.DIVINE_RIGHT`'s 3 starting Stars alone, drains both energy and Stars, and still requires playing `CARD.SOVEREIGN_BLADE` (2E base, 1E upgraded, before discounts). Skip across all acts unless swimming in surplus Stars and block.

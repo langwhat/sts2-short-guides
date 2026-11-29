@@ -1,0 +1,1 @@
+`CARD.MIRAGE` (1 Energy Skill, `Exhaust`; upgrade removes `Exhaust`): gains Block equal to total `POWER.POISON_POWER` on living enemies (affected by Dexterity/Frail). Turns `CARD.NOXIOUS_FUMES` or `CARD.BUBBLE_BUBBLE` into huge Act 2/3 boss defense for 1 Energy. Skip without Poison; upgrade makes it a repeatable engine.

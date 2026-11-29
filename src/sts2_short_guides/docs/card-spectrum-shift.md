@@ -1,0 +1,1 @@
+`CARD.SPECTRUM_SHIFT` (2E -> 1E+ Power): premier scaling engine with `CARD.PILLAR_OF_CREATION` and `CARD.MAKE_IT_SO`; upgrade early for 1E deployment. Its turn-start Colorless card is added to hand before your opening draw for the turn, so avoid pairing with `RELIC.RUNIC_PYRAMID` (hand-cap risk).

@@ -1,0 +1,1 @@
+In `EVENT.THIS_OR_THAT`, default to `ORNATE` (full Relic plus unplayable Ethereal `CARD.CLUMSY`, which exhausts if left in hand at turn end) over `PLAIN` (-6 unblockable HP for 41-68g). A permanent Relic far outweighs an Ethereal curse.

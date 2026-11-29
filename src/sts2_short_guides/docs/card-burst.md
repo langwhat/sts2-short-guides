@@ -1,0 +1,1 @@
+`CARD.BURST` (1E Rare Skill): doubles your next 1 (2+) Skills this turn, expiring at turn end. High-variance brick in Acts 1-2 without extra Energy or Retain (`CARD.WELL_LAID_PLANS`, `CARD.SNAKEBITE`). Save for late runs with surplus Energy and high-impact Skills (`CARD.MIRAGE`, `CARD.BUBBLE_BUBBLE`).

@@ -1,0 +1,1 @@
+`CARD.SECOND_WIND` (1 Energy Skill): Exhausts all non-Attack cards in hand, gaining 5 (7 upgraded) Block per card exhausted. Awkward trap without Status generators or `CARD.FEEL_NO_PAIN`/`CARD.DARK_EMBRACE`, often forcing you to burn key Powers and Skills. Narrow late-Act 2/3 pick only for Status-heavy fights or existing Exhaust engines.

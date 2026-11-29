@@ -1,0 +1,1 @@
+`CARD.DEATHBRINGER` (2E Skill): premier AoE `POWER.DOOM_POWER` clock and Weak mitigation across all acts. Triggers `POWER.SHROUD_POWER` for each Doom that lands and can trigger `POWER.SLEIGHT_OF_FLESH_POWER` for both Doom and Weak on enemies not protected by `POWER.ARTIFACT_POWER`. High-value upgrade (+5 AoE Doom).

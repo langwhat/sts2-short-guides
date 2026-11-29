@@ -1,0 +1,1 @@
+`CARD.CHO_FIRM` (1E Common Cho Skill): gains 5 (7+) Block once, or twice (10/14+ base, scaling 2x with `POWER.DEXTERITY_POWER`) while you hold an Arrow. Core Fool defense anchor and Cho melody trigger—play before firing your last Arrow.

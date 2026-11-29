@@ -1,0 +1,1 @@
+`CARD.REAP` (3E Retain Attack): clunky attack that spends your full starting 3E budget at base cost for pure single-target damage with no block or `POWER.DOOM_POWER`, occupies a hand slot on unsafe turns, and loses value under `CARD.FRIENDSHIP`'s Strength penalty. Skip unless early Act 1 lacks Doom or Osty damage before elites.

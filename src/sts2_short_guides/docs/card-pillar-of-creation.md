@@ -1,0 +1,1 @@
+`CARD.PILLAR_OF_CREATION` (1E Power): core passive unpowered Block (2/3+ per generated card) in `CARD.MANIFEST_AUTHORITY` or `CARD.SPECTRUM_SHIFT` shells. Forge only triggers it when creating a new `CARD.SOVEREIGN_BLADE` (when no non-duplicate unexhausted Blade exists). Strong upgrade once generators are online; slower bare in early Act 1.

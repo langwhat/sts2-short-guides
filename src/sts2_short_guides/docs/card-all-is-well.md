@@ -1,0 +1,1 @@
+`CARD.ALL_IS_WELL` (1E Uncommon Power): gains 4 (6+) unpowered Block whenever you generate `CARD.SADNESS` (`POWER.ALL_IS_WELL_POWER`). Narrow payoff that does nothing without reliable `CARD.SADNESS` generation; never draft speculatively.

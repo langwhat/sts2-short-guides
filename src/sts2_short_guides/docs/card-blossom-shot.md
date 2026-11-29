@@ -1,0 +1,1 @@
+`CARD.BLOSSOM_SHOT` (2E Uncommon Shoot Attack): deals 11 (14+) Arrow damage and grants `POWER.STRETCH_POWER` equal to total plus overkill damage (including blocked damage), adding that Block to each powered Block gain on your next Block card (hits twice on Arrow-held `CARD.CHO_FIRM`!). Pairs cleanly with `CARD.KI_WHIP` and `POWER.AIM_POWER`.

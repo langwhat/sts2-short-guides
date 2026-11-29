@@ -1,0 +1,1 @@
+`RELIC.BOOK_OF_FIVE_RINGS` heals 20 HP every 5 cards added to your deck. Track the counter to time the 5th addition when missing HP, and value multi-card rewards or cheap useful shop cards more highly for sustain—without polluting a tight deck with dead cards solely to trigger a heal.

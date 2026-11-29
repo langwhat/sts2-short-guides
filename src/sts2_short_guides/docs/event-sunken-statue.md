@@ -1,0 +1,1 @@
+In `EVENT.SUNKEN_STATUE`, only take `GRAB_SWORD` (`RELIC.SWORD_OF_STONE`, upgrades after 5 Elite combat victories) early in Act 1 (roughly F<=8) with >=5 Elite fights ahead. Otherwise take `DIVE_INTO_WATER` (-7 unblockable HP for 101-121g) for immediate shop power if HP allows.

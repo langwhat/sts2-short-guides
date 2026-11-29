@@ -1,0 +1,1 @@
+`CARD.DANSE_MACABRE` (1E Power): trap in Acts 1-2; on 3-energy turns you normally pay for at most one >=2E play (4/6+ Block), discounts below 2E suppress triggers, and `CARD.SHROUD` outscales it. Narrow Act 3 exception with 4-5+ energy, dense 2+ cost plays, or replay effects.

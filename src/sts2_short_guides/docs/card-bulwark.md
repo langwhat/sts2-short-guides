@@ -1,0 +1,1 @@
+`CARD.BULWARK` (2E Skill): strong Act 1 stabilizer that absorbs heavy hits while Forging 10 (13+) without spending Stars (if creating a new `CARD.SOVEREIGN_BLADE`, it starts at 20/23+ base damage). Falls off in Acts 2-3 as 2E block gets clunky; skip once Act 1 survival and generator/power defense are online.

@@ -1,0 +1,1 @@
+`CARD.STONE_ARMOR` (1E Power): grants 4 (6+) `POWER.PLATING_POWER` (unpowered end-of-turn Block, losing 1 stack at each later turn start). Yields up to 10 (21+) Frail-immune Block over full duration for 1E with zero later draw tax, cushioning chip damage and `CARD.DEMON_FORM` setup across all acts; huge upgrade jump.

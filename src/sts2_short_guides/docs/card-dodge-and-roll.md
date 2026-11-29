@@ -1,0 +1,1 @@
+`CARD.DODGE_AND_ROLL` (1E Skill): gains 4 (6+) Block now, then copies that actual modified Block into unpowered next-turn Block (so `POWER.DEXTERITY_POWER` doubles total value and next-turn Frail does not cut it again, though play-turn Frail hits both). Smooths uneven attack cycles; clean +4 base upgrade.

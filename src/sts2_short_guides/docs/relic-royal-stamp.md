@@ -1,0 +1,1 @@
+`RELIC.ROYAL_STAMP` (Shop): on pickup, enchants 1 chosen eligible Attack or Skill (not Powers) with `Royally Approved` (Innate + Retain). Buy when you own a pivotal Attack or Skill that helps anchor Turn-1 setup or exact-turn defense/burst; skip if your priority target is a Power card.

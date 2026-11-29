@@ -1,0 +1,1 @@
+`RELIC.MINIATURE_TENT` (Shop): completing a Rest Site action removes only that action, letting you use each remaining enabled campfire option (Rest, Smith, plus enabled bonus actions like Kindle or Cook) during the same visit. High-priority shop buy; route aggressively through Rest Sites once owned.

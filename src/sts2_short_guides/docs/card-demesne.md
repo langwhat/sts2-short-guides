@@ -1,0 +1,1 @@
+`CARD.DEMESNE` (3E -> 2E+ Power, Ethereal): grants +1 max Energy and +1 draw every turn (`POWER.DEMESNE_POWER`). Core run-long scaling that unlocks Necrobinder's 2-cost Doom/Power suite (`CARD.DEATHBRINGER`, `CARD.SLEIGHT_OF_FLESH`). Critical upgrade (3E -> 2E) so you can play it safely instead of losing it to Ethereal.

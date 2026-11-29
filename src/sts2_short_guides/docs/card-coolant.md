@@ -1,0 +1,1 @@
+`CARD.COOLANT` (1E Rare Power): at turn start, gains 2 (3+) unpowered Block per distinct Orb type currently in your slots (4/6 with two types, 6/9 with three). Focus-independent, Frail-immune passive defense that anchors runs even without Rare `CARD.DEFRAGMENT`.

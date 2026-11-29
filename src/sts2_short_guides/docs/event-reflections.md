@@ -1,0 +1,1 @@
+In `EVENT.REFLECTIONS`, Shatter duplicates your entire deck (every Strike, Defend, Curse) + `CARD.BAD_LUCK`, ruining Act 3 consistency. Prefer Touch a Mirror unless your deck is <=15 cards with near-zero basics.

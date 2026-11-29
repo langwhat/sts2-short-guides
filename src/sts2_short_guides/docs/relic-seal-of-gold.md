@@ -1,0 +1,1 @@
+`RELIC.SEAL_OF_GOLD`: strong Act 2 energy engine (especially on Silent/Necrobinder/Regent) spending 3 Gold at turn start when you hold >=3 Gold for +1 Energy. Keep a Gold reserve before Elite and Boss stretches instead of shopping down to 0, and prioritize Gold rewards/events to keep the engine funded.

@@ -1,0 +1,1 @@
+`CARD.KI_HOP` (1E Common Ki Attack): deals 7 (8+) damage and draws 2 (3+) if target was `POWER.IMPALED_POWER` before the hit (even on a lethal blow). Core draw engine across all acts; sequence after impaling an enemy with a Shoot card, and upgrade early for 3 draw.

@@ -1,0 +1,1 @@
+`CARD.KI_WHIP` (1E Common Ki Attack): deals 5 (6+) damage and grants +2 (+3+) Energy next turn. Core Fool energy smoother and Ki melody trigger that funds 2-3 cost scaling (`CARD.BLOSSOM_SHOT`, `CARD.HONING`); high-value upgrade (+1 next-turn Energy).

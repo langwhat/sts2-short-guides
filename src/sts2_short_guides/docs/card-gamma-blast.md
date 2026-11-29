@@ -1,0 +1,1 @@
+`CARD.GAMMA_BLAST` (0E, 3-Star Attack): 13 (18+) damage, 2 `POWER.WEAK_POWER`, 2 `POWER.VULNERABLE_POWER`. Playable turn 1 off `RELIC.DIVINE_RIGHT` for zero energy, solving Act 1 burst and defense together while stripping 2 `POWER.ARTIFACT_POWER` later. Upgrade (+5 damage) helps Act 1 lethals; lower priority late.

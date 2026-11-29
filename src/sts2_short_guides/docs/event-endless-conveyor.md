@@ -1,0 +1,1 @@
+`EVENT.ENDLESS_CONVEYOR` page 1 offers dish #1 (40g) or Observe Chef (leaves free and upgrades 1 random eligible card if available)—buying any dish permanently locks out that free upgrade. Every 5th shown dish grants temporary-Strength `CARD.FEEDING_FRENZY`, Golden Fysh needs >=40g to click (+75g net), and Jelly Liver never refunds if nothing is transformable.

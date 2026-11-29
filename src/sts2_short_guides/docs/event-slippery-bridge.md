@@ -1,0 +1,1 @@
+`EVENT.SLIPPERY_BRIDGE` has no free leave: accept removes the shown card (rolled from removable non-Basics if any qualify, else all removable cards). Hold On deals escalating unblockable damage (3, +1/retry) and rerolls excluding rejected cards and copies of the just-shown card, resetting to all removable cards if exhausted.

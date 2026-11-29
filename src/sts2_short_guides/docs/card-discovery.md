@@ -1,0 +1,1 @@
+`CARD.DISCOVERY` (1E Colorless Skill, `Exhaust`; upgrade removes `Exhaust`): optionally pick 1 of 3 distinct unlocked class cards at 0 fixed Energy until first play or turn end (X costs still spend Energy). Flexible engine for cheating costly Powers or fight-specific defense; upgrading off `Exhaust` gives repeatable boss utility.

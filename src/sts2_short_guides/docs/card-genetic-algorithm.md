@@ -1,0 +1,1 @@
+`CARD.GENETIC_ALGORITHM` (1E Rare Exhaust): starts at 1 Block and grows +3 (+4+) permanently per play. Slow Rare trap: enters weak when Defect needs immediate Frost/frontload and takes many fights to outpace `CARD.GLACIER` or `CARD.CHILL`. Only viable early with `CARD.ECHO_FORM` (since it Exhausts when played).

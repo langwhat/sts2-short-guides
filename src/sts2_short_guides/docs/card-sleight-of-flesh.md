@@ -1,0 +1,1 @@
+`CARD.SLEIGHT_OF_FLESH` (2E Power): deals 9 (13+) unpowered blockable damage on each qualifying Doom, Weak, or Vulnerable application. Any damage past Block lowers the HP `POWER.DOOM_POWER` must reach, and unpowered damage ignores `CARD.FRIENDSHIP`'s Strength penalty. High-priority upgrade (+4/trigger).

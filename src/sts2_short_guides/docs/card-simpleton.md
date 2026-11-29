@@ -1,0 +1,1 @@
+`CARD.SIMPLETON` (2E Rare Power): after manual play and before turn-end flush, attempts 1 (2+) free autoplay(s) of lowest resolved Energy-cost playable cards in hand (X-cost last, random tie-break and random enemy target). High-variance trap that wastes Arrows, retained cards, or Melody order and feeds `ENCOUNTER.AEONGLASS_BOSS` Wither. Skip.

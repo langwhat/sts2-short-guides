@@ -1,0 +1,1 @@
+`CARD.SHROUD` (1E Power): core Frail-immune defense all run (`POWER.SHROUD_POWER` gains 3/4+ unpowered Block per landed `POWER.DOOM_POWER` application). AoE Doom (`CARD.DEATHBRINGER`, `CARD.NEGATIVE_PULSE`) can trigger once per affected enemy, and `CARD.COUNTDOWN` feeds it passively unless blocked by `POWER.ARTIFACT_POWER`. High-value upgrade.

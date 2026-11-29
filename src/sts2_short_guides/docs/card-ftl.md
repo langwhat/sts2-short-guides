@@ -1,0 +1,1 @@
+`CARD.FTL` (0E Attack): deals 5 (6+) damage and draws 1 if fewer than 3 (4+) of your card plays (including replays) have finished this turn. Tempo-positive staple all run that speeds `CARD.ECHO_FORM` and `CARD.COOLANT` turns for 0E. Play early in the turn; watch `ENCOUNTER.AEONGLASS_BOSS` Wither if stacking copies.

@@ -1,0 +1,1 @@
+`CARD.HIDDEN_CACHE` (1E Skill): gain 1 Star now and 3 (4+) Stars next turn (`POWER.STAR_NEXT_TURN_POWER`). Low-tempo filler that spends 1E and a draw for zero block or damage when `RELIC.DIVINE_RIGHT`, `CARD.VENERATE`, and `CARD.BIG_BANG` cover normal Star curves. Only take when overloaded on 3+ Star payoffs and Star-starved.

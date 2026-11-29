@@ -1,0 +1,1 @@
+`CARD.DARK_EMBRACE` (2E -> 1E+ Rare Power): draws 1 per stack when one of your cards Exhausts (Ethereal end-of-turn exhausts draw after hand flush). Speculative trap at 2E in normal decks, and `CARD.CORRUPTION` is Ancient-only. Only take when already exhausting multiple cards per turn and able to upgrade.

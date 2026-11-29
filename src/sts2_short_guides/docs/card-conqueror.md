@@ -1,0 +1,1 @@
+`CARD.CONQUEROR` (1E Skill): clunky Forge trap; Forge 3 (5+) is small, and cashing its 1-turn doubled powered `CARD.SOVEREIGN_BLADE` damage on that target costs 3E total at base (2E with an upgraded Blade, before discounts), squeezing out block. Skip.

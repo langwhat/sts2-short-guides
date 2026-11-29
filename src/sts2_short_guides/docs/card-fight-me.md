@@ -1,0 +1,1 @@
+`CARD.FIGHT_ME` (2E Attack): pairs 5x2 (6x2+) Act 1/2 frontload with more `POWER.STRENGTH_POWER` per play (+3/+4+) than `CARD.INFLAME`. Strong upgrade; avoid giving +1 Strength to rapid multi-hitters you cannot kill or Weak quickly.

@@ -1,0 +1,1 @@
+`CARD.EXPECT_A_FIGHT` (3E Skill): gains 15 (20+) Block and reduces the Energy cost of all non-X Attacks in hand by 1 until played. Strong in Attack-heavy or extra-Energy/Snecko decks where discounted Attacks repay the 3E cost across turns; clunky in 3E Attack-light hands.

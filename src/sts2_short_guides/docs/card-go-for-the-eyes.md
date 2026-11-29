@@ -1,0 +1,1 @@
+`CARD.GO_FOR_THE_EYES` (0E Attack): against an attacking target, applies 1 (2+) `POWER.WEAK_POWER` (0.75x powered enemy attacks, or strips 1 `POWER.ARTIFACT_POWER`). Efficient 0-cost defense that protects setup turns without taxing Energy for Powers or Frost. Strong 2-turn Weak upgrade.

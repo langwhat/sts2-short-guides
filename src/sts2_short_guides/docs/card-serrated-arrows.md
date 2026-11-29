@@ -1,0 +1,1 @@
+`CARD.SERRATED_ARROWS` (1E Uncommon Power): multiplies powered attack damage against already-`POWER.IMPALED_POWER` targets by 1.5x (1.75x+ upgraded; a shot deals damage before applying its own Impale). Core combat multiplier boosting all powered attacks, including non-Arrow hits like `CARD.WAH_HAMMER`.

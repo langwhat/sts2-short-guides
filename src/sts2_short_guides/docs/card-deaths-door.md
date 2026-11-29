@@ -1,0 +1,1 @@
+`CARD.DEATHS_DOOR` (1E Skill): premier 1E block anchor (3x Block hits, scaling 3x with `POWER.DEXTERITY_POWER`) whenever your character logged a `POWER.DOOM_POWER` application this turn. Primed passively by `CARD.COUNTDOWN` (unless Artifact blocks an initial Doom) or sequenced after `CARD.NEGATIVE_PULSE`/`CARD.NO_ESCAPE`.

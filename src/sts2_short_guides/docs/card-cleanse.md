@@ -1,0 +1,1 @@
+`CARD.CLEANSE` (1E Skill): tempo trap in Acts 1-2; spends 1E for small Osty Summon with no direct Block (only Osty HP buffer), no Doom, and no draw while exhausting from draw pile. Narrow Act 3 exception only with spare energy/defense and critical Curses, Statuses, or starter bricks to thin.

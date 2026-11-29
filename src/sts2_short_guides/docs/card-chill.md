@@ -1,0 +1,1 @@
+`CARD.CHILL` (0E Skill, `Exhaust`; upgrade removes `Exhaust`): channels 1 Frost per hittable enemy. Core 0-cost Frost engine across all acts—fills slots, triggers free Evokes once channels exceed open slots, and feeds `CARD.COOLANT`. Huge STS2 upgrade: removing `Exhaust` makes it repeatable every cycle.

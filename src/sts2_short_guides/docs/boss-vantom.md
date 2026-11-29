@@ -1,0 +1,1 @@
+183 HP + 9 `POWER.SLIPPERY_POWER` (first 9 unblocked HP hits are capped at 1 damage); repeats a 4-turn cycle: `8 -> 7x2 -> 30 + 3 CARD.WOUND -> +2 Str`. Strip `POWER.SLIPPERY_POWER` fast with cheap or multi-hit pings on turns 1-2 so real damage lands early. Hold Block, Weak, or defensive potions for the Turn 3 (30) and Turn 7 (32) Dismember hits.

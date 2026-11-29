@@ -1,0 +1,1 @@
+`CARD.CLAW` (0 Energy Attack): deals 3 (4 upgraded) damage and buffs all `CARD.CLAW` copies by +2 (+3 upgraded) this combat. Dilution trap: lone copies deal weak damage for a draw, lag Orb scaling, and feed `ENCOUNTER.AEONGLASS_BOSS` Wither. Never pick speculatively; only consider with existing `CARD.ALL_FOR_ONE` and dense 0-cost draw.

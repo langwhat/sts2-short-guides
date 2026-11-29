@@ -1,0 +1,1 @@
+221 HP; turn 1 adds 2 `CARD.BECKON` (6 unblockable damage if held at turn end), turn 2 hits 18, turn 3 hits 8 + `CARD.BECKON`, turn 4 gains 2 `POWER.INTANGIBLE_POWER`, and turn 5 hits 15 + 3 Vulnerable. Frontload burst damage on turns 1-4 before Intangible wastes attacks and energy. Play or exhaust `CARD.BECKON` cards to avoid unblockable chip before the turn 5 Vulnerable hit.

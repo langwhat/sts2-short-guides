@@ -1,0 +1,1 @@
+`CARD.FAN_OF_KNIVES` (2E Rare Power): adds 4 `CARD.SHIV` on play and makes Shivs deal full damage to every enemy. Costly 2E setup that only pays off in multi-enemy fights when backed by heavy Shiv output; skip outside dedicated Shiv decks, as `CARD.NOXIOUS_FUMES` handles AoE more cheaply.

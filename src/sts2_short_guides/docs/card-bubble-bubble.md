@@ -1,0 +1,1 @@
+`CARD.BUBBLE_BUBBLE` (1 Energy Skill): if target already has `POWER.POISON_POWER`, applies 9 (12 upgraded) `POWER.POISON_POWER`; otherwise whiffs. High-density Poison burst that races elites and bosses with `CARD.NOXIOUS_FUMES`, `CARD.SNAKEBITE`, or `CARD.DEADLY_POISON`. Needs prior Poison and clear `POWER.ARTIFACT_POWER`.

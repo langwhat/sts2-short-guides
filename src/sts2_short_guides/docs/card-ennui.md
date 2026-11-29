@@ -1,0 +1,1 @@
+`CARD.ENNUI` (1E Rare Power): requests +2 (+3+) extra draw/turn (`POWER.ENNUI_POWER`, subject to hand space), but before each turn-start draw adds 1 Retain Unplayable `CARD.SADNESS` per play. High hand-clog risk in long Act 3 Bosses and severe hand-lock with `RELIC.RUNIC_PYRAMID`; skip unless you can reliably exhaust or discard `CARD.SADNESS`.

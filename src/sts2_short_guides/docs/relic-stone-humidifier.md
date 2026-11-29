@@ -1,0 +1,1 @@
+`RELIC.STONE_HUMIDIFIER` grants +5 Max HP whenever you Rest (heal) at a Rest Site on top of normal healing. Favor Rest-heavy routes and weigh Resting higher against marginal upgrades, especially when missing HP or preparing for high-damage Elites and Bosses; pairs exceptionally well with `RELIC.MINIATURE_TENT`.

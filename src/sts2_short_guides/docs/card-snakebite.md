@@ -1,0 +1,1 @@
+`CARD.SNAKEBITE` (2 Energy Skill, `Retain`): applies 7 (10 upgraded) `POWER.POISON_POWER`. Reliable Act 1-3 Poison opener: `Retain` lets you hold past heavy attack or `POWER.ARTIFACT_POWER` turns and deploy on open Energy, immediately enabling `CARD.BUBBLE_BUBBLE` and `CARD.MIRAGE`. Clean +3 Poison upgrade speeds early kills.

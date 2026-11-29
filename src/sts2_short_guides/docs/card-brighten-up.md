@@ -1,0 +1,1 @@
+`CARD.BRIGHTEN_UP` (1E Rare Exhaust): generates 2 Retain Unplayable `CARD.SADNESS` then 2 (3+) `CARD.JOY` (0E Exhaust: +1E, draw 1) into hand (overflow goes to discard). Each `CARD.SADNESS` eats a hand slot while held and returns if discarded; skip outside dedicated Exhaust/discard or `CARD.ALL_IS_WELL` shells.

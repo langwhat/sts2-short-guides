@@ -1,0 +1,1 @@
+`CARD.THUNDER` (1E Power): adds a separate 8 (11+) unpowered damage hit to the surviving Lightning Evoke target. Scales Lightning Evokes without `POWER.FOCUS_POWER`, active right away via `RELIC.CRACKED_CORE`/`CARD.ZAP` plus `CARD.DUALCAST` or full-queue channels; snowballs hard with `CARD.STORM`.

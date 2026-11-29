@@ -1,0 +1,1 @@
+Three segments (46-52 HP, A8+) hold `POWER.REATTACH_POWER`: any downed segment takes 1 idle turn then revives at 25 HP while others live, so drop all three to 0 HP before a downed segment reattaches. Pre-fight: bring AoE or split damage to clear all three on one cycle, plus turn-1 block.

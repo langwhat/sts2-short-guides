@@ -1,0 +1,1 @@
+`CARD.METEOR_STRIKE` (5 Energy Rare Attack): deals 24 (30 upgraded) damage and channels 3 Plasma Orbs (+1 Energy passive, +2 Evoke each). Unplayable curse in normal 3-4 Energy decks. Skip unless you already own cost cheating or Energy ramp (`RELIC.SNECKO_EYE`, `CARD.SUPERCRITICAL`, `CARD.TURBO`, `CARD.DOUBLE_ENERGY`) to cast it reliably.

@@ -1,0 +1,1 @@
+`CARD.EXPOSE` (0E Exhaust): strips target Block and all `POWER.ARTIFACT_POWER`, then applies 2 (3+) `POWER.VULNERABLE_POWER`. Narrow tech pick: `POWER.VULNERABLE_POWER` does not boost `POWER.POISON_POWER`, so only draft for attack burst or when you specifically need Artifact/Block stripping late.

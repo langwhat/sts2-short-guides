@@ -1,0 +1,1 @@
+In `EVENT.LOST_WISP`, claiming `RELIC.LOST_WISP` permanently adds non-Ethereal unplayable `CARD.DECAY` (dead draw plus 2 end-of-turn damage in hand) while `SEARCH` gives 45-75 Gold cleanly. Prefer `SEARCH` in low-Power decks; claim `RELIC.LOST_WISP` only when high Power volume plus reliable exhaust/discard or a nearby shop removal outweighs carrying Decay.

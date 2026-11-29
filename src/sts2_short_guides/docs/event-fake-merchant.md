@@ -1,0 +1,1 @@
+`EVENT.FAKE_MERCHANT` stocks 6 of 9 fake relics with gimmick effects and lets you leave free—do not spend real gold on fakes. Only throw `POTION.FOUL_POTION` to fight (300g + cosmetic `RELIC.FAKE_MERCHANTS_RUG` + unsold fakes) if HP comfortably allows.

@@ -1,0 +1,1 @@
+`RELIC.SNECKO_EYE`: strong on high-cost Ironclad, poor on low-cost Silent/Defect/Regent/Necrobinder. Draws +2 cards/turn while `POWER.CONFUSED_POWER` rerolls nonnegative drawn Energy costs to 0-3 (X-cost cards still spend X). Once owned, draft high-impact 2-3+ cost cards and draw; skip 0-cost fillers and cost-reduction upgrades.

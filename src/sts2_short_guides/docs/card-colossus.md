@@ -1,0 +1,1 @@
+`CARD.COLOSSUS` (1 Energy Skill): gains 4 (7 upgraded) Block and 1 `POWER.COLOSSUS_POWER` (halves powered attacks from `POWER.VULNERABLE_POWER` enemies through enemy turn). Crushes Act 2/3 boss nukes and stacks multiplicatively with `POWER.WEAK_POWER`, but needs steady Vulnerable (`CARD.BASH`, `CARD.UPPERCUT`); upgrade adds +3 Block.

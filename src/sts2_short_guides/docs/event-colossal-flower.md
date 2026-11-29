@@ -1,0 +1,1 @@
+Cashouts in `EVENT.COLOSSAL_FLOWER` never stack: take 35g now, or take unblockable damage (-5 HP -> 75g, -6 HP -> 135g, then choose 135g or -7 HP for `RELIC.POLLINOUS_CORE`). Weigh total HP cost (-11 for 135g, -18 for relic) against upcoming elites/bosses.

@@ -1,0 +1,1 @@
+`CARD.WHIRLWIND` (X Energy Attack): deals 5 (8 upgraded) damage X times to all enemies. Trap in standard 3-Energy decks—spending your whole turn for 15 AoE leaves zero Energy to Block and stalls on single-target bosses. Only take with `RELIC.CHEMICAL_X` or established `POWER.STRENGTH_POWER` plus Energy ramp and an immediate upgrade.

@@ -1,0 +1,1 @@
+`CARD.HONING` (3E -> 2E+ Rare Power): doubles powered Arrow attack damage (`POWER.HONING_POWER`). Strong boss-killing multiplier that stacks with `CARD.SERRATED_ARROWS` and `POWER.AIM_POWER`; priority upgrade to 2E and pair with `CARD.KI_WHIP` or extra Energy so deployment is safe.
