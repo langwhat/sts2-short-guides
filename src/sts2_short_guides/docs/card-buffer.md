@@ -1,0 +1,1 @@
+`CARD.BUFFER` (2E Rare Power): prevents the next 1 (2+) instance of HP loss after Block (`POWER.BUFFER_POWER`). Premium insurance against single-hit Boss spikes (like 45-damage turns) and setup turns; upgrade doubles protection. Weaker against multi-hit intents or `CARD.BURN` unless Block covers small hits first.

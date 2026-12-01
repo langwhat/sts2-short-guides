@@ -1,0 +1,1 @@
+`CARD.DEFRAGMENT` (1E Rare Power): +1 (+2+) `POWER.FOCUS_POWER`. Rare anchor that adds to Frost, Lightning, Glass, and future Dark Orb passive charges (floored at 0) plus Frost, Lightning, and Glass Evokes for the entire fight; high upgrade priority and strong with `CARD.CAPACITOR` or `CARD.GLACIER`. Skip only in zero-orb decks.

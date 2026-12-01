@@ -1,0 +1,1 @@
+`CARD.GLACIER` (2E Uncommon Skill): 6 (9+) Block plus channels 2 Frost Orbs. One of Defect's most dependable defensive cards: stabilizes Act 1-2 immediately, scales sharply with Focus or `CARD.CAPACITOR`, and evokes front Orbs on full slots. Watch 2-energy hand density if your deck already runs heavy 2-3 cost cards without extra energy.

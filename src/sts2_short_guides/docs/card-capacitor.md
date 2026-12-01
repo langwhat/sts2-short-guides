@@ -1,0 +1,1 @@
+`CARD.CAPACITOR` (1E Uncommon Power): adds +2 (+3+) Orb slots (up to the 10-slot cap). Strong Boss scaling with Frost, Lightning, `CARD.COOLANT`, or Focus—especially when Focus is scarce and extra Frost/Orb passives carry endurance. Skip if your deck barely channels orbs or relies on fast 3-slot Evoke cycling in short fights.

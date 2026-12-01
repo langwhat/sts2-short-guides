@@ -1,0 +1,1 @@
+`CARD.REFRACT` (3E Uncommon Attack): deals 10x2 (13x2+) damage, then channels 2 Glass Orbs (passive 4 AOE, -1 per passive trigger; evoke 2x passive). Strong Act 1-2 frontload and multi-enemy clear with 4+ energy or `CARD.ECHO_FORM`, and overflows can trigger immediate Evokes. Skip on tight 3-energy turns with weak defense.

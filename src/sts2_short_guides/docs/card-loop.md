@@ -1,0 +1,1 @@
+`CARD.LOOP` (1E Uncommon Power): triggers your front Orb's passive +1 (+2+) extra time at turn start. High-value multiplier with Focus for Frost block, Dark charging, or Plasma energy, and a strong upgrade. Skip in orb-light or short burst decks that cannot pay back setup, or when the front slot holds a decaying Glass Orb you want to preserve.
