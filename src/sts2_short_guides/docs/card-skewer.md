@@ -1,0 +1,1 @@
+`CARD.SKEWER` (X-cost Uncommon Attack): deals 8 (11 upgraded) damage X times. Skip in most runs: spending all remaining Energy leaves zero Energy for Block or setup on the same turn, scales poorly without major Strength or Energy multipliers (`RELIC.CHEMICAL_X`, `RELIC.ICE_CREAM`), and occupies a draw slot better spent on Poison, draw, or repeatable mitigation.

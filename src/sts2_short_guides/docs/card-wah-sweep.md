@@ -1,0 +1,1 @@
+`CARD.WAH_SWEEP` (1E Common `Wah` Attack): deals 8 (12 upgraded) damage to all enemies. Low-priority skip except as a single early Act 1 AOE stopgap if offered nothing better: its flat AOE scales poorly past Act 1, bloats draw cycles, and competes with higher-value Melody/Ki pieces—never draft multiple copies.

@@ -1,0 +1,1 @@
+`CARD.TWIN_SHOT` (1E Common Shoot Attack): shoots 1 arrow for 7x2 (10x2 upgraded) damage; deals 0 damage with no retrieved arrow. Skip past urgent early Act 1 frontload: it consumes an arrow for modest flat damage with no Block, draw, Ki, or Melody scaling, quickly becoming dead weight in Act 2-3 Elites and Bosses.
