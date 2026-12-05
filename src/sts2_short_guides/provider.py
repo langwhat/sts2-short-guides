@@ -120,7 +120,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/ceremonial-beast",
         "ENCOUNTER.CEREMONIAL_BEAST_BOSS",
-        "262 HP (A8+); turn 1 gains 160 `POWER.PLOW_POWER` and loops `20...",
+        "262 HP (A8+); turn 1 gains `POWER.PLOW_POWER` (`160` at A9+...",
         "boss-ceremonial-beast.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.CEREMONIAL_BEAST_BOSS",
@@ -174,7 +174,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/test-subject",
         "ENCOUNTER.TEST_SUBJECT_BOSS",
-        "3 forms (111 / 212 / 313 HP, A8+); Form 1's `POWER.ENRAGE_POWER`...",
+        "3 forms (111 / 212 / 313 HP, A8+); Form 1 alternates `22 -> 16...",
         "boss-test-subject.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.TEST_SUBJECT_BOSS",
@@ -2028,7 +2028,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/entomancer",
         "ENCOUNTER.ENTOMANCER_ELITE",
-        "`MONSTER.ENTOMANCER` (165 HP, A8+) shuffles...",
+        "`MONSTER.ENTOMANCER` (165 HP, A8+) loops `3x8 -> 20 -> Spit`...",
         "elite-entomancer.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.ENTOMANCER_ELITE",
@@ -2217,7 +2217,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/fake-merchant",
         "EVENT.FAKE_MERCHANT",
-        "`EVENT.FAKE_MERCHANT` stocks 6 of 9 fake relics at 50g each and...",
+        "`EVENT.FAKE_MERCHANT` stocks 6 of 9 fake relics at a 50g base...",
         "event-fake-merchant.md",
         NativeCategory.EVENT,
         "EVENT.FAKE_MERCHANT",
@@ -2491,6 +2491,15 @@ SOURCES: tuple[DocumentSource, ...] = (
         "event-whispering-hollow.md",
         NativeCategory.EVENT,
         "EVENT.WHISPERING_HOLLOW",
+        _ROLES_RUN_ONLY,
+    ),
+    _doc(
+        "guides/event/wood-carvings",
+        "EVENT.WOOD_CARVINGS",
+        "In `EVENT.WOOD_CARVINGS` (Act 1), pick between two Basic-card...",
+        "event-wood-carvings.md",
+        NativeCategory.EVENT,
+        "EVENT.WOOD_CARVINGS",
         _ROLES_RUN_ONLY,
     ),
     _doc(

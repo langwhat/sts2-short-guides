@@ -771,12 +771,14 @@ def test_lookup_delivery_and_cli_forwarding() -> None:
                 SubjectId(category=NativeCategory.RELIC, definition_id="RELIC.BIG_MUSHROOM"),
                 SubjectId(category=NativeCategory.CARD, definition_id="CARD.CRASH_LANDING"),
                 SubjectId(category=NativeCategory.CARD, definition_id="CARD.DEVASTATE"),
+                SubjectId(category=NativeCategory.EVENT, definition_id="EVENT.WOOD_CARVINGS"),
             )
         )
         assert {item.id for item in relic_and_finisher_lookup} == {
             "guides/relic/big-mushroom",
             "guides/card/crash-landing",
             "guides/card/devastate",
+            "guides/event/wood-carvings",
         }
 
         pruned_hits = await docs.lookup(
