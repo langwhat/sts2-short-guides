@@ -1,0 +1,1 @@
+In `EVENT.BRAIN_LEECH`, choose by class pool value and HP margin: Defect, Necrobinder, and Silent strongly favor `SHARE_KNOWLEDGE` (free class-card reward at zero HP cost), whereas Ironclad (and often Fool, or Regent when HP is comfortable) favors `RIP` (HP loss for a Colorless reward) to fish for high-impact Colorless scaling/utility.

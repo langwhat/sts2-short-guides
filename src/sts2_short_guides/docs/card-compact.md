@@ -1,0 +1,1 @@
+`CARD.COMPACT` (1E Uncommon Skill): 6 (7+) Block and transforms all transformable Status cards in Hand into `CARD.FUEL` (0E Exhaust, +1E; `CARD.FUEL+` +2E). Premier Act 2-3 Status cleaner and energy burst for self-Status decks, `RELIC.RUNIC_PYRAMID`, and Boss Wounds/Burns/Withers; skip early Act 1 without Status sources.

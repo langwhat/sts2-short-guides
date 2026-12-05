@@ -1,0 +1,1 @@
+`RELIC.STURDY_CLAMP` (Rare): prevents Block from clearing at turn start, capping retained Block at 10. Premier defensive relic and high-priority Shop buy across all classes—allows banking up to 10 excess Block on setup or quiet turns to absorb heavy incoming hits, reducing HP bleed into Act 3 Bosses and letting frontloaded Block cards carry value across turns.

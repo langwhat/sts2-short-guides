@@ -1,0 +1,1 @@
+`RELIC.CHEMICAL_X` (Shop): adds +2 to the X value of all Energy and Star X-cost cards. Common shop money-pit: skip unless you already own multiple high-impact X-cost cards or reliable fetch/retain to play them consistently. Never spend full shop relic gold for a single inconsistent X-cost card in a large deck over permanent sustain, scaling, or Boss potions.

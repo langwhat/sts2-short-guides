@@ -1,0 +1,1 @@
+`CARD.SCAVENGE` (1E Uncommon Skill): exhausts 1 card in hand to gain 2 (3+) Energy next turn. Confirmed Act 1 trap: spending 1E and a card for zero immediate damage or Block loses hallway and Elite races. Skip unless a late Act 2-3 deck with heavy hand bloat or excess Statuses specifically needs delayed next-turn energy.

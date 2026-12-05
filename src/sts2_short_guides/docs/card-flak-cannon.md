@@ -1,0 +1,1 @@
+`CARD.FLAK_CANNON` (2E Rare Attack): exhausts every Status card across all non-Exhaust combat piles (Hand, Draw, Discard, Play) and deals 8 (11+) random-target damage per Status exhausted. Premier Defect finisher that converts `CARD.FIGHT_THROUGH`, `CARD.BOOST_AWAY`, `CARD.OVERCLOCK`, `CARD.TURBO`, and Boss Wounds/Burns/Withers into massive burst while cleaning the deck.

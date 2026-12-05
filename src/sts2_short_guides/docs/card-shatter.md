@@ -1,0 +1,1 @@
+`CARD.SHATTER` (1E Rare Exhaust Attack): 7 (11+) AoE and evokes every Orb twice, emptying your Orb queue. Trap: wipes out Frost passive defense mid-fight and lags real scaling or draw (`CARD.MACHINE_LEARNING`, `CARD.ECHO_FORM`, `CARD.DEFRAGMENT`). Skip.

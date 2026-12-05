@@ -1,0 +1,1 @@
+`CARD.CONSUMING_SHADOW` (2E Rare Power): channels 2 (3+) Dark Orbs and evokes your leftmost (newest) Orb at turn end. Slow Dark-orb trap—default skip across all acts; reversed-end eviction disrupts Frost walls and underperforms Focus/Frost/front-Evoke loops even with extra Orb slots.

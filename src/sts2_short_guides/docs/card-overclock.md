@@ -1,0 +1,1 @@
+`CARD.OVERCLOCK` (0E Uncommon Skill): draws 2 (3+) cards and adds 1 `CARD.BURN` to Discard. Premier 0-cost net draw across all acts (including Act 1) that accelerates core arrival and fuels Status payoffs (`CARD.ROCKET_PUNCH`, `CARD.FLAK_CANNON`, `CARD.ITERATION`, `CARD.COMPACT`). Watch Burn buildup with `RELIC.RUNIC_PYRAMID` when lacking Status cleaners.

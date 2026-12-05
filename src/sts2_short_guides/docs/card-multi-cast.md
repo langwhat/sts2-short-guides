@@ -1,0 +1,1 @@
+`CARD.MULTI_CAST` (XE Rare Skill): evokes your front/rightmost Orb X (X+1+) times, dequeuing on the last evoke. Strong skip in normal decks: dead draw without a prepared front Orb, spends remaining turn energy (unless evoking Plasma), and adds no Block unless your front Orb is Frost. Only consider if an already-built Dark + `CARD.LOOP` + energy surplus engine needs a finisher.

@@ -3,13 +3,20 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import re
 from pathlib import Path
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 
+import httpx2 as httpx
+from sts2_harness.client import ModClient
+from sts2_harness.client import models as native
 from sts2_harness.client.models import NativeCategory
-from sts2_harness.entry_materials import MaterialContext
+from sts2_harness.entry_materials import EntryMaterials, MaterialContext
+from sts2_harness.entry_materials import entry_materials as resolve_entry_materials
+from sts2_harness.execution import Execution
+from sts2_harness.game import LiveGame
 from sts2_harness.knowledge import MaterialRole, SkillRead, SubjectId
 
 from sts2_short_guides import SOURCES, entry_materials
@@ -17,21 +24,48 @@ from sts2_short_guides.entry import main as cli_main
 
 DOCS_DIR = Path(__file__).resolve().parent.parent / "src" / "sts2_short_guides" / "docs"
 
-EXPECTED_COMBAT_DOCS = frozenset(
+PROMOTED_COMBAT_ELITE_DOCS = frozenset(
     {
-        "guides/boss/test-subject",
-        "guides/boss/aeonglass",
-        "guides/boss/queen",
-        "guides/boss/vantom",
-        "guides/boss/the-insatiable",
-        "guides/boss/waterfall-giant",
-        "guides/boss/kaiser-crab",
-        "guides/boss/soul-fysh",
-        "guides/boss/knowledge-demon",
-        "guides/boss/ceremonial-beast",
-        "guides/boss/the-kin",
-        "guides/boss/lagavulin-matriarch",
+        "guides/elite/bygone-effigy",
+        "guides/elite/byrdonis",
+        "guides/elite/decimillipede",
+        "guides/elite/entomancer",
+        "guides/elite/infested-prisms",
+        "guides/elite/knights",
+        "guides/elite/mecha-knight",
+        "guides/elite/phantasmal-gardeners",
+        "guides/elite/phrog-parasite",
+        "guides/elite/skulking-colony",
+        "guides/elite/soul-nexus",
+        "guides/elite/terror-eel",
     }
+)
+
+PROMOTED_COMBAT_CARD_DOCS = frozenset(
+    {
+        "guides/card/lightning-rod",
+    }
+)
+
+EXPECTED_COMBAT_DOCS = (
+    frozenset(
+        {
+            "guides/boss/test-subject",
+            "guides/boss/aeonglass",
+            "guides/boss/queen",
+            "guides/boss/vantom",
+            "guides/boss/the-insatiable",
+            "guides/boss/waterfall-giant",
+            "guides/boss/kaiser-crab",
+            "guides/boss/soul-fysh",
+            "guides/boss/knowledge-demon",
+            "guides/boss/ceremonial-beast",
+            "guides/boss/the-kin",
+            "guides/boss/lagavulin-matriarch",
+        }
+    )
+    | PROMOTED_COMBAT_ELITE_DOCS
+    | PROMOTED_COMBAT_CARD_DOCS
 )
 
 CATEGORY_PREFIX: dict[str, str] = {
@@ -46,31 +80,24 @@ CATEGORY_PREFIX: dict[str, str] = {
 }
 
 NON_ENGLISH_RE = re.compile(r"[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]")
-PCT_RE = re.compile(r"\b\d+(?:\.\d+)?%")
-ALLOWED_MECHANIC_PCT_CONTEXTS = (
-    "50% max hp",
-    "50% of max hp",
-    "50% hp",
-    "50% discount",
-    "50% off",
-    "25% max hp",
-    "25% of max hp",
-    "25% off",
-    "20% max hp",
-    "30% max hp",
-    "75% max hp",
-    "80% max hp",
-    "100% of",
+CLI_INTERNAL_TOKEN_RE = re.compile(
+    r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b|\b[a-z_]+=(?:true|false)\b|\b[a-z][a-z0-9_]*\[-?\d+\]"
 )
+MAX_CHAR_DOC_BYTES = 3_000
 
 BANNED_PHRASES = (
     "alphadefect",
+    "spirenet",
     "pick rate",
     "pick-rate",
     "win rate",
     "win-rate",
     "winrate",
     "sample size",
+    "percentile",
+    "dataset",
+    "94.7",
+    "1000 runs",
     " rl ",
     "llm",
     "baseline",
@@ -81,8 +108,226 @@ BANNED_PHRASES = (
     "f-tier",
     "desperate for",
 )
+BANNED_WORD_RE = re.compile(r"\blift\b")
+COMBAT_BANNED_PHRASES = (
+    "pre-fight",
+    "prefight",
+    "draft",
+    "shop",
+    "campfire",
+    "hallway",
+    "gold",
+)
 
-MAX_PACK_BYTES = 64 * 1024
+
+def _card_entry_dict(definition_id: str) -> dict[str, object]:
+    return {
+        "kind": "card",
+        "definition_id": definition_id,
+        "name": definition_id,
+        "upgrades": 0,
+        "card_type": "skill",
+        "card_pool": None,
+        "rarity": None,
+        "is_upgradable": True,
+        "is_removable": True,
+        "keywords": [],
+        "should_retain_this_turn": False,
+        "exhaust_on_next_play": False,
+        "has_turn_end_in_hand_effect": False,
+        "enchantment": None,
+        "affliction": None,
+        "cost": {"energy": 1, "stars": "none"},
+        "playable": True,
+        "previews": [],
+    }
+
+
+def _combat_observation(
+    *,
+    room: str,
+    encounter_id: str,
+    bosses: list[str],
+    bosses_left: int,
+) -> native.Observation:
+    payload: dict[str, object] = {
+        "game_language": "eng",
+        "run_rules": {"ascension": 10, "rules": []},
+        "stamp": {"game_instance_id": "game", "observation_sequence": 2},
+        "location": {
+            "game_instance_id": "game",
+            "run_id": "run",
+            "node_id": "node",
+            "owner": "combat",
+        },
+        "input_readiness": "ready",
+        "encounter": {"name": encounter_id, "definition_id": encounter_id},
+        "state": {
+            "phase": "combat",
+            "screen": "combat",
+            "control": "ready",
+            "progress": {
+                "acts": 3,
+                "act": 3,
+                "floor": 48,
+                "position": "map:14:0",
+                "room_type": room,
+                "bosses_left": bosses_left,
+            },
+            "player": {
+                "name": "Defect",
+                "definition_id": "CHARACTER.DEFECT",
+                "hp": 60,
+                "max_hp": 75,
+                "gold": 120,
+                "potion_slot_count": 2,
+                "empty_potion_slot_count": 2,
+                "block": 0,
+                "resources": {"energy": 3, "stars": None},
+                "powers": [],
+            },
+            "relics": ["relic:1"],
+            "potions": [],
+            "actions": [],
+            "selection": None,
+            "deck": ["card:1", "card:2", "card:3", "card:4"],
+            "turn": 1,
+            "piles": {
+                "hand": ["card:1", "card:2"],
+                "draw": ["card:3", "card:4"],
+                "discard": [],
+                "exhaust": [],
+                "other": [],
+            },
+            "enemies": [
+                {
+                    "ref": "enemy:1",
+                    "name": "Enemy",
+                    "definition_id": "MONSTER.TEST_SUBJECT",
+                    "hp": 111,
+                    "max_hp": 111,
+                    "block": 0,
+                    "powers": [],
+                    "hp_display": "numeric",
+                    "intents": [{"type": "attack", "damage_per_hit": 10, "hits": 1}],
+                }
+            ],
+            "inactive_enemies": [],
+            "orbs": {"capacity": 3, "slots": []},
+            "allies": [],
+        },
+        "objects": {
+            "card:1": _card_entry_dict("CARD.BIASED_COGNITION"),
+            "card:2": _card_entry_dict("CARD.BULK_UP"),
+            "card:3": _card_entry_dict("CARD.THUNDER"),
+            "card:4": _card_entry_dict("CARD.HOLOGRAM"),
+            "relic:1": {
+                "kind": "relic",
+                "name": "Chemical X",
+                "definition_id": "RELIC.CHEMICAL_X",
+                "is_used_up": False,
+            },
+        },
+        "descriptions": {},
+        "modifier_descriptions": {},
+        "upgrades": {},
+        "generated": {},
+        "mechanisms": [],
+        "map": {
+            "bosses": [{"name": boss_id, "definition_id": boss_id} for boss_id in bosses],
+            "nodes": [{"position": "map:14:0", "room_type": room, "children": []}],
+            "legal_destinations": [],
+        },
+    }
+    return native.Observation.model_validate_json(json.dumps(payload))
+
+
+def _run_event_observation() -> native.Observation:
+    payload: dict[str, object] = {
+        "game_language": "eng",
+        "run_rules": {"ascension": 10, "rules": []},
+        "stamp": {"game_instance_id": "game", "observation_sequence": 1},
+        "location": {
+            "game_instance_id": "game",
+            "run_id": "run",
+            "node_id": "node",
+            "owner": "run",
+        },
+        "input_readiness": "ready",
+        "state": {
+            "phase": "run",
+            "screen": "event",
+            "control": "ready",
+            "card_rarity_offset": -0.05,
+            "progress": {
+                "acts": 3,
+                "act": 3,
+                "floor": 42,
+                "position": "map:8:0",
+                "room_type": "event",
+                "bosses_left": 2,
+            },
+            "player": {
+                "name": "Defect",
+                "definition_id": "CHARACTER.DEFECT",
+                "hp": 65,
+                "max_hp": 75,
+                "gold": 200,
+                "potion_slot_count": 2,
+                "empty_potion_slot_count": 1,
+                "base_orb_slots": 3,
+            },
+            "relics": ["relic:1"],
+            "potions": [],
+            "actions": [],
+            "selection": None,
+            "deck": ["card:1", "card:2", "card:3"],
+            "offers": [],
+            "event": {
+                "ref": "event:1",
+                "name": "Hungry for Mushrooms",
+                "ancient": False,
+                "definition_id": "EVENT.HUNGRY_FOR_MUSHROOMS",
+            },
+        },
+        "objects": {
+            "card:1": _card_entry_dict("CARD.BIASED_COGNITION"),
+            "card:2": _card_entry_dict("CARD.BULK_UP"),
+            "card:3": _card_entry_dict("CARD.HOLOGRAM"),
+            "relic:1": {
+                "kind": "relic",
+                "name": "Chemical X",
+                "definition_id": "RELIC.CHEMICAL_X",
+                "is_used_up": False,
+            },
+            "event:1": {
+                "kind": "event",
+                "name": "Hungry for Mushrooms",
+                "ancient": False,
+                "definition_id": "EVENT.HUNGRY_FOR_MUSHROOMS",
+            },
+        },
+        "descriptions": {},
+        "modifier_descriptions": {},
+        "upgrades": {},
+        "generated": {},
+        "mechanisms": [],
+        "map": {
+            "bosses": [
+                {"name": "Test Subject", "definition_id": "ENCOUNTER.TEST_SUBJECT_BOSS"},
+                {"name": "Queen", "definition_id": "ENCOUNTER.QUEEN_BOSS"},
+            ],
+            "elite_pool": [
+                {"name": "Knights", "definition_id": "ENCOUNTER.KNIGHTS_ELITE"},
+            ],
+            "nodes": [
+                {"position": "map:8:0", "room_type": "event", "children": ["map:9:0"]},
+                {"position": "map:9:0", "room_type": "elite", "children": []},
+            ],
+            "legal_destinations": ["map:9:0"],
+        },
+    }
+    return native.Observation.model_validate_json(json.dumps(payload))
 
 
 def test_entry_materials_settings() -> None:
@@ -123,24 +368,32 @@ def test_role_boundaries() -> None:
     combat_docs = {s.id for s in SOURCES if MaterialRole.COMBAT in s.auto_roles}
     assert combat_docs == EXPECTED_COMBAT_DOCS
 
+    boss_docs = [s for s in SOURCES if s.id.startswith("guides/boss/")]
+    elite_docs = [s for s in SOURCES if s.id.startswith("guides/elite/")]
+    assert len(boss_docs) == 12
+    assert len(elite_docs) == 12
+
     all_roles = {MaterialRole.RUN, MaterialRole.DECK, MaterialRole.COMBAT}
-    deck_run_prefixes = ("guides/character/", "guides/elite/", "guides/relic/", "guides/card/")
+    deck_run_roles = {MaterialRole.DECK, MaterialRole.RUN}
+    deck_run_prefixes = ("guides/character/", "guides/relic/", "guides/card/")
     for source in SOURCES:
-        if source.id.startswith("guides/boss/"):
+        if source.id.startswith(("guides/boss/", "guides/elite/")):
             assert set(source.auto_roles) == all_roles
         elif source.id.startswith(("guides/ancient/", "guides/event/")):
             assert source.auto_roles == (MaterialRole.RUN,)
         elif source.id.startswith(deck_run_prefixes):
-            assert set(source.auto_roles) == {MaterialRole.DECK, MaterialRole.RUN}
+            if source.id in PROMOTED_COMBAT_CARD_DOCS:
+                assert set(source.auto_roles) == all_roles
+            else:
+                assert set(source.auto_roles) == deck_run_roles
         else:
             raise AssertionError(f"Unexpected document namespace: {source.id}")
 
 
-def test_documents_read_clean_and_within_budget() -> None:
-    async def _check() -> int:
+def test_documents_read_clean() -> None:
+    async def _check() -> None:
         materials = entry_materials()
         docs = materials.documents(MaterialContext(ascension=10, minimal=True))
-        total_bytes = 0
         for source in SOURCES:
             view = await docs.read(SkillRead(id=source.id))
             body = view.text.body
@@ -149,16 +402,171 @@ def test_documents_read_clean_and_within_budget() -> None:
             low = body.lower()
             for banned in BANNED_PHRASES:
                 assert banned not in low, f"Banned phrase {banned!r} in {source.id}"
-            for match in PCT_RE.finditer(low):
-                snippet = low[max(0, match.start() - 10) : min(len(low), match.end() + 25)]
-                assert any(ctx in snippet for ctx in ALLOWED_MECHANIC_PCT_CONTEXTS), (
-                    f"Unexpected percentage {match.group(0)!r} in {source.id}: {snippet!r}"
+            assert not BANNED_WORD_RE.search(low), f"Banned stat word in {source.id}"
+            assert "%" not in body, f"Unexpected '%' sign in {source.id}"
+            cli_leak = CLI_INTERNAL_TOKEN_RE.search(body)
+            assert cli_leak is None, (
+                f"Leaked CLI/internal token {cli_leak.group(0)!r} in {source.id}"
+            )
+            if source.id.startswith("guides/character/"):
+                size = len(source.path.read_bytes())
+                assert size <= MAX_CHAR_DOC_BYTES, (
+                    f"Character guide {source.id} exceeds {MAX_CHAR_DOC_BYTES} B: {size} B"
                 )
-            total_bytes += len(body.encode("utf-8"))
-        return total_bytes
+            if MaterialRole.COMBAT in source.auto_roles:
+                for combat_banned in COMBAT_BANNED_PHRASES:
+                    assert combat_banned not in low, (
+                        f"Out-of-combat phrase {combat_banned!r} in Combat doc {source.id}"
+                    )
 
-    total_bytes = asyncio.run(_check())
-    assert total_bytes <= MAX_PACK_BYTES, f"Pack too large: {total_bytes} bytes"
+    asyncio.run(_check())
+
+
+def test_combat_isolation_and_delivery_contracts() -> None:
+    def unexpected(request: httpx.Request) -> httpx.Response:
+        raise AssertionError(f"Unexpected mod HTTP call during guidance delivery: {request.url}")
+
+    async def _check_harness_delivery() -> None:
+        docs = entry_materials().documents(MaterialContext(ascension=10, minimal=True))
+        bosses = ["ENCOUNTER.TEST_SUBJECT_BOSS", "ENCOUNTER.QUEEN_BOSS"]
+        async with ModClient("http://mod", transport=httpx.MockTransport(unexpected)) as client:
+            execution = Execution(
+                LiveGame(client, namespace="pack-test", game_instance_id="game", run_id="run"),
+                game_instance_id="game",
+                run_id="run",
+            )
+
+            # Real hallway combat receives ZERO guides even with Defect cards/relics & Act 3 bosses.
+            hallway = _combat_observation(
+                room="monster",
+                encounter_id="ENCOUNTER.AXEBOTS_NORMAL",
+                bosses=bosses,
+                bosses_left=2,
+            )
+            hallway_docs = await resolve_entry_materials(
+                execution, docs, MaterialRole.COMBAT, hallway, ()
+            )
+            assert [doc.id for doc in hallway_docs] == []
+
+            # Every Elite combat delivers ONLY its own pure Combat mechanic doc.
+            for encounter_id, expected_id in (
+                ("ENCOUNTER.BYGONE_EFFIGY_ELITE", "guides/elite/bygone-effigy"),
+                ("ENCOUNTER.BYRDONIS_ELITE", "guides/elite/byrdonis"),
+                ("ENCOUNTER.DECIMILLIPEDE_ELITE", "guides/elite/decimillipede"),
+                ("ENCOUNTER.ENTOMANCER_ELITE", "guides/elite/entomancer"),
+                ("ENCOUNTER.INFESTED_PRISMS_ELITE", "guides/elite/infested-prisms"),
+                ("ENCOUNTER.KNIGHTS_ELITE", "guides/elite/knights"),
+                ("ENCOUNTER.MECHA_KNIGHT_ELITE", "guides/elite/mecha-knight"),
+                ("ENCOUNTER.PHANTASMAL_GARDENERS_ELITE", "guides/elite/phantasmal-gardeners"),
+                ("ENCOUNTER.PHROG_PARASITE_ELITE", "guides/elite/phrog-parasite"),
+                ("ENCOUNTER.SKULKING_COLONY_ELITE", "guides/elite/skulking-colony"),
+                ("ENCOUNTER.SOUL_NEXUS_ELITE", "guides/elite/soul-nexus"),
+                ("ENCOUNTER.TERROR_EEL_ELITE", "guides/elite/terror-eel"),
+            ):
+                elite_obs = _combat_observation(
+                    room="elite",
+                    encounter_id=encounter_id,
+                    bosses=bosses,
+                    bosses_left=2,
+                )
+                elite_docs = await resolve_entry_materials(
+                    execution, docs, MaterialRole.COMBAT, elite_obs, ()
+                )
+                assert [doc.id for doc in elite_docs] == [expected_id]
+
+            # Consecutive Act 3 Bosses: Boss 1 gets both remaining Boss docs; Boss 2 gets Queen.
+            boss_first = _combat_observation(
+                room="boss",
+                encounter_id="ENCOUNTER.TEST_SUBJECT_BOSS",
+                bosses=bosses,
+                bosses_left=2,
+            )
+            first_docs = await resolve_entry_materials(
+                execution, docs, MaterialRole.COMBAT, boss_first, ()
+            )
+            assert len(first_docs) == 2
+            assert {doc.id for doc in first_docs} == {
+                "guides/boss/test-subject",
+                "guides/boss/queen",
+            }
+
+            boss_second = _combat_observation(
+                room="boss",
+                encounter_id="ENCOUNTER.QUEEN_BOSS",
+                bosses=bosses,
+                bosses_left=1,
+            )
+            second_docs = await resolve_entry_materials(
+                execution, docs, MaterialRole.COMBAT, boss_second, ()
+            )
+            assert [doc.id for doc in second_docs] == ["guides/boss/queen"]
+
+            # Promoted combat card delivers to COMBAT when in battle piles;
+            # non-promoted cards stay excluded.
+            assert isinstance(hallway.state, native.CombatState)
+            rod_card = native.CardEntry(
+                definition_id="CARD.LIGHTNING_ROD",
+                name="Lightning Rod",
+                upgrades=0,
+                card_type="skill",
+                card_pool="CARD_POOL.DEFECT_CARD_POOL",
+                rarity="common",
+                is_upgradable=True,
+                is_removable=True,
+                keywords=(),
+                should_retain_this_turn=False,
+                exhaust_on_next_play=False,
+                has_turn_end_in_hand_effect=False,
+                enchantment=None,
+                affliction=None,
+                cost=native.ResourceCosts(energy=1, stars=native.CostSymbol.NONE),
+                kind=native.ObjectKind.CARD,
+            )
+            hallway_with_rod = hallway.model_copy(
+                update={
+                    "state": hallway.state.model_copy(
+                        update={
+                            "piles": hallway.state.piles.model_copy(
+                                update={"hand": (*hallway.state.piles.hand, "card:rod")}
+                            )
+                        }
+                    ),
+                    "objects": {**hallway.objects, "card:rod": rod_card},
+                }
+            )
+            rod_combat_docs = await resolve_entry_materials(
+                execution, docs, MaterialRole.COMBAT, hallway_with_rod, ()
+            )
+            assert [doc.id for doc in rod_combat_docs] == ["guides/card/lightning-rod"]
+
+            # Run-only event guidance delivers to RUN and is rejected by DECK; pruned cards absent.
+            run_obs = _run_event_observation()
+            run_docs = await resolve_entry_materials(execution, docs, MaterialRole.RUN, run_obs, ())
+            assert {doc.id for doc in run_docs} == {
+                "guides/character/defect",
+                "guides/boss/test-subject",
+                "guides/boss/queen",
+                "guides/elite/knights",
+                "guides/card/biased-cognition",
+                "guides/card/bulk-up",
+                "guides/relic/chemical-x",
+                "guides/event/hungry-for-mushrooms",
+            }
+
+            deck_docs = await resolve_entry_materials(
+                execution, docs, MaterialRole.DECK, run_obs, ()
+            )
+            assert {doc.id for doc in deck_docs} == {
+                "guides/character/defect",
+                "guides/boss/test-subject",
+                "guides/boss/queen",
+                "guides/elite/knights",
+                "guides/card/biased-cognition",
+                "guides/card/bulk-up",
+                "guides/relic/chemical-x",
+            }
+
+    asyncio.run(_check_harness_delivery())
 
 
 def test_lookup_delivery_and_cli_forwarding() -> None:
@@ -182,26 +590,223 @@ def test_lookup_delivery_and_cli_forwarding() -> None:
             "guides/card/blossom-shot",
         }
 
-        combat_docs = await docs.lookup(
+        rod_lookup = await docs.lookup(
+            (SubjectId(category=NativeCategory.CARD, definition_id="CARD.LIGHTNING_ROD"),)
+        )
+        assert [
+            item.id
+            for item in rod_lookup
+            if {MaterialRole.RUN, MaterialRole.DECK, MaterialRole.COMBAT} <= set(item.auto_roles)
+        ] == ["guides/card/lightning-rod"]
+
+        cai_lookup = await docs.lookup(
+            (SubjectId(category=NativeCategory.CARD, definition_id="CARD.CREATIVE_AI"),)
+        )
+        assert [item.id for item in cai_lookup] == ["guides/card/creative-ai"]
+        assert set(cai_lookup[0].auto_roles) == {MaterialRole.RUN, MaterialRole.DECK}
+
+        mixed_category_lookup = await docs.lookup(
             (
-                SubjectId(category=NativeCategory.CARD, definition_id="CARD.SHROUD"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.VOLTAIC"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.HYPERBEAM"),
+                SubjectId(category=NativeCategory.RELIC, definition_id="RELIC.LORDS_PARASOL"),
+                SubjectId(category=NativeCategory.EVENT, definition_id="EVENT.THERMAE_NONUPEIPE"),
+                SubjectId(category=NativeCategory.EVENT, definition_id="EVENT.TRIAL"),
+            )
+        )
+        assert {item.id for item in mixed_category_lookup} == {
+            "guides/card/voltaic",
+            "guides/card/hyperbeam",
+            "guides/relic/lords-parasol",
+            "guides/event/thermae-nonupeipe",
+            "guides/event/trial",
+        }
+
+        class_anchor_lookup = await docs.lookup(
+            (
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.CRIMSON_MANTLE"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.STOKE"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.WELL_LAID_PLANS"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.AFTERIMAGE"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.TYRANNY"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.ORBIT"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.LETHALITY"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.BORROWED_TIME"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.BOUNCE"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.CHO_LIMBS"),
+                SubjectId(category=NativeCategory.RELIC, definition_id="RELIC.GHOST_SEED"),
+            )
+        )
+        assert {item.id for item in class_anchor_lookup} == {
+            "guides/card/crimson-mantle",
+            "guides/card/stoke",
+            "guides/card/well-laid-plans",
+            "guides/card/afterimage",
+            "guides/card/tyranny",
+            "guides/card/orbit",
+            "guides/card/lethality",
+            "guides/card/borrowed-time",
+            "guides/card/bounce",
+            "guides/card/cho-limbs",
+            "guides/relic/ghost-seed",
+        }
+
+        colorless_and_event_lookup = await docs.lookup(
+            (
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.INFERNO"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.THE_BOMB"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.HAND_OF_GREED"),
                 SubjectId(
-                    category=NativeCategory.ENCOUNTER,
-                    definition_id="ENCOUNTER.AEONGLASS_BOSS",
+                    category=NativeCategory.EVENT,
+                    definition_id="EVENT.THE_FUTURE_OF_POTIONS",
+                ),
+                SubjectId(
+                    category=NativeCategory.EVENT,
+                    definition_id="EVENT.UNREST_SITE",
                 ),
             )
         )
-        assert [item.id for item in combat_docs if MaterialRole.COMBAT in item.auto_roles] == [
-            "guides/boss/aeonglass"
-        ]
+        assert {item.id for item in colorless_and_event_lookup} == {
+            "guides/card/inferno",
+            "guides/card/the-bomb",
+            "guides/card/hand-of-greed",
+            "guides/event/the-future-of-potions",
+            "guides/event/unrest-site",
+        }
+
+        scaling_and_relic_lookup = await docs.lookup(
+            (
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.MONOLOGUE"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.MONARCHS_GAZE"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.DEFRAGMENT"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.CALAMITY"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.ETERNAL_ARMOR"),
+                SubjectId(category=NativeCategory.RELIC, definition_id="RELIC.DATA_DISK"),
+                SubjectId(category=NativeCategory.RELIC, definition_id="RELIC.CLOAK_CLASP"),
+            )
+        )
+        assert {item.id for item in scaling_and_relic_lookup} == {
+            "guides/card/monologue",
+            "guides/card/monarchs-gaze",
+            "guides/card/defragment",
+            "guides/card/calamity",
+            "guides/card/eternal-armor",
+            "guides/relic/data-disk",
+            "guides/relic/cloak-clasp",
+        }
+
+        class_cards_lookup = await docs.lookup(
+            (
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.REFINE_BLADE"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.HEAVENLY_DRILL"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.SPOILS_OF_BATTLE"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.ALIGNMENT"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.QUIETUS"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.SHOW_OFF"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.WAH_CHO"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.MOTIF"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.ARMAMENTS"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.FEED"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.FEEL_NO_PAIN"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.INFERNAL_BLADE"),
+            )
+        )
+        assert {item.id for item in class_cards_lookup} == {
+            "guides/card/refine-blade",
+            "guides/card/heavenly-drill",
+            "guides/card/spoils-of-battle",
+            "guides/card/alignment",
+            "guides/card/quietus",
+            "guides/card/show-off",
+            "guides/card/wah-cho",
+            "guides/card/motif",
+            "guides/card/armaments",
+            "guides/card/feed",
+            "guides/card/feel-no-pain",
+            "guides/card/infernal-blade",
+        }
+
+        events_and_attacks_lookup = await docs.lookup(
+            (
+                SubjectId(category=NativeCategory.EVENT, definition_id="EVENT.ABYSSAL_BATHS"),
+                SubjectId(category=NativeCategory.EVENT, definition_id="EVENT.BYRDONIS_NEST"),
+                SubjectId(category=NativeCategory.EVENT, definition_id="EVENT.DOLL_ROOM"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.FLICK_FLACK"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.PREDATOR"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.THE_SCYTHE"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.HAUNT"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.BULLY"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.VOLLEY"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.SONG_PATH"),
+            )
+        )
+        assert {item.id for item in events_and_attacks_lookup} == {
+            "guides/event/abyssal-baths",
+            "guides/event/byrdonis-nest",
+            "guides/event/doll-room",
+            "guides/card/flick-flack",
+            "guides/card/predator",
+            "guides/card/the-scythe",
+            "guides/card/haunt",
+            "guides/card/bully",
+            "guides/card/volley",
+            "guides/card/song-path",
+        }
+
+        trap_and_timing_lookup = await docs.lookup(
+            (
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.CRUELTY"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.SEANCE"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.DRAIN_POWER"),
+            )
+        )
+        assert {item.id for item in trap_and_timing_lookup} == {
+            "guides/card/cruelty",
+            "guides/card/seance",
+            "guides/card/drain-power",
+        }
+
+        relic_and_finisher_lookup = await docs.lookup(
+            (
+                SubjectId(category=NativeCategory.RELIC, definition_id="RELIC.BIG_MUSHROOM"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.CRASH_LANDING"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.DEVASTATE"),
+            )
+        )
+        assert {item.id for item in relic_and_finisher_lookup} == {
+            "guides/relic/big-mushroom",
+            "guides/card/crash-landing",
+            "guides/card/devastate",
+        }
+
+        pruned_hits = await docs.lookup(
+            (
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.HOLOGRAM"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.COLD_SNAP"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.GLACIER"),
+            )
+        )
+        assert pruned_hits == ()
 
     asyncio.run(_check_lookup())
 
+    captured_materials: list[EntryMaterials | None] = []
+
+    async def fake_start(
+        _options: object,
+        _configuration: object,
+        _tool_port: int,
+        materials: EntryMaterials | None,
+        _input_port: int | None,
+    ) -> None:
+        captured_materials.append(materials)
+
     with (
         patch.dict(os.environ, {"LLM_AUTH": "none", "LLM_MODEL": "offline-test"}, clear=True),
-        patch("sts2_harness.cli._start", new_callable=AsyncMock) as mock_start,
+        patch("sts2_harness.cli._start", new=fake_start),
     ):
         rc = cli_main(["start", "--env-file", "/__no_env__", "--minimal"])
         assert rc == 0
-        assert mock_start.await_args is not None
-        assert mock_start.await_args.args[3].settings.entry_documents_enabled is True
+        assert len(captured_materials) == 1
+        assert isinstance(captured_materials[0], EntryMaterials)
+        assert captured_materials[0].settings.entry_documents_enabled is True

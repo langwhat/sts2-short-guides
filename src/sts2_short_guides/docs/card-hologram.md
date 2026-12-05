@@ -1,1 +1,0 @@
-`CARD.HOLOGRAM` (1E Skill, `Exhaust`; upgrade removes `Exhaust`): weak Act 1 trap when Discard holds starters and Energy is tight. Wait until late Act 2/3 with surplus Energy and strong non-exhausting targets (`CARD.CHILL+`, `CARD.FTL`, `CARD.GLACIER`, or unplayed key scaling discarded earlier) to recur.

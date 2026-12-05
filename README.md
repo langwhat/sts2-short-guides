@@ -2,11 +2,11 @@
 
 Compact, source-verified object-level gameplay guides for [slay-the-spire-2-harness](../slay-the-spire-2-harness) (`v0.114.0`, Ascension 10).
 
-This extension provides curated short entries (`EntryMaterials`) covering all 6 characters (`IRONCLAD`, `SILENT`, `DEFECT`, `REGENT`, `NECROBINDER`, `FOOL`), all 8 Ancient event pools (`EVENT.NEOW` through `EVENT.VAKUU`), all 12 Act 1–3 Bosses, all 12 Elites, 12 high-impact Events, 10 owned/shop Relics, and 85 high-divergence Cards.
+This extension provides curated short entries (`EntryMaterials`) covering all 6 characters (`IRONCLAD`, `SILENT`, `DEFECT`, `REGENT`, `NECROBINDER`, `FOOL`), all 8 Ancient event pools (`EVENT.NEOW` through `EVENT.VAKUU`), all 12 Act 1–3 Bosses, all 12 Elites, 22 high-impact Events, 12 owned/shop Relics, and 94 high-divergence Cards.
 
 ## Layout
 
-- `src/sts2_short_guides/docs/` — 145 compact Markdown guides (~56 KB total; only the 12 Act 1–3 Bosses auto-load in Combat).
+- `src/sts2_short_guides/docs/` — 166 compact Markdown guides (~67 KB total; only the 12 Act 1–3 Bosses plus the 2 allowlisted lethal Elites `ENCOUNTER.INFESTED_PRISMS_ELITE` and `ENCOUNTER.TERROR_EEL_ELITE` auto-load in Combat).
 - `src/sts2_short_guides/provider.py` — typed `DocumentSource` table and `entry_materials()` factory.
 - `src/sts2_short_guides/entry.py` — CLI entry point `sts2-short-guides` wrapping `sts2_harness.cli.main`.
 - `tests/test_pack.py` — offline integrity, role-boundary, and budget verification.

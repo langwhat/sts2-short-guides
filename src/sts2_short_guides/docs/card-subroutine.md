@@ -1,0 +1,1 @@
+`CARD.SUBROUTINE` (1E -> 0E+ Uncommon Power): grants +1 Energy whenever you play a subsequent Power card (does not refund itself). Skip in Act 1 when Power count is low; high-value Act 2-3 accelerator in Power-dense decks (`CARD.MACHINE_LEARNING`, `CARD.DEFRAGMENT`, `CARD.BULK_UP`, `CARD.COOLANT`, `CARD.CAPACITOR`, `CARD.ITERATION`, `CARD.ECHO_FORM`).

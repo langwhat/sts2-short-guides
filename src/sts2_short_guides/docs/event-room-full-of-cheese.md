@@ -1,0 +1,1 @@
+In `EVENT.ROOM_FULL_OF_CHEESE`, Defect, Necrobinder, and Regent strongly favor `GORGE` (pick 2 of 8 Common cards at zero HP cost) for consistent class Commons without risking HP; Ironclad often prefers `SEARCH` (HP loss for `RELIC.CHOSEN_CHEESE`) when HP/sustain comfortably absorbs the hit, while Silent and Fool split based on current HP and Common-card needs.

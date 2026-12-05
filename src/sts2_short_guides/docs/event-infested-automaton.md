@@ -1,0 +1,1 @@
+In `EVENT.INFESTED_AUTOMATON`, choose based on class card-pool quality: Defect and Necrobinder strongly favor `TOUCH_CORE` (random 0-cost card) for reliable tempo over high-variance Powers, whereas Regent and Fool strongly favor `STUDY` (random Power) for high-impact scaling; Ironclad and Silent split based on whether the deck needs cheap tempo or Power scaling.

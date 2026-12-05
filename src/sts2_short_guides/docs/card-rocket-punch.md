@@ -1,0 +1,1 @@
+`CARD.ROCKET_PUNCH` (2E Uncommon Attack): deals 13 and draws 1 (14 and draws 2+; high upgrade value). Whenever you generate a Status card (`CARD.BOOST_AWAY`, `CARD.FIGHT_THROUGH`, `CARD.OVERCLOCK`, `CARD.TURBO`), its cost drops by 1 until played from any pile—turning into 0-cost draw+damage that recurs with `CARD.ALL_FOR_ONE` (enemy Statuses do not discount it).

@@ -1,0 +1,1 @@
+`RELIC.STONE_CALENDAR` (Rare): 52 unpowered AoE at end of Turn 7 only. Expensive shop bait with zero defense or scaling on turns 1-6; never buy over combat relics, core deck cards, removals, or Boss potions.

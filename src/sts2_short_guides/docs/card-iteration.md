@@ -1,0 +1,1 @@
+`CARD.ITERATION` (1E Uncommon Power): the first Status card you draw each turn draws 2 (3+) cards. Turns both self-generated Statuses (`CARD.BOOST_AWAY`, `CARD.FIGHT_THROUGH`, `CARD.OVERCLOCK`, `CARD.TURBO`) and Boss Statuses (`ENCOUNTER.TEST_SUBJECT_BOSS`, `ENCOUNTER.AEONGLASS_BOSS`) into net card advantage; strongest in Acts 2-3.

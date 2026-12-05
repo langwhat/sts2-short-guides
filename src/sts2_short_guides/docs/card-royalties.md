@@ -1,0 +1,1 @@
+`CARD.ROYALTIES` (1E Rare Power): grants 30 (40+) extra Gold after combat ends. Zero combat impact—costs 1 Energy and a draw slot every fight while failing to help win Elites or Bosses. Hard skip across all acts over real combat Rares (`CARD.TYRANNY`, `CARD.ARSENAL`, `CARD.BIG_BANG`, `CARD.MAKE_IT_SO`, `CARD.BOMBARDMENT`, `CARD.VOID_FORM`, `CARD.BUNDLE_OF_JOY`).

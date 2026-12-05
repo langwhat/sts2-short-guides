@@ -1,0 +1,1 @@
+In `EVENT.ZEN_WEAVER`, skip `BREATHING_TECHNIQUES` (25g `CARD.ENLIGHTENMENT`). Defect, Ironclad, and usually Silent favor `EMOTIONAL_AWARENESS` (125g remove 1) to preserve Gold for high-impact Shops; Regent, Necrobinder, and Fool often take `ARACHNID_ACUPUNCTURE` (250g remove 2) when carrying spare Gold and multiple removable basics/curses.

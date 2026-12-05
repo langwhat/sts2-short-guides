@@ -1,0 +1,1 @@
+`RELIC.KIFUDA` (Shop): on pickup, enchants up to 3 chosen cards with `ENCHANTMENT.ADROIT` (+3 powered Block when played). High-priority Shop buy across all classes—enchant 0-cost cards, repeatable cycle Skills, or frequently played Attacks (such as Shiv generators, cheap draw, or core Melodies) to turn routine turns into steady free Block that scales with Dexterity.

@@ -1,0 +1,1 @@
+`CARD.SYNTHESIS` (2E Uncommon Attack, 14/20+ dmg, next Power costs 0): hard skip in rewards and shops unless already running multiple 3E Powers (e.g., `CARD.ECHO_FORM`) with energy surplus—paying 2E plus a draw slot merely breaks even on 1-2E Powers and bricks once Powers are installed.

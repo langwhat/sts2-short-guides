@@ -1,0 +1,1 @@
+`CARD.TEMPEST` (XE Uncommon Skill): channels X (X+1+) Lightning Orbs. Strong skip in normal runs—dumping your turn's Energy leaves you unblocked and evicts Frost orbs for mediocre random damage. Narrow late-game exception only with heavy Energy ramp (`CARD.DOUBLE_ENERGY`, `CARD.TURBO`, `CARD.SUPERCRITICAL`, `RELIC.ICE_CREAM`) plus `CARD.THUNDER` and covered defense.

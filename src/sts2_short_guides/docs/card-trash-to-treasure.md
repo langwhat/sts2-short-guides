@@ -1,0 +1,1 @@
+`CARD.TRASH_TO_TREASURE` (1E -> 0E+ Rare Power): channels 1 random Orb whenever you generate a Status card (player-created Statuses only). Selective pickup once player-Status generators (`CARD.FIGHT_THROUGH` -> 13 Block + 2 Orbs, `CARD.BOOST_AWAY`, `CARD.OVERCLOCK`, `CARD.TURBO`) are present; skip without Status generation, and keep very low rest-site Smith priority.

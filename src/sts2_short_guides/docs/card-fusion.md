@@ -1,0 +1,1 @@
+`CARD.FUSION` (1E Uncommon Skill, `Exhaust`; upgrade removes `Exhaust`): channels 1 Plasma Orb. Skip in early Act 1 where spending 1E for zero immediate damage or Block causes heavy hallway and Elite bleed. Viable in Acts 2-3 once high-cost payoffs or heavy draw (`CARD.SKIM`, `CARD.GLACIER`, `CARD.ECHO_FORM`, `CARD.ICE_LANCE`) convert recurring Plasma energy into decisive turns.

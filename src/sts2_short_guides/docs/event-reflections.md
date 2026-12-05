@@ -1,1 +1,1 @@
-In `EVENT.REFLECTIONS`, Shatter duplicates your entire deck (every Strike, Defend, Curse) + `CARD.BAD_LUCK`, ruining Act 3 consistency. Prefer Touch a Mirror unless your deck is <=15 cards with near-zero basics.
+In `EVENT.REFLECTIONS`, always prefer `TOUCH_A_MIRROR` (randomly downgrades up to 2 upgraded cards, then randomly upgrades up to 4 eligible cards—up to net +2) over `SHATTER` (duplicates your entire deck including basics/curses plus `CARD.BAD_LUCK`, severely diluting consistency outside rare tiny starter-free decks).
