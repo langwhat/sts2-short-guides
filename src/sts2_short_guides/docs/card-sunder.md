@@ -1,0 +1,1 @@
+`CARD.SUNDER`: 3E Uncommon Defect Attack dealing 26 (34+) and refunding 3 Energy only on kill. Severe brick trap: dead weight against high-HP Elites and Bosses where it cannot kill, clogging 3-Energy hands and stalling orb setup; skip unless backed by `RELIC.SNECKO_EYE` or massive surplus energy.

@@ -1,0 +1,1 @@
+`CARD.SYNCHRONIZE`: 1E Uncommon Defect Skill granting temporary Focus for this turn only equal to 1 (2+) per distinct orb type currently channeled. Trap in focused Frost or Lightning decks (grants only +1 or +2 temporary Focus for a draw slot and energy); skip unless reliably maintaining 3+ orb types.

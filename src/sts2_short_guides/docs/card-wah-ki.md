@@ -1,0 +1,1 @@
+`CARD.WAH_KI`: 1E Uncommon Fool dual-melody (`Wah` and `Ki`) Attack dealing 3x2 (4x2+) and placing 1 chosen card from discard on top of your draw pile. High-value Fool connector: lights two melodies in one play, advances `POWER.IMPALED_POWER` by two hits and doubles Strength scaling, and sets up next-turn core draws.

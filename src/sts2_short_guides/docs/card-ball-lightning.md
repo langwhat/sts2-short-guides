@@ -1,0 +1,1 @@
+`CARD.BALL_LIGHTNING`: 1E Common Attack dealing 7 (10+) and channeling 1 Lightning orb. Acceptable solely as an early Act 1 frontload bridge when starter damage is missing; skip from late Act 1 onward because it clogs reshuffles and dilutes Frost, Focus, and 0-cost cycle engines.

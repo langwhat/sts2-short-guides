@@ -1,0 +1,1 @@
+`RELIC.TWISTED_FUNNEL`: Silent Uncommon relic applying 4 `POWER.POISON_POWER` to all enemies at the start of Turn 1. High-value Silent shop pickup: strips 1 layer of enemy Artifact on Turn 1 immediately and jump-starts Poison engines.

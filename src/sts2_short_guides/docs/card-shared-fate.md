@@ -1,0 +1,1 @@
+`CARD.SHARED_FATE`: 0E Rare Necrobinder Exhaust Skill permanently reducing your own Strength by 2 (even when upgraded) and one target enemy's Strength by 2 (3+). Severe trap: enemy Artifact eats the debuff while you still lose 2 permanent Strength, crippling attack output across long Boss fights; skip.

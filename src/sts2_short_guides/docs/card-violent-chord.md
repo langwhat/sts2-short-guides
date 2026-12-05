@@ -1,0 +1,1 @@
+`CARD.VIOLENT_CHORD`: 1E Uncommon Fool Power dealing 7 (9+) unpowered AoE damage on only the FIRST `Wah` card played each turn. Slow scaling trap: caps at one unpowered trigger per turn, ignores Strength and Vulnerable, and cannot outscale Act 2-3 Elites or Bosses; skip.

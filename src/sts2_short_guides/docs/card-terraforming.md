@@ -1,0 +1,1 @@
+`CARD.TERRAFORMING`: 1E Uncommon Regent Skill granting 7 (10+) `POWER.VIGOR_POWER` for your next attack. Low-impact filler trap: spends 1 Energy and a draw slot for modest flat damage while generating zero Stars and zero Block; skip.

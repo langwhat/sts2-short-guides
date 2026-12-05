@@ -1,0 +1,1 @@
+`CARD.KI_CHANT`: 1E Common `Ki` Skill inspecting the top 3 (4+) cards of your draw pile (shuffling discard underneath if short), putting 1 into hand and discarding the rest. Strong Fool consistency workhorse: simultaneously activates `Ki` melody, digs directly for core pieces or block, and accelerates reshuffles.

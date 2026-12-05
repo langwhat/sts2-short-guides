@@ -1,0 +1,1 @@
+`CARD.STEADY_CADENCE`: 1E Uncommon Fool Attack with NO melody tag dealing 10 (13+) and drawing 1 card per distinct melody type (`Wah`, `Cho`, `Ki`) already played this turn. Tempo trap: draws 0 when played first, fails to advance melodies itself, and frequently bricks into a plain 1E attack; skip by default unless running abundant energy and effortless multi-melody openers.

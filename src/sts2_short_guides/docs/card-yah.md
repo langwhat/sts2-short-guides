@@ -1,0 +1,1 @@
+`CARD.YAH`: 1E Rare Fool Power granting 1 (2+) Energy the first time an Arrow is dislodged each turn. Strong repeatable energy engine once your deck regularly shoots and retrieves arrows; upgrading doubles its energy payout.

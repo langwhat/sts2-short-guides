@@ -1,0 +1,1 @@
+`RELIC.THUMBSCREW`: Event relic (`EVENT.MUSEUM_OF_TORTURE`, costs a random Curse) adding +1 hit only to multi-hit Attacks (native hit count greater than 1; single-hit Attacks gain nothing). Worth taking mainly on multi-hit Fool or Regent decks; avoid accepting a Curse for it on Defect, Silent, or Necrobinder decks lacking multi-hit Attack cores.

@@ -1,0 +1,1 @@
+`CARD.RAMPAGE`: 1E Uncommon Ironclad Attack dealing 10 base damage and gaining +5 (+10+) permanent combat damage per play. Scaling trap in normal decks: too slow to outpace Act 2-3 Bosses without extreme thinning and `CARD.HEADBUTT`-style recursion; skip by default.

@@ -1,0 +1,1 @@
+`CARD.END_OF_DAYS`: 3E Rare Skill applying 29 (37+) `POWER.DOOM_POWER` to all enemies and immediately executing enemies whose HP is at or below Doom. Too slow and energy-heavy with zero Block for Act 2-3 Elites and high-HP Bosses; skip unless running abundant energy and dedicated Doom support.

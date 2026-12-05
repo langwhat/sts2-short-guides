@@ -1,0 +1,1 @@
+`EVENT.MORPHIC_GROVE`: `GROUP` spends ALL current Gold (not just 100 Gold) to randomly transform 2 chosen cards; `LONER` grants +5 Max HP for free. Take `GROUP` on two basic Strikes when holding modest Gold (roughly 100-200 Gold, especially on Fool and starter-heavy Act 1 decks); switch to `LONER` when carrying a large Gold bank reserved for an upcoming Shop.

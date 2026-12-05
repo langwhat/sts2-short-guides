@@ -1,0 +1,1 @@
+`CARD.DEATH_MARCH`: 1E Uncommon Attack dealing 8 (9+) plus 4 (6+) per extra card drawn this turn beyond the normal turn-start draw. Without a dense mid-turn draw engine it plays as a weak flat attack that dilutes Osty, Lethality, and Ethereal plans; skip by default.

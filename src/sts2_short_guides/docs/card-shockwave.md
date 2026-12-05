@@ -1,0 +1,1 @@
+`CARD.SHOCKWAVE`: 2E Uncommon Colorless Exhaust Skill applying 3 (5+) `POWER.WEAK_POWER` and `POWER.VULNERABLE_POWER` to all enemies. High-value shop buy for attack-based decks and Necrobinder/Ironclad/Fool (covers multi-enemy mitigation and burst in one Exhaust slot); lower priority on pure orb Defect that gains little from Vulnerable.

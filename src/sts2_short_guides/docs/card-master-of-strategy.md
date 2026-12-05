@@ -1,0 +1,1 @@
+`CARD.MASTER_OF_STRATEGY`: 0E Rare Colorless Exhaust Skill drawing 3 (4+) cards. Top shop and Colorless pickup across all classes (especially Fool, Ironclad, and setup-dependent decks): costs zero Energy, exits the reshuffle after use, and accelerates Turn-1 core arrival.

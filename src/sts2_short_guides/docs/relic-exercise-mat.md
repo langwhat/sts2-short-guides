@@ -1,0 +1,1 @@
+`RELIC.EXERCISE_MAT`: Fool Common relic granting 6 `POWER.STRETCH_POWER` on Turn 1 (+6 Block on your next Block card). Solid affordable shop buy for Fool to stabilize Turn-1 opening damage across Elites and Bosses.

@@ -1,0 +1,1 @@
+`RELIC.UNCEASING_TOP`: Rare relic drawing 1 card whenever your hand becomes empty during your play phase. Rarely triggers in normal energy-bounded or Retain decks and is completely blank when holding unplayable cards; skip in shops.

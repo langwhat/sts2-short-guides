@@ -1,0 +1,1 @@
+`CARD.THRASH`: 1E Rare Ironclad Attack dealing 4x2 (6x2+), then randomly Exhausting 1 Attack in hand to add its modified damage to each hit for the combat. High-variance trap: risks burning key finishers or defensive Attacks while relying on slow combat-only scaling; skip unless running a dedicated exhaust-fodder Attack shell.

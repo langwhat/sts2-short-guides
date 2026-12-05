@@ -1,0 +1,1 @@
+`CARD.MOURNING_BLOW`: 0E Common Fool Attack dealing 10 (15+) then transforming itself into `CARD.SADNESS` (Retain, Unplayable) in hand. Tempo trap: every play permanently locks a hand slot with an unplayable Retain Status unless you hold reliable discard or exhaust cleaners; skip by default.

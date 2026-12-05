@@ -1,0 +1,1 @@
+`CARD.SORROWFUL_STRIKE`: 1E Common Fool Attack dealing 13 (17+) and adding `CARD.SADNESS` (Retain, Unplayable) to hand. Avoid as a scaling and hand-cap trap: repeated plays clog hand space permanently without dedicated discard or exhaust cleaners.

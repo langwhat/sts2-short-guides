@@ -1,0 +1,1 @@
+`CARD.MAYHEM`: 2E (1E+) Rare Colorless Power automatically playing the top card of your draw pile for free at each turn start before drawing. High-value shop pickup once upgraded or energy-backed (especially on Defect and Fool), providing free tempo and card velocity every turn; skip only in fragile decks packed with self-harm, turn-ending, or unintended-Exhaust liabilities.

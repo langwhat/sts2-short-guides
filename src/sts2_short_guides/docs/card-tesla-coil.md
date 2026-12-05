@@ -1,0 +1,1 @@
+`CARD.TESLA_COIL`: 0E Uncommon Defect Attack dealing 3 (4+) and triggering all channeled Lightning orbs' passive once (twice when upgraded) on the target. Parasitic filler without heavy dedicated Lightning density: blanks whenever slots hold Frost or Dark orbs and adds zero Focus or defense; skip by default.

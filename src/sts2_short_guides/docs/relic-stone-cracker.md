@@ -1,0 +1,1 @@
+`RELIC.STONE_CRACKER`: Uncommon relic that randomly upgrades up to 2 cards in your draw pile temporarily for each combat (not permanently). Very poor shop Gold efficiency, especially once key deck cards are already upgraded; skip in shops.
