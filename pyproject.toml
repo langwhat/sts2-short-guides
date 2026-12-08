@@ -2,6 +2,7 @@
 name = "sts2-short-guides"
 version = "0.1.0"
 description = "Compact, source-verified short gameplay guides for Slay the Spire 2 (sts2-harness extension)"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = ["sts2-harness"]
 
