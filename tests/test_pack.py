@@ -24,8 +24,20 @@ from sts2_short_guides.entry import main as cli_main
 
 DOCS_DIR = Path(__file__).resolve().parent.parent / "src" / "sts2_short_guides" / "docs"
 
-PROMOTED_COMBAT_ELITE_DOCS = frozenset(
+EXPECTED_COMBAT_DOCS = frozenset(
     {
+        "guides/boss/test-subject",
+        "guides/boss/aeonglass",
+        "guides/boss/queen",
+        "guides/boss/vantom",
+        "guides/boss/the-insatiable",
+        "guides/boss/waterfall-giant",
+        "guides/boss/kaiser-crab",
+        "guides/boss/soul-fysh",
+        "guides/boss/knowledge-demon",
+        "guides/boss/ceremonial-beast",
+        "guides/boss/the-kin",
+        "guides/boss/lagavulin-matriarch",
         "guides/elite/bygone-effigy",
         "guides/elite/byrdonis",
         "guides/elite/decimillipede",
@@ -39,33 +51,6 @@ PROMOTED_COMBAT_ELITE_DOCS = frozenset(
         "guides/elite/soul-nexus",
         "guides/elite/terror-eel",
     }
-)
-
-PROMOTED_COMBAT_CARD_DOCS = frozenset(
-    {
-        "guides/card/lightning-rod",
-    }
-)
-
-EXPECTED_COMBAT_DOCS = (
-    frozenset(
-        {
-            "guides/boss/test-subject",
-            "guides/boss/aeonglass",
-            "guides/boss/queen",
-            "guides/boss/vantom",
-            "guides/boss/the-insatiable",
-            "guides/boss/waterfall-giant",
-            "guides/boss/kaiser-crab",
-            "guides/boss/soul-fysh",
-            "guides/boss/knowledge-demon",
-            "guides/boss/ceremonial-beast",
-            "guides/boss/the-kin",
-            "guides/boss/lagavulin-matriarch",
-        }
-    )
-    | PROMOTED_COMBAT_ELITE_DOCS
-    | PROMOTED_COMBAT_CARD_DOCS
 )
 
 CATEGORY_PREFIX: dict[str, str] = {
@@ -382,10 +367,7 @@ def test_role_boundaries() -> None:
         elif source.id.startswith(("guides/ancient/", "guides/event/")):
             assert source.auto_roles == (MaterialRole.RUN,)
         elif source.id.startswith(deck_run_prefixes):
-            if source.id in PROMOTED_COMBAT_CARD_DOCS:
-                assert set(source.auto_roles) == all_roles
-            else:
-                assert set(source.auto_roles) == deck_run_roles
+            assert set(source.auto_roles) == deck_run_roles
         else:
             raise AssertionError(f"Unexpected document namespace: {source.id}")
 
@@ -501,8 +483,7 @@ def test_combat_isolation_and_delivery_contracts() -> None:
             )
             assert [doc.id for doc in second_docs] == ["guides/boss/queen"]
 
-            # Promoted combat card delivers to COMBAT when in battle piles;
-            # non-promoted cards stay excluded.
+            # Card guides never auto-load in COMBAT even when held in hand.
             assert isinstance(hallway.state, native.CombatState)
             rod_card = native.CardEntry(
                 definition_id="CARD.LIGHTNING_ROD",
@@ -537,7 +518,7 @@ def test_combat_isolation_and_delivery_contracts() -> None:
             rod_combat_docs = await resolve_entry_materials(
                 execution, docs, MaterialRole.COMBAT, hallway_with_rod, ()
             )
-            assert [doc.id for doc in rod_combat_docs] == ["guides/card/lightning-rod"]
+            assert [doc.id for doc in rod_combat_docs] == []
 
             # Run-only event guidance delivers to RUN and is rejected by DECK; pruned cards absent.
             run_obs = _run_event_observation()
@@ -593,11 +574,8 @@ def test_lookup_delivery_and_cli_forwarding() -> None:
         rod_lookup = await docs.lookup(
             (SubjectId(category=NativeCategory.CARD, definition_id="CARD.LIGHTNING_ROD"),)
         )
-        assert [
-            item.id
-            for item in rod_lookup
-            if {MaterialRole.RUN, MaterialRole.DECK, MaterialRole.COMBAT} <= set(item.auto_roles)
-        ] == ["guides/card/lightning-rod"]
+        assert [item.id for item in rod_lookup] == ["guides/card/lightning-rod"]
+        assert set(rod_lookup[0].auto_roles) == {MaterialRole.RUN, MaterialRole.DECK}
 
         cai_lookup = await docs.lookup(
             (SubjectId(category=NativeCategory.CARD, definition_id="CARD.CREATIVE_AI"),)

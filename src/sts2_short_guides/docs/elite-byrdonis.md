@@ -1,1 +1,1 @@
-`MONSTER.BYRDONIS` (90 HP, A8+) gains Strength every enemy turn, rapidly multiplying its multi-hit Peck. Push frontloaded single-target damage for a 3-4 turn kill and prioritize Weak or dense Block on buffed multi-hit turns.
+`MONSTER.BYRDONIS` scales Strength every turn into heavy multi-hits. Push frontloaded single-target damage for a 3-4 turn kill and prioritize Weak or dense Block on buffed multi-hit turns.

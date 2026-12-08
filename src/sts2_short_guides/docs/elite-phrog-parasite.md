@@ -1,1 +1,1 @@
-`MONSTER.PHROG_PARASITE` (66-68 HP, A8+) mixes multi-hits with `CARD.INFECTION`, then spawns four non-minion `MONSTER.WRIGGLER` (18-22 HP) that all must die and scale with Strength. Save AoE or multi-target cleanup for the 4 Wrigglers and keep Block density high through clogged hands.
+The spawned `MONSTER.WRIGGLER`s are non-minions that all must die and scale with Strength. Save AoE or multi-target cleanup for the swarm and keep Block density high through `CARD.INFECTION`-clogged hands.

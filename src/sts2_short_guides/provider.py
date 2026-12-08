@@ -111,7 +111,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/aeonglass",
         "ENCOUNTER.AEONGLASS_BOSS",
-        "535 HP (A8+), opens with 3 `POWER.ARTIFACT_POWER` and...",
+        "Punishes high card-play volume via...",
         "boss-aeonglass.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.AEONGLASS_BOSS",
@@ -120,7 +120,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/ceremonial-beast",
         "ENCOUNTER.CEREMONIAL_BEAST_BOSS",
-        "262 HP (A8+); turn 1 gains `POWER.PLOW_POWER` (`160` at A9+...",
+        "Burst past `POWER.PLOW_POWER`'s threshold quickly once active...",
         "boss-ceremonial-beast.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.CEREMONIAL_BEAST_BOSS",
@@ -129,7 +129,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/kaiser-crab",
         "ENCOUNTER.KAISER_CRAB_BOSS",
-        "`MONSTER.CRUSHER` (219 HP, left) and `MONSTER.ROCKET` (209 HP...",
+        "Under `POWER.SURROUNDED_POWER`, face the heavier incoming...",
         "boss-kaiser-crab.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.KAISER_CRAB_BOSS",
@@ -138,7 +138,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/knowledge-demon",
         "ENCOUNTER.KNOWLEDGE_DEMON_BOSS",
-        "399 HP; on turns 1, 5, and 9 forces a permanent combat debuff...",
+        "Default to `CARD.DISINTEGRATION` over permanent draw...",
         "boss-knowledge-demon.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.KNOWLEDGE_DEMON_BOSS",
@@ -147,7 +147,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/lagavulin-matriarch",
         "ENCOUNTER.LAGAVULIN_MATRIARCH_BOSS",
-        "233 HP; sleeps 3 turns with 12 `POWER.PLATING_POWER`...",
+        "Spend the first two sleep turns playing Powers and setup...",
         "boss-lagavulin-matriarch.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.LAGAVULIN_MATRIARCH_BOSS",
@@ -156,7 +156,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/queen",
         "ENCOUNTER.QUEEN_BOSS",
-        "`MONSTER.QUEEN` (419 HP, A8+) opens with...",
+        "Killing `MONSTER.QUEEN` wins immediately. Focus damage and...",
         "boss-queen.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.QUEEN_BOSS",
@@ -165,7 +165,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/soul-fysh",
         "ENCOUNTER.SOUL_FYSH_BOSS",
-        "221 HP; turn 1 adds 2 `CARD.BECKON` (6 unblockable damage if...",
+        "Frontload burst damage on Turns 1-4 before...",
         "boss-soul-fysh.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.SOUL_FYSH_BOSS",
@@ -174,7 +174,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/test-subject",
         "ENCOUNTER.TEST_SUBJECT_BOSS",
-        "3 forms (111 / 212 / 313 HP, A8+); Form 1 alternates `22 -> 16...",
+        "Three-form fight with a mandatory respawn turn between forms...",
         "boss-test-subject.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.TEST_SUBJECT_BOSS",
@@ -183,7 +183,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/the-insatiable",
         "ENCOUNTER.THE_INSATIABLE_BOSS",
-        "341 HP (A8+); turn 1 applies 4 `POWER.SANDPIT_POWER` (lethal at...",
+        "`POWER.SANDPIT_POWER` forces instant death at 0 bypassing...",
         "boss-the-insatiable.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.THE_INSATIABLE_BOSS",
@@ -192,7 +192,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/the-kin",
         "ENCOUNTER.THE_KIN_BOSS",
-        "`MONSTER.KIN_PRIEST` (199 HP, A8+) starts with two...",
+        "Killing `MONSTER.KIN_PRIEST` ends the fight automatically...",
         "boss-the-kin.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.THE_KIN_BOSS",
@@ -201,7 +201,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/vantom",
         "ENCOUNTER.VANTOM_BOSS",
-        "183 HP + 9 `POWER.SLIPPERY_POWER` (first 9 unblocked HP hits are...",
+        "Strip `POWER.SLIPPERY_POWER` quickly with cheap or multi-hit...",
         "boss-vantom.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.VANTOM_BOSS",
@@ -210,7 +210,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/waterfall-giant",
         "ENCOUNTER.WATERFALL_GIANT_BOSS",
-        "250 HP (A8+); Turn 1 Pressurize grants 20...",
+        "Killing it before Turn 1 Pressurize ends combat immediately...",
         "boss-waterfall-giant.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.WATERFALL_GIANT_BOSS",
@@ -1249,7 +1249,7 @@ SOURCES: tuple[DocumentSource, ...] = (
         "card-lightning-rod.md",
         NativeCategory.CARD,
         "CARD.LIGHTNING_ROD",
-        _ROLES_ALL,
+        _ROLES_DECK_RUN,
     ),
     _doc(
         "guides/card/loop",
@@ -2190,7 +2190,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/bygone-effigy",
         "ENCOUNTER.BYGONE_EFFIGY_ELITE",
-        "`MONSTER.BYGONE_EFFIGY` (132 HP, A8+) skips attacking 2 turns...",
+        "Play cheap or non-attack cards before your strongest Attacks...",
         "elite-bygone-effigy.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.BYGONE_EFFIGY_ELITE",
@@ -2199,7 +2199,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/byrdonis",
         "ENCOUNTER.BYRDONIS_ELITE",
-        "`MONSTER.BYRDONIS` (90 HP, A8+) gains Strength every enemy turn...",
+        "`MONSTER.BYRDONIS` scales Strength every turn into heavy...",
         "elite-byrdonis.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.BYRDONIS_ELITE",
@@ -2208,7 +2208,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/decimillipede",
         "ENCOUNTER.DECIMILLIPEDE_ELITE",
-        "Three segments (46-52 HP, A8+) hold `POWER.REATTACH_POWER`: any...",
+        "A segment downed on your turn skips the next enemy turn...",
         "elite-decimillipede.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.DECIMILLIPEDE_ELITE",
@@ -2217,7 +2217,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/entomancer",
         "ENCOUNTER.ENTOMANCER_ELITE",
-        "`MONSTER.ENTOMANCER` (165 HP, A8+) loops `3x8 -> 20 -> Spit`...",
+        "While `MONSTER.ENTOMANCER` survives, favor heavy single-hit...",
         "elite-entomancer.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.ENTOMANCER_ELITE",
@@ -2226,7 +2226,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/infested-prisms",
         "ENCOUNTER.INFESTED_PRISMS_ELITE",
-        "`MONSTER.INFESTED_PRISM` (171 HP, A8+) never blocks and opens...",
+        "Price every Tainted Skill by net HP change (effective Block or...",
         "elite-infested-prisms.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.INFESTED_PRISMS_ELITE",
@@ -2235,7 +2235,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/knights",
         "ENCOUNTER.KNIGHTS_ELITE",
-        "Three knights (`MONSTER.FLAIL_KNIGHT` 108...",
+        "Killing `MONSTER.MAGI_KNIGHT` restores upgrades stripped by...",
         "elite-knights.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.KNIGHTS_ELITE",
@@ -2244,7 +2244,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/mecha-knight",
         "ENCOUNTER.MECHA_KNIGHT_ELITE",
-        "`MONSTER.MECHA_KNIGHT` (320 HP, A8+) starts with 3...",
+        "Strip `POWER.ARTIFACT_POWER` with cheap debuffs before key...",
         "elite-mecha-knight.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.MECHA_KNIGHT_ELITE",
@@ -2253,7 +2253,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/phantasmal-gardeners",
         "ENCOUNTER.PHANTASMAL_GARDENERS_ELITE",
-        "Four `MONSTER.PHANTASMAL_GARDENER` (27-32 HP, A8+) stagger...",
+        "Lead with lethal or heavy hits to deal damage before...",
         "elite-phantasmal-gardeners.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.PHANTASMAL_GARDENERS_ELITE",
@@ -2262,7 +2262,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/phrog-parasite",
         "ENCOUNTER.PHROG_PARASITE_ELITE",
-        "`MONSTER.PHROG_PARASITE` (66-68 HP, A8+) mixes multi-hits with...",
+        "The spawned `MONSTER.WRIGGLER`s are non-minions that all must...",
         "elite-phrog-parasite.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.PHROG_PARASITE_ELITE",
@@ -2271,7 +2271,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/skulking-colony",
         "ENCOUNTER.SKULKING_COLONY_ELITE",
-        "`MONSTER.SKULKING_COLONY` (80 HP, A8+) caps HP damage at 20 per...",
+        "`POWER.HARDENED_SHELL_POWER` caps HP loss per side's turn...",
         "elite-skulking-colony.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.SKULKING_COLONY_ELITE",
@@ -2280,7 +2280,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/soul-nexus",
         "ENCOUNTER.SOUL_NEXUS_ELITE",
-        "`MONSTER.SOUL_NEXUS` (254 HP, A8+) always opens Turn 1 with...",
+        "Race with fast single-target damage backed by reliable Block...",
         "elite-soul-nexus.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.SOUL_NEXUS_ELITE",
@@ -2289,7 +2289,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/terror-eel",
         "ENCOUNTER.TERROR_EEL_ELITE",
-        "`MONSTER.TERROR_EEL` (150 HP, A8+) alternates 18 and `4x3` (A9+...",
+        "`POWER.VIGOR_POWER` from Thrash persists through Stun and...",
         "elite-terror-eel.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.TERROR_EEL_ELITE",

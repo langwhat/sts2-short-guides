@@ -1,1 +1,1 @@
-`MONSTER.BYGONE_EFFIGY` (132 HP, A8+) skips attacking 2 turns before huge single hits (25 at A9+ after +10 Strength on Turn 2), while `POWER.SLOW_POWER` amplifies later hits per card played. Play cheap or non-attack cards before your strongest Attacks to burst it in the 2-turn window; if it reaches Turn 3, hold Weak or heavy Block for the single hit.
+Play cheap or non-attack cards before your strongest Attacks to amplify damage through `POWER.SLOW_POWER` and burst it during its 2-turn opening window; if it reaches Turn 3, hold Weak or heavy Block for the single hit.
