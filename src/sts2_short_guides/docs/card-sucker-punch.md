@@ -1,0 +1,1 @@
+`CARD.SUCKER_PUNCH`: flat Attack plus `POWER.WEAK_POWER`, redundant with upgraded `CARD.NEUTRALIZE`, `CARD.HAZE`, and `CARD.LEG_SWEEP` while clogging later draws. Prefer `CARD.DAGGER_THROW`, `CARD.CLOAK_AND_DAGGER`, `CARD.MEMENTO_MORI`, Poison, draw, or a clean skip.

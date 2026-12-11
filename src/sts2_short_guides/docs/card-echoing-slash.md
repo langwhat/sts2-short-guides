@@ -1,0 +1,1 @@
+`CARD.ECHOING_SLASH`: AoE Attack that repeats on kill, but adds no scaling, draw, or mitigation and usually falls off sharply against Elites and Bosses. Default to skipping over Poison (`CARD.SNAKEBITE`, `CARD.HAZE`), draw/cycle, defense, or a clean skip unless strong Attack scaling or an urgent early multi-enemy gap justifies it.

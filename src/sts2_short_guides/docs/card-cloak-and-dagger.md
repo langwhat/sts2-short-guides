@@ -1,0 +1,1 @@
+`CARD.CLOAK_AND_DAGGER`: reliable Block paired with chip Shiv damage; scales cleanly with `CARD.FOOTWORK` and `CARD.AFTERIMAGE` while carrying early fights without bloating pure-Attack slots. Prefer over flat Act 1 Attack fillers such as `CARD.STRANGLE` or `CARD.SUCKER_PUNCH`.

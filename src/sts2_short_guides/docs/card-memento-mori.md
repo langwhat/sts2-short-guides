@@ -1,0 +1,1 @@
+`CARD.MEMENTO_MORI`: discard-synergy lowest-HP Attack that converts `CARD.SURVIVOR`, `CARD.PREPARED`, `CARD.DAGGER_THROW`, `CARD.ACROBATICS`, and `CARD.CALCULATED_GAMBLE` velocity into clean Act 1-3 single-target finish without starving defense. Prefer over flat Attack fillers such as `CARD.SUCKER_PUNCH`.

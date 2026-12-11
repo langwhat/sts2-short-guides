@@ -1,1 +1,1 @@
-Race with fast single-target damage backed by reliable Block or Weak—especially for the Vulnerable-amplified hit after Drain Life. Avoid tapping out for slow setup Powers when doing so eats heavy unblocked burst.
+Race with fast single-target damage backed by reliable Block or Weak—especially for the Vulnerable-amplified Soul Burn after Drain Life and the multi-hit Maelstrom. Do not discard playable Block or tap out for a second slow setup Power or non-lethal flat Attacks when doing so eats heavy unblocked damage on Drain Life, Soul Burn, or Maelstrom turns.

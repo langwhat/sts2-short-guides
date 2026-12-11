@@ -1,0 +1,1 @@
+`RELIC.PETRIFIED_TOAD` (Shop): fills a potion slot each combat with a low-impact Potion-Shaped Rock, crowding out high-impact Boss potions (`POTION.POWER_POTION`, `POTION.SKILL_POTION`) while draining shop gold. Skip in shops in favor of `CARD.STRIKE_SILENT` removal, core scaling Powers, or real combat potions.

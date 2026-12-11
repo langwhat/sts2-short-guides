@@ -1,0 +1,1 @@
+`CARD.HAZE`: AoE `POWER.POISON_POWER` plus `POWER.WEAK_POWER` in one card, answering multi-enemy fights, `POWER.ARTIFACT_POWER` stripping, mitigation, and Poison scaling together. High-priority Act 1-3 draft and strong upgrade.

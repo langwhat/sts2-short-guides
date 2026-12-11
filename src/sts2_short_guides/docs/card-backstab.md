@@ -1,0 +1,1 @@
+`CARD.BACKSTAB`: Innate Exhaust opener useful only when Act 1 immediate damage is genuinely lacking; it occupies an opening hand slot without scaling or defense. Do not draft over core Poison, draw/cycle (`CARD.CALCULATED_GAMBLE`, `CARD.EXPERTISE`, `CARD.PREPARED`), or defense staples.

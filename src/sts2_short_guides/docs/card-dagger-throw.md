@@ -1,0 +1,1 @@
+`CARD.DAGGER_THROW`: clean early Attack that cycles one card and triggers `Sly` discards (`CARD.REFLEX`, `CARD.TACTICIAN`, `CARD.MEMENTO_MORI`, `CARD.ABRASIVE`). Strong Act 1 bridge preferred over pure flat Attacks such as `CARD.SUCKER_PUNCH`.

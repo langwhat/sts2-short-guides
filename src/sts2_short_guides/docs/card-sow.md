@@ -1,1 +1,1 @@
-`CARD.SOW`: 1E Common Necrobinder Retain Attack dealing 8 (11+) to all enemies. Low-ceiling filler trap: occupies a draw slot and clings to hand via Retain without scaling Osty, Lethality, or Ethereal cores; skip outside extreme early Act 1 emergencies.
+`CARD.SOW` (2E Common Necrobinder `Retain` Attack): deals 12 (16+) to all enemies. Expensive flat AoE that clings to hand via Retain and rarely scales with Osty, Lethality, or Ethereal engines; usually skip outside urgent Act 1 multi-enemy gaps or surplus energy.

@@ -1,0 +1,1 @@
+`CARD.BLADE_OF_INK`: Shiv-generating Rare that increases play-count volume without solving Poison or Dexterity defense scaling and is punished by play-tax Bosses such as `ENCOUNTER.AEONGLASS_BOSS`. Skip over `CARD.MALAISE`, `CARD.TOOLS_OF_THE_TRADE`, `CARD.SHADOWMELD`, `CARD.ADRENALINE`, or `CARD.AFTERIMAGE`.

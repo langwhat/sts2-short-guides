@@ -1,0 +1,1 @@
+`CARD.STRANGLE`: single-turn per-play HP-loss Attack that underperforms without dense free plays and clogs Act 1 hands. Skip over `CARD.CLOAK_AND_DAGGER`, `CARD.PREPARED`, `CARD.RICOCHET`, Poison, or Block staples.

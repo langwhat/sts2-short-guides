@@ -1,0 +1,1 @@
+`CARD.PREPARED`: 0-cost hand filter that dumps Strikes and Statuses and triggers `Sly` discards (`CARD.ABRASIVE`, `CARD.REFLEX`, `CARD.TACTICIAN`, `CARD.MEMENTO_MORI`) for free; upgrading to 2 draw / 2 discard makes it a premier late-game cycle engine. Draft willingly over filler Attacks such as `CARD.SLICE`.

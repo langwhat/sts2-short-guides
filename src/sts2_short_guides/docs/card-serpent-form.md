@@ -1,0 +1,1 @@
+`CARD.SERPENT_FORM`: slow random-target per-play Power that lags Poison plus `CARD.ACCELERANT` scaling and rewards high card-play volume that play-tax Bosses punish. Skip over `CARD.MALAISE`, `CARD.TOOLS_OF_THE_TRADE`, `CARD.AFTERIMAGE`, or core defense/Poison pieces.

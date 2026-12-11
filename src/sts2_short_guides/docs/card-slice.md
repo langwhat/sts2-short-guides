@@ -1,0 +1,1 @@
+`CARD.SLICE`: 0-cost flat Attack with no draw, Block, or Poison; it saves energy only by consuming a permanent draw slot that delays core scaling. Skip over `CARD.CALCULATED_GAMBLE`, `CARD.PREPARED`, defense, Poison, or a clean skip.
