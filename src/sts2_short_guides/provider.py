@@ -39,7 +39,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/darv",
         "EVENT.DARV",
-        "`EVENT.DARV`: top picks across classes are `RELIC.PANDORAS_BOX`...",
+        "`EVENT.DARV`: judge Energy, retention, cleanup, and constraint relics by deck...",
         "ancient-darv.md",
         NativeCategory.EVENT,
         "EVENT.DARV",
@@ -48,7 +48,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/neow",
         "EVENT.NEOW",
-        "`EVENT.NEOW`: favor reliable openers `RELIC.STONE_HUMIDIFIER`...",
+        "`EVENT.NEOW`: compare permanent scaling, Act 1 tempo, and third-slot tradeoffs...",
         "ancient-neow.md",
         NativeCategory.EVENT,
         "EVENT.NEOW",
@@ -57,7 +57,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/nonupeipe",
         "EVENT.NONUPEIPE",
-        "`EVENT.NONUPEIPE`: prioritize `RELIC.JEWELRY_BOX`, `RELIC.SIGNET_RING`, and...",
+        "`EVENT.NONUPEIPE`: Act 3 power spikes—weigh Boss scaling, shops, and draw...",
         "ancient-nonupeipe.md",
         NativeCategory.EVENT,
         "EVENT.NONUPEIPE",
@@ -66,7 +66,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/orobas",
         "EVENT.OROBAS",
-        "`EVENT.OROBAS`: class-leading picks are `RELIC.ARCHAIC_TOOTH`...",
+        "`EVENT.OROBAS`: compare starter upgrades, potion/Energy tempo, and dilution...",
         "ancient-orobas.md",
         NativeCategory.EVENT,
         "EVENT.OROBAS",
@@ -75,7 +75,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/pael",
         "EVENT.PAEL",
-        "`EVENT.PAEL`: across all classes, prioritize `RELIC.PAELS_BLOOD`...",
+        "`EVENT.PAEL`: balance combat consistency against delayed and rest-site scaling...",
         "ancient-pael.md",
         NativeCategory.EVENT,
         "EVENT.PAEL",
@@ -84,7 +84,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/tanx",
         "EVENT.TANX",
-        "`EVENT.TANX`: prioritize `RELIC.CROSSBOW` (0-cost random class...",
+        "`EVENT.TANX`: weigh combat tempo, Crossbow X-cost hazards, and Cleaver+Tent...",
         "ancient-tanx.md",
         NativeCategory.EVENT,
         "EVENT.TANX",
@@ -93,7 +93,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/tezcatara",
         "EVENT.TEZCATARA",
-        "`EVENT.TEZCATARA`: prioritize `RELIC.TOASTY_MITTENS` (after your...",
+        "`EVENT.TEZCATARA`: weigh Exhaust/Strength, Wax order, and Energy tradeoffs...",
         "ancient-tezcatara.md",
         NativeCategory.EVENT,
         "EVENT.TEZCATARA",
@@ -102,7 +102,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/vakuu",
         "EVENT.VAKUU",
-        "`EVENT.VAKUU`: prioritize `RELIC.MUSIC_BOX` (first Attack/turn...",
+        "`EVENT.VAKUU`: weigh cloning, Turn-1 Power/draw spikes, and control tradeoffs...",
         "ancient-vakuu.md",
         NativeCategory.EVENT,
         "EVENT.VAKUU",
@@ -156,7 +156,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/queen",
         "ENCOUNTER.QUEEN_BOSS",
-        "Killing `MONSTER.QUEEN` wins immediately. Focus damage and...",
+        "Killing `MONSTER.QUEEN` wins immediately; choose burst-Queen or chip-and-kill-Amalgam...",
         "boss-queen.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.QUEEN_BOSS",
