@@ -903,7 +903,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/fan-of-knives",
         "CARD.FAN_OF_KNIVES",
-        "`CARD.FAN_OF_KNIVES` (2E Rare Power): adds 4 `CARD.SHIV` on play...",
+        "`CARD.FAN_OF_KNIVES` (2E Rare Power): adds 4 (5+) `CARD.SHIV` on...",
         "card-fan-of-knives.md",
         NativeCategory.CARD,
         "CARD.FAN_OF_KNIVES",
@@ -1308,7 +1308,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/mayhem",
         "CARD.MAYHEM",
-        "`CARD.MAYHEM`: 2E (1E+) Rare Colorless Power automatically pl...",
+        "`CARD.MAYHEM` (2E, 1E+ Rare Colorless Power): after normal draw...",
         "card-mayhem.md",
         NativeCategory.CARD,
         "CARD.MAYHEM",
@@ -1596,7 +1596,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/royal-gamble",
         "CARD.ROYAL_GAMBLE",
-        "`CARD.ROYAL_GAMBLE` (0E, 5-Star Exhaust): unreliable in Acts 1-2...",
+        "`CARD.ROYAL_GAMBLE` (0E, 5-Star Exhaust; +Retain): gains 9 Stars...",
         "card-royal-gamble.md",
         NativeCategory.CARD,
         "CARD.ROYAL_GAMBLE",
@@ -2109,7 +2109,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/wah-sweep",
         "CARD.WAH_SWEEP",
-        "`CARD.WAH_SWEEP` (1E Common Wah Attack): 8 (11+) AOE damage...",
+        "`CARD.WAH_SWEEP` (1E Common `Wah` Attack): 8 (11+) AOE damage...",
         "card-wah-sweep.md",
         NativeCategory.CARD,
         "CARD.WAH_SWEEP",
@@ -2271,7 +2271,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/phantasmal-gardeners",
         "ENCOUNTER.PHANTASMAL_GARDENERS_ELITE",
-        "Lead with lethal or heavy hits to deal damage before...",
+        "Lead with lethal or heavy hits; once per turn `SKITTISH_POWER`...",
         "elite-phantasmal-gardeners.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.PHANTASMAL_GARDENERS_ELITE",
@@ -3000,7 +3000,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/runic-pyramid",
         "RELIC.RUNIC_PYRAMID",
-        "`RELIC.RUNIC_PYRAMID` (Ancient, Act 2): prevents your hand from...",
+        "`RELIC.RUNIC_PYRAMID` (Ancient, Acts 2-3): prevents your hand...",
         "relic-runic-pyramid.md",
         NativeCategory.RELIC,
         "RELIC.RUNIC_PYRAMID",
