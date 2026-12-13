@@ -2316,7 +2316,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/abyssal-baths",
         "EVENT.ABYSSAL_BATHS",
-        "In `EVENT.ABYSSAL_BATHS`, default to `ABSTAIN` (heal 10 HP...",
+        "In `EVENT.ABYSSAL_BATHS`, weigh `ABSTAIN` (heal 10) vs cheap Max HP...",
         "event-abyssal-baths.md",
         NativeCategory.EVENT,
         "EVENT.ABYSSAL_BATHS",
@@ -2352,7 +2352,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/brain-leech",
         "EVENT.BRAIN_LEECH",
-        "In `EVENT.BRAIN_LEECH`, choose by class pool value and HP...",
+        "In `EVENT.BRAIN_LEECH` (Acts 1-2), weigh unskippable class pick...",
         "event-brain-leech.md",
         NativeCategory.EVENT,
         "EVENT.BRAIN_LEECH",
@@ -2370,7 +2370,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/byrdonis-nest",
         "EVENT.BYRDONIS_NEST",
-        "In `EVENT.BYRDONIS_NEST`, always take `EAT` (+7 Max HP and...",
+        "In `EVENT.BYRDONIS_NEST`, default to `EAT` (+7 Max HP and heal);...",
         "event-byrdonis-nest.md",
         NativeCategory.EVENT,
         "EVENT.BYRDONIS_NEST",
@@ -2379,7 +2379,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/colorful-philosophers",
         "EVENT.COLORFUL_PHILOSOPHERS",
-        "In `EVENT.COLORFUL_PHILOSOPHERS` (offers 3 other-character...",
+        "In `EVENT.COLORFUL_PHILOSOPHERS` (offers up to 3 other-character...",
         "event-colorful-philosophers.md",
         NativeCategory.EVENT,
         "EVENT.COLORFUL_PHILOSOPHERS",
@@ -2415,7 +2415,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/doll-room",
         "EVENT.DOLL_ROOM",
-        "In `EVENT.DOLL_ROOM`, default to `TAKE_SOME_TIME` (5...",
+        "In `EVENT.DOLL_ROOM` (Act 2), default to `TAKE_SOME_TIME` to avoid...",
         "event-doll-room.md",
         NativeCategory.EVENT,
         "EVENT.DOLL_ROOM",
@@ -2451,7 +2451,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/fake-merchant",
         "EVENT.FAKE_MERCHANT",
-        "`EVENT.FAKE_MERCHANT` stocks 6 of 9 fake relics at a 50g base...",
+        "`EVENT.FAKE_MERCHANT` stocks 6 of 9 fake relics (~43-57g); buy/skip...",
         "event-fake-merchant.md",
         NativeCategory.EVENT,
         "EVENT.FAKE_MERCHANT",
@@ -2487,7 +2487,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/infested-automaton",
         "EVENT.INFESTED_AUTOMATON",
-        "In `EVENT.INFESTED_AUTOMATON`, choose based on class card-pool...",
+        "In `EVENT.INFESTED_AUTOMATON`, weigh random Power vs 0-cost card...",
         "event-infested-automaton.md",
         NativeCategory.EVENT,
         "EVENT.INFESTED_AUTOMATON",
@@ -2523,7 +2523,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/potion-courier",
         "EVENT.POTION_COURIER",
-        "In `EVENT.POTION_COURIER`, weigh `GRAB_POTIONS` (3...",
+        "In `EVENT.POTION_COURIER` (Act 2+), take `GRAB_POTIONS` with open...",
         "event-potion-courier.md",
         NativeCategory.EVENT,
         "EVENT.POTION_COURIER",
@@ -2568,7 +2568,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/room-full-of-cheese",
         "EVENT.ROOM_FULL_OF_CHEESE",
-        "In `EVENT.ROOM_FULL_OF_CHEESE`, Defect, Necrobinder, and Regent...",
+        "In `EVENT.ROOM_FULL_OF_CHEESE` (Acts 1-2), weigh `SEARCH`...",
         "event-room-full-of-cheese.md",
         NativeCategory.EVENT,
         "EVENT.ROOM_FULL_OF_CHEESE",
@@ -2586,7 +2586,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/self-help-book",
         "EVENT.SELF_HELP_BOOK",
-        "In `EVENT.SELF_HELP_BOOK`, default to `READ_ENTIRE_BOOK` (`Swift...",
+        "In `EVENT.SELF_HELP_BOOK`, default to `READ_ENTIRE_BOOK` for a core...",
         "event-self-help-book.md",
         NativeCategory.EVENT,
         "EVENT.SELF_HELP_BOOK",
@@ -2595,7 +2595,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/shrine-of-the-warlord",
         "EVENT.SHRINE_OF_THE_WARLORD",
-        "`EVENT.SHRINE_OF_THE_WARLORD` (no leave): `TAKE_WINGS` adds...",
+        "`EVENT.SHRINE_OF_THE_WARLORD` (no leave): take `TAKE_WINGS` for 30+...",
         "event-shrine-of-the-warlord.md",
         NativeCategory.EVENT,
         "EVENT.SHRINE_OF_THE_WARLORD",
@@ -2667,7 +2667,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/tea-master",
         "EVENT.TEA_MASTER",
-        "In `EVENT.TEA_MASTER`, default to free `TEA_OF_DISCOURTESY`...",
+        "In `EVENT.TEA_MASTER` (Acts 1-2), default to free...",
         "event-tea-master.md",
         NativeCategory.EVENT,
         "EVENT.TEA_MASTER",
@@ -2721,7 +2721,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/tinker-time",
         "EVENT.TINKER_TIME",
-        "In `EVENT.TINKER_TIME` (offers 2 of 3 card types, then 2 of 3...",
+        "`EVENT.TINKER_TIME` (Act 3) offers 2 of 3 types then 2 of 3 riders...",
         "event-tinker-time.md",
         NativeCategory.EVENT,
         "EVENT.TINKER_TIME",
@@ -2757,7 +2757,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/war-historian-repy",
         "EVENT.WAR_HISTORIAN_REPY",
-        "In `EVENT.WAR_HISTORIAN_REPY`, always prioritize `UNLOCK_CAGE`...",
+        "In `EVENT.WAR_HISTORIAN_REPY`, weigh `UNLOCK_CAGE` (`RELIC.HISTORY_COURSE`...",
         "event-war-historian-repy.md",
         NativeCategory.EVENT,
         "EVENT.WAR_HISTORIAN_REPY",
@@ -2766,7 +2766,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/waterfall-of-obvious-secrets",
         "EVENT.WATERFALL_OF_OBVIOUS_SECRETS",
-        "In `EVENT.WATERFALL_OF_OBVIOUS_SECRETS`, avoid `NEGOTIATE` (70...",
+        "In `EVENT.WATERFALL_OF_OBVIOUS_SECRETS` (Act 1), avoid `NEGOTIATE`...",
         "event-waterfall-of-obvious-secrets.md",
         NativeCategory.EVENT,
         "EVENT.WATERFALL_OF_OBVIOUS_SECRETS",
@@ -2829,7 +2829,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/zen-weaver",
         "EVENT.ZEN_WEAVER",
-        "In `EVENT.ZEN_WEAVER`, skip `BREATHING_TECHNIQUES` (25g...",
+        "In `EVENT.ZEN_WEAVER`, weigh 1-2 removals vs `CARD.ENLIGHTENMENT`...",
         "event-zen-weaver.md",
         NativeCategory.EVENT,
         "EVENT.ZEN_WEAVER",
@@ -2892,7 +2892,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/ghost-seed",
         "RELIC.GHOST_SEED",
-        "`RELIC.GHOST_SEED` (Shop): applies `Ethereal` to all Basic...",
+        "`RELIC.GHOST_SEED` (Shop): value by remaining Basic Strikes/Defends...",
         "relic-ghost-seed.md",
         NativeCategory.RELIC,
         "RELIC.GHOST_SEED",
@@ -3018,7 +3018,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/shovel",
         "RELIC.SHOVEL",
-        "`RELIC.SHOVEL` (Rare): adds a `DIG` Rest Site option for a...",
+        "`RELIC.SHOVEL` (Rare): usually a Shop trap unless paired with...",
         "relic-shovel.md",
         NativeCategory.RELIC,
         "RELIC.SHOVEL",
@@ -3027,7 +3027,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/snecko-eye",
         "RELIC.SNECKO_EYE",
-        "`RELIC.SNECKO_EYE` (Ancient): draws +2 cards/turn while...",
+        "`RELIC.SNECKO_EYE` (Ancient): judge by Energy-cost curve (Stars...",
         "relic-snecko-eye.md",
         NativeCategory.RELIC,
         "RELIC.SNECKO_EYE",
@@ -3081,7 +3081,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/thumbscrew",
         "RELIC.THUMBSCREW",
-        "`RELIC.THUMBSCREW`: Event relic (`EVENT.MUSEUM_OF_TORTURE`, c...",
+        "`RELIC.THUMBSCREW`: Event relic (`EVENT.MUSEUM_OF_TORTURE`,...",
         "relic-thumbscrew.md",
         NativeCategory.RELIC,
         "RELIC.THUMBSCREW",
@@ -3108,7 +3108,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/unceasing-top",
         "RELIC.UNCEASING_TOP",
-        "`RELIC.UNCEASING_TOP`: Rare relic drawing 1 card whenever you...",
+        "`RELIC.UNCEASING_TOP` (Rare): skip in shops outside empty-hand...",
         "relic-unceasing-top.md",
         NativeCategory.RELIC,
         "RELIC.UNCEASING_TOP",
@@ -3117,7 +3117,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/velvet-choker",
         "RELIC.VELVET_CHOKER",
-        "`RELIC.VELVET_CHOKER` (Ancient Relic): viable on Ironclad and...",
+        "`RELIC.VELVET_CHOKER` (Ancient): +1 Max Energy; judge 6-play limit by...",
         "relic-velvet-choker.md",
         NativeCategory.RELIC,
         "RELIC.VELVET_CHOKER",
@@ -3270,7 +3270,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/festive-popper",
         "RELIC.FESTIVE_POPPER",
-        "`RELIC.FESTIVE_POPPER` (Shop): minor Turn-1 AoE chip; skip...",
+        "`RELIC.FESTIVE_POPPER` (Common): low Shop priority outside early AoE...",
         "relic-festive-popper.md",
         NativeCategory.RELIC,
         "RELIC.FESTIVE_POPPER",
@@ -3279,7 +3279,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/petrified-toad",
         "RELIC.PETRIFIED_TOAD",
-        "`RELIC.PETRIFIED_TOAD` (Shop): fills potion slot with Rock...",
+        "`RELIC.PETRIFIED_TOAD` (Uncommon): needs empty slot; low Shop priority...",
         "relic-petrified-toad.md",
         NativeCategory.RELIC,
         "RELIC.PETRIFIED_TOAD",

@@ -1,1 +1,1 @@
-`RELIC.FESTIVE_POPPER` (Shop): minor Turn-1 AoE chip that does not scale into Elites or Bosses. Skip in shops in favor of starter removals, core Powers/draw, or Elite/Boss potions.
+`RELIC.FESTIVE_POPPER` (Common): low Shop priority outside early multi-enemy frontload gaps; does not scale into late Bosses, so skip in Shops over starter removals, core Powers/draw, or Boss potions unless an Act 1 deck lacking AoE wants cheap multi-enemy HP savings.
