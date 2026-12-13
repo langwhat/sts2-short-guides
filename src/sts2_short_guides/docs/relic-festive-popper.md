@@ -1,1 +1,1 @@
-`RELIC.FESTIVE_POPPER` (Common): low Shop priority outside early multi-enemy frontload gaps; does not scale into late Bosses, so skip in Shops over starter removals, core Powers/draw, or Boss potions unless an Act 1 deck lacking AoE wants cheap multi-enemy HP savings.
+`RELIC.FESTIVE_POPPER` (Common): 9 Turn-1 unpowered AoE damage does not scale into Elites or late Bosses, competing for Shop Gold against starter removals, core scaling/draw, and Boss potions.

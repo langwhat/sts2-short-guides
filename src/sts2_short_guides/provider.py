@@ -2370,7 +2370,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/byrdonis-nest",
         "EVENT.BYRDONIS_NEST",
-        "In `EVENT.BYRDONIS_NEST`, default to `EAT` (+7 Max HP and heal);...",
+        "In `EVENT.BYRDONIS_NEST`, weigh `EAT` (+7 Max HP/heal) vs `TAKE`...",
         "event-byrdonis-nest.md",
         NativeCategory.EVENT,
         "EVENT.BYRDONIS_NEST",
@@ -2415,7 +2415,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/doll-room",
         "EVENT.DOLL_ROOM",
-        "In `EVENT.DOLL_ROOM` (Act 2), default to `TAKE_SOME_TIME` to avoid...",
+        "In `EVENT.DOLL_ROOM` (Act 2), weigh `RANDOM` (1-in-3 `BING_BONG`)...",
         "event-doll-room.md",
         NativeCategory.EVENT,
         "EVENT.DOLL_ROOM",
@@ -2667,7 +2667,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/tea-master",
         "EVENT.TEA_MASTER",
-        "In `EVENT.TEA_MASTER` (Acts 1-2), default to free...",
+        "In `EVENT.TEA_MASTER` (Acts 1-2), weigh free `TEA_OF_DISCOURTESY`...",
         "event-tea-master.md",
         NativeCategory.EVENT,
         "EVENT.TEA_MASTER",
@@ -3018,7 +3018,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/shovel",
         "RELIC.SHOVEL",
-        "`RELIC.SHOVEL` (Rare): usually a Shop trap unless paired with...",
+        "`RELIC.SHOVEL` (Rare): zero pickup power; `DIG` costs Smith/Rest...",
         "relic-shovel.md",
         NativeCategory.RELIC,
         "RELIC.SHOVEL",
@@ -3108,7 +3108,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/unceasing-top",
         "RELIC.UNCEASING_TOP",
-        "`RELIC.UNCEASING_TOP` (Rare): skip in shops outside empty-hand...",
+        "`RELIC.UNCEASING_TOP` (Rare): Rare Shop cost; rarely fires with...",
         "relic-unceasing-top.md",
         NativeCategory.RELIC,
         "RELIC.UNCEASING_TOP",
@@ -3270,7 +3270,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/festive-popper",
         "RELIC.FESTIVE_POPPER",
-        "`RELIC.FESTIVE_POPPER` (Common): low Shop priority outside early AoE...",
+        "`RELIC.FESTIVE_POPPER` (Common): unscaling 9 Turn-1 AoE vs Shop...",
         "relic-festive-popper.md",
         NativeCategory.RELIC,
         "RELIC.FESTIVE_POPPER",
@@ -3279,7 +3279,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/petrified-toad",
         "RELIC.PETRIFIED_TOAD",
-        "`RELIC.PETRIFIED_TOAD` (Uncommon): needs empty slot; low Shop priority...",
+        "`RELIC.PETRIFIED_TOAD` (Uncommon): needs empty slot; unscaling...",
         "relic-petrified-toad.md",
         NativeCategory.RELIC,
         "RELIC.PETRIFIED_TOAD",
