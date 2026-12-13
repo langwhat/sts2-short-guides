@@ -1,0 +1,1 @@
+`CARD.CORROSIVE_WAVE` (1E Rare Skill): applies 2 (3+) Poison to all enemies only on cards drawn *after* playing it this turn; the draw that finds it contributes nothing. Always requires reliable same-turn multi-card draw refills (not just a single cantrip), with multi-target fights increasing its payoff, to justify its draw slot and Energy over direct Poison or defense.

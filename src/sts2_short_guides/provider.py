@@ -138,7 +138,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/knowledge-demon",
         "ENCOUNTER.KNOWLEDGE_DEMON_BOSS",
-        "Default to `CARD.DISINTEGRATION` over permanent draw...",
+        "Default to `CARD.DISINTEGRATION` over combat-long draw...",
         "boss-knowledge-demon.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.KNOWLEDGE_DEMON_BOSS",
@@ -583,6 +583,15 @@ SOURCES: tuple[DocumentSource, ...] = (
         "card-consuming-shadow.md",
         NativeCategory.CARD,
         "CARD.CONSUMING_SHADOW",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/corrosive-wave",
+        "CARD.CORROSIVE_WAVE",
+        "`CARD.CORROSIVE_WAVE` (1E Rare Skill): applies 2 (3+) Poison only...",
+        "card-corrosive-wave.md",
+        NativeCategory.CARD,
+        "CARD.CORROSIVE_WAVE",
         _ROLES_DECK_RUN,
     ),
     _doc(
@@ -1128,7 +1137,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/hobbling-shot",
         "CARD.HOBBLING_SHOT",
-        "`CARD.HOBBLING_SHOT` (1E Uncommon Shoot Attack): deals 13 (14+)...",
+        "`CARD.HOBBLING_SHOT` (1E Uncommon Shoot Attack): deals 12 (14+)...",
         "card-hobbling-shot.md",
         NativeCategory.CARD,
         "CARD.HOBBLING_SHOT",
@@ -1344,7 +1353,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/motif",
         "CARD.MOTIF",
-        "`CARD.MOTIF` (2E -> 1E+ Rare Power): the first `Wah`, first...",
+        "`CARD.MOTIF` (2E -> 1E+ Rare Power): gaining each Melody (`Wah`...",
         "card-motif.md",
         NativeCategory.CARD,
         "CARD.MOTIF",
@@ -1792,6 +1801,15 @@ SOURCES: tuple[DocumentSource, ...] = (
         _ROLES_DECK_RUN,
     ),
     _doc(
+        "guides/card/speedster",
+        "CARD.SPEEDSTER",
+        "`CARD.SPEEDSTER` (2E Uncommon Power): extra draws after setup deal...",
+        "card-speedster.md",
+        NativeCategory.CARD,
+        "CARD.SPEEDSTER",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
         "guides/card/spinner",
         "CARD.SPINNER",
         "`CARD.SPINNER` (1E Rare Power): channels 1 Glass Orb each turn...",
@@ -1992,7 +2010,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/twin-shot",
         "CARD.TWIN_SHOT",
-        "`CARD.TWIN_SHOT` (1E Common Shoot Attack): 7x2 (10x2+) damage...",
+        "`CARD.TWIN_SHOT` (1E Common Shoot Attack): 8x2 (11x2+) damage...",
         "card-twin-shot.md",
         NativeCategory.CARD,
         "CARD.TWIN_SHOT",
@@ -2091,7 +2109,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/wah-sweep",
         "CARD.WAH_SWEEP",
-        "`CARD.WAH_SWEEP` (1E Common Wah Attack): 8 (12+) AOE damage...",
+        "`CARD.WAH_SWEEP` (1E Common Wah Attack): 8 (11+) AOE damage...",
         "card-wah-sweep.md",
         NativeCategory.CARD,
         "CARD.WAH_SWEEP",
@@ -2865,7 +2883,7 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/exercise-mat",
         "RELIC.EXERCISE_MAT",
-        "`RELIC.EXERCISE_MAT`: Fool Common relic granting 6 `POWER.STR...",
+        "`RELIC.EXERCISE_MAT`: Fool Common relic granting 6 `POWER.STRETCH_POWER`...",
         "relic-exercise-mat.md",
         NativeCategory.RELIC,
         "RELIC.EXERCISE_MAT",
@@ -3103,6 +3121,15 @@ SOURCES: tuple[DocumentSource, ...] = (
         "relic-velvet-choker.md",
         NativeCategory.RELIC,
         "RELIC.VELVET_CHOKER",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/relic/wuppy",
+        "RELIC.WUPPY",
+        "`RELIC.WUPPY` absorbs powered attacks before Block and `MONSTER.OSTY`...",
+        "relic-wuppy.md",
+        NativeCategory.RELIC,
+        "RELIC.WUPPY",
         _ROLES_DECK_RUN,
     ),
     _doc(
