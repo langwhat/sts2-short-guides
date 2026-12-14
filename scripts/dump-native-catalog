@@ -1,0 +1,318 @@
+#!/bin/sh
+set -eu
+
+# Extract all native ModelDb IDs and CardPool memberships from sts2.dll as JSON.
+# Usage: ./scripts/dump-native-catalog [OUTPUT_JSON]
+# If OUTPUT_JSON is omitted, prints the JSON path in the cache directory.
+
+if [ $# -ge 1 ] && { [ "$1" = "-h" ] || [ "$1" = "--help" ]; }; then
+    echo "Usage: $0 [OUTPUT_JSON]"
+    exit 0
+fi
+
+OUT_ARG="${1:-}"
+
+if command -v dotnet >/dev/null 2>&1; then
+    DOTNET=dotnet
+elif [ -x "${HOME}/.local/share/dotnet/dotnet" ]; then
+    DOTNET="${HOME}/.local/share/dotnet/dotnet"
+else
+    echo "dotnet SDK 9.0+ is required." >&2
+    exit 1
+fi
+
+GAME_DIR="${STS2_GAME_DIR:-}"
+if [ -z "$GAME_DIR" ]; then
+    for candidate in \
+        "$HOME/Library/Application Support/Steam/steamapps/common/Slay the Spire 2/SlayTheSpire2.app/Contents/Resources/data_sts2_macos_arm64" \
+        "$HOME/Library/Application Support/Steam/steamapps/common/Slay the Spire 2/SlayTheSpire2.app/Contents/Resources/data_sts2_macos_x86_64" \
+        "$HOME/.local/share/Steam/steamapps/common/Slay the Spire 2/data_sts2_linux_x86_64"
+    do
+        if [ -f "$candidate/sts2.dll" ]; then
+            GAME_DIR="$candidate"
+            break
+        fi
+    done
+fi
+
+if [ -z "$GAME_DIR" ] || [ ! -f "$GAME_DIR/sts2.dll" ]; then
+    echo "sts2.dll not found; set STS2_GAME_DIR." >&2
+    exit 1
+fi
+
+if command -v shasum >/dev/null 2>&1; then
+    DLL_HASH="$(shasum -a 256 "$GAME_DIR/sts2.dll" | awk '{print $1}')"
+elif command -v sha256sum >/dev/null 2>&1; then
+    DLL_HASH="$(sha256sum "$GAME_DIR/sts2.dll" | awk '{print $1}')"
+else
+    DLL_HASH="$(cksum "$GAME_DIR/sts2.dll" | awk '{print $1 "-" $2}')"
+fi
+
+BASE_TMP="${TMPDIR:-/tmp}"
+CACHE_DIR="${BASE_TMP%/}/sts2-native-catalog-v1-$(id -u)"
+DLL_OUT="$CACHE_DIR/bin/Release/net9.0/DumpNativeCatalog.dll"
+CACHED_JSON="$CACHE_DIR/catalog-${DLL_HASH}.json"
+
+if [ ! -f "$CACHED_JSON" ]; then
+    if [ ! -f "$DLL_OUT" ]; then
+        STAGE_DIR="$(mktemp -d "${BASE_TMP%/}/sts2-native-catalog-stage.XXXXXX")"
+        trap 'rm -rf "$STAGE_DIR"' EXIT
+        cat > "$STAGE_DIR/DumpNativeCatalog.csproj" <<'EOF'
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>
+EOF
+        cat > "$STAGE_DIR/Program.cs" <<'EOF'
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.Loader;
+using System.Text.Json;
+
+if (args.Length < 2)
+{
+    Console.Error.WriteLine("Usage: DumpNativeCatalog <gameDir> <outJson>");
+    return 2;
+}
+
+string gameDir = Path.GetFullPath(args[0]);
+string outPath = Path.GetFullPath(args[1]);
+
+var alc = new AssemblyLoadContext("catalog", isCollectible: true);
+alc.Resolving += (_, name) =>
+{
+    string candidate = Path.Combine(gameDir, name.Name + ".dll");
+    return File.Exists(candidate) ? alc.LoadFromAssemblyPath(candidate) : null;
+};
+
+Assembly asm = alc.LoadFromAssemblyPath(Path.Combine(gameDir, "sts2.dll"));
+Type modelDb = asm.GetType("MegaCrit.Sts2.Core.Models.ModelDb")
+    ?? throw new InvalidOperationException("ModelDb type not found in sts2.dll.");
+Type abstractModel = asm.GetType("MegaCrit.Sts2.Core.Models.AbstractModel")
+    ?? throw new InvalidOperationException("AbstractModel type not found in sts2.dll.");
+Type cardModel = asm.GetType("MegaCrit.Sts2.Core.Models.CardModel")
+    ?? throw new InvalidOperationException("CardModel type not found in sts2.dll.");
+Type cardPoolModel = asm.GetType("MegaCrit.Sts2.Core.Models.CardPoolModel")
+    ?? throw new InvalidOperationException("CardPoolModel type not found in sts2.dll.");
+
+MethodInfo getCategory = modelDb.GetMethod("GetCategory", BindingFlags.Public | BindingFlags.Static, [typeof(Type)])
+    ?? throw new InvalidOperationException("ModelDb.GetCategory(Type) not found.");
+MethodInfo getEntry = modelDb.GetMethod("GetEntry", BindingFlags.Public | BindingFlags.Static, [typeof(Type)])
+    ?? throw new InvalidOperationException("ModelDb.GetEntry(Type) not found.");
+
+Type[] types;
+try
+{
+    types = asm.GetTypes();
+}
+catch (ReflectionTypeLoadException ex)
+{
+    types = ex.Types.Where(t => t is not null).Cast<Type>().ToArray();
+}
+
+var singleByteOpCodes = new OpCode[256];
+var multiByteOpCodes = new OpCode[256];
+foreach (FieldInfo field in typeof(OpCodes).GetFields(BindingFlags.Public | BindingFlags.Static))
+{
+    if (field.GetValue(null) is OpCode op)
+    {
+        ushort val = unchecked((ushort)op.Value);
+        if (val < 0x100)
+        {
+            singleByteOpCodes[val] = op;
+        }
+        else if ((val & 0xFF00) == 0xFE00)
+        {
+            multiByteOpCodes[val & 0xFF] = op;
+        }
+    }
+}
+
+string? FormatModelId(Type modelType)
+{
+    string? cat = getCategory.Invoke(null, [modelType]) as string;
+    string? entry = getEntry.Invoke(null, [modelType]) as string;
+    if (string.IsNullOrEmpty(cat) || string.IsNullOrEmpty(entry))
+    {
+        return null;
+    }
+    return $"{cat}.{entry}";
+}
+
+var allIds = new SortedSet<string>(StringComparer.Ordinal);
+foreach (Type t in types)
+{
+    if (t.IsAbstract || !abstractModel.IsAssignableFrom(t))
+    {
+        continue;
+    }
+    string? id = FormatModelId(t);
+    if (id is not null)
+    {
+        allIds.Add(id);
+    }
+}
+
+var cardPools = new SortedDictionary<string, List<string>>(StringComparer.Ordinal);
+foreach (Type poolType in types.Where(t => !t.IsAbstract && cardPoolModel.IsAssignableFrom(t)))
+{
+    string? poolEntry = getEntry.Invoke(null, [poolType]) as string;
+    if (string.IsNullOrEmpty(poolEntry))
+    {
+        continue;
+    }
+
+    MethodInfo? gen = poolType.GetMethod(
+        "GenerateAllCards",
+        BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public
+    );
+    byte[]? il = gen?.GetMethodBody()?.GetILAsByteArray();
+    var cards = new SortedSet<string>(StringComparer.Ordinal);
+    if (il is not null)
+    {
+        Module mod = poolType.Module;
+        int offset = 0;
+        while (offset < il.Length)
+        {
+            byte code = il[offset++];
+            OpCode op;
+            if (code == 0xFE && offset < il.Length)
+            {
+                op = multiByteOpCodes[il[offset++]];
+            }
+            else
+            {
+                op = singleByteOpCodes[code];
+            }
+
+            int operandOffset = offset;
+            switch (op.OperandType)
+            {
+                case OperandType.InlineNone:
+                    break;
+                case OperandType.ShortInlineBrTarget:
+                case OperandType.ShortInlineI:
+                case OperandType.ShortInlineVar:
+                    offset += 1;
+                    break;
+                case OperandType.InlineVar:
+                    offset += 2;
+                    break;
+                case OperandType.InlineBrTarget:
+                case OperandType.InlineField:
+                case OperandType.InlineI:
+                case OperandType.InlineMethod:
+                case OperandType.InlineSig:
+                case OperandType.InlineString:
+                case OperandType.InlineTok:
+                case OperandType.InlineType:
+                case OperandType.ShortInlineR:
+                    offset += 4;
+                    break;
+                case OperandType.InlineI8:
+                case OperandType.InlineR:
+                    offset += 8;
+                    break;
+                case OperandType.InlineSwitch:
+                {
+                    if (offset + 4 > il.Length)
+                    {
+                        offset = il.Length;
+                        break;
+                    }
+                    int count = BitConverter.ToInt32(il, offset);
+                    offset += 4 + (count * 4);
+                    break;
+                }
+                default:
+                    offset = il.Length;
+                    break;
+            }
+
+            if (operandOffset + 4 > il.Length)
+            {
+                continue;
+            }
+
+            if (op.OperandType == OperandType.InlineMethod)
+            {
+                int token = BitConverter.ToInt32(il, operandOffset);
+                try
+                {
+                    MethodBase? target = mod.ResolveMethod(token);
+                    if (target is MethodInfo mi && mi.IsGenericMethod)
+                    {
+                        foreach (Type ga in mi.GetGenericArguments())
+                        {
+                            if (!ga.IsAbstract && cardModel.IsAssignableFrom(ga))
+                            {
+                                string? cid = FormatModelId(ga);
+                                if (cid is not null)
+                                {
+                                    cards.Add(cid);
+                                }
+                            }
+                        }
+                    }
+                }
+                catch
+                {
+                    // Ignore unresolvable non-model method tokens.
+                }
+            }
+            else if (op.OperandType == OperandType.InlineTok || op.OperandType == OperandType.InlineType)
+            {
+                int token = BitConverter.ToInt32(il, operandOffset);
+                try
+                {
+                    Type resolved = mod.ResolveType(token);
+                    if (!resolved.IsAbstract && cardModel.IsAssignableFrom(resolved))
+                    {
+                        string? cid = FormatModelId(resolved);
+                        if (cid is not null)
+                        {
+                            cards.Add(cid);
+                        }
+                    }
+                }
+                catch
+                {
+                    // Ignore non-type tokens.
+                }
+            }
+        }
+    }
+
+    cardPools[poolEntry] = cards.ToList();
+}
+
+Directory.CreateDirectory(Path.GetDirectoryName(outPath)!);
+File.WriteAllText(
+    outPath,
+    JsonSerializer.Serialize(new { ids = allIds, card_pools = cardPools })
+);
+return 0;
+EOF
+        "$DOTNET" build "$STAGE_DIR/DumpNativeCatalog.csproj" -c Release --nologo -v quiet >/dev/null
+        if [ -e "$CACHE_DIR" ] || ! mv "$STAGE_DIR" "$CACHE_DIR" 2>/dev/null; then
+            rm -rf "$STAGE_DIR"
+        fi
+        trap - EXIT
+    fi
+
+    TMP_JSON="$(mktemp "${CACHE_DIR}/catalog-${DLL_HASH}.XXXXXX")"
+    trap 'rm -f "$TMP_JSON"' EXIT
+    "$DOTNET" "$DLL_OUT" "$GAME_DIR" "$TMP_JSON" >/dev/null
+    mv -f "$TMP_JSON" "$CACHED_JSON"
+    trap - EXIT
+fi
+
+if [ -n "$OUT_ARG" ]; then
+    cp "$CACHED_JSON" "$OUT_ARG"
+else
+    printf '%s\n' "$CACHED_JSON"
+fi

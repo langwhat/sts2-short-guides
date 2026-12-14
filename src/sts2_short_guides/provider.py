@@ -11,25 +11,46 @@ from sts2_harness.knowledge import MaterialRole, SubjectId
 from sts2_harness.materials import DocumentSource, FileDocuments
 
 _DOCS = Path(__file__).resolve().parent / "docs"
+_MAX_DESCRIPTION_CHARS = 80
 _ROLES_DECK_RUN = (MaterialRole.DECK, MaterialRole.RUN)
 _ROLES_ALL = (MaterialRole.RUN, MaterialRole.DECK, MaterialRole.COMBAT)
 _ROLES_RUN_ONLY = (MaterialRole.RUN,)
 
 
+def _derive_description(path: Path) -> str:
+    first_line = next(
+        (line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()),
+        "",
+    )
+    compact = " ".join(first_line.split())
+    if len(compact) <= _MAX_DESCRIPTION_CHARS:
+        return compact
+    cutoff = _MAX_DESCRIPTION_CHARS - 3
+    trimmed = compact[:cutoff]
+    if " " in trimmed:
+        trimmed = trimmed.rsplit(" ", 1)[0]
+    if trimmed.count("`") % 2 == 1:
+        candidate = trimmed.rsplit("`", 1)[0].rstrip(" ,;:—-(")
+        if candidate:
+            trimmed = candidate
+    trimmed = trimmed.rstrip(" ,;:—-(")
+    return f"{trimmed}..."
+
+
 def _doc(
     identity: str,
     name: str,
-    description: str,
     filename: str,
     category: NativeCategory,
     definition_id: str,
     auto_roles: tuple[MaterialRole, ...],
 ) -> DocumentSource:
+    path = _DOCS / filename
     return DocumentSource(
         id=identity,
         name=name,
-        description=description,
-        path=_DOCS / filename,
+        description=_derive_description(path),
+        path=path,
         subjects=(SubjectId(category=category, definition_id=definition_id),),
         auto_roles=auto_roles,
     )
@@ -39,7 +60,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/darv",
         "EVENT.DARV",
-        "`EVENT.DARV`: judge Energy, retention, cleanup, and constraint relics by deck...",
         "ancient-darv.md",
         NativeCategory.EVENT,
         "EVENT.DARV",
@@ -48,7 +68,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/neow",
         "EVENT.NEOW",
-        "`EVENT.NEOW`: compare permanent scaling, Act 1 tempo, and third-slot tradeoffs...",
         "ancient-neow.md",
         NativeCategory.EVENT,
         "EVENT.NEOW",
@@ -57,7 +76,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/nonupeipe",
         "EVENT.NONUPEIPE",
-        "`EVENT.NONUPEIPE`: Act 3 power spikes—weigh Boss scaling, shops, and draw...",
         "ancient-nonupeipe.md",
         NativeCategory.EVENT,
         "EVENT.NONUPEIPE",
@@ -66,7 +84,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/orobas",
         "EVENT.OROBAS",
-        "`EVENT.OROBAS`: compare starter upgrades, potion/Energy tempo, and dilution...",
         "ancient-orobas.md",
         NativeCategory.EVENT,
         "EVENT.OROBAS",
@@ -75,7 +92,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/pael",
         "EVENT.PAEL",
-        "`EVENT.PAEL`: balance combat consistency against delayed and rest-site scaling...",
         "ancient-pael.md",
         NativeCategory.EVENT,
         "EVENT.PAEL",
@@ -84,7 +100,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/tanx",
         "EVENT.TANX",
-        "`EVENT.TANX`: weigh combat tempo, Crossbow X-cost hazards, and Cleaver+Tent...",
         "ancient-tanx.md",
         NativeCategory.EVENT,
         "EVENT.TANX",
@@ -93,7 +108,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/tezcatara",
         "EVENT.TEZCATARA",
-        "`EVENT.TEZCATARA`: weigh Exhaust/Strength, Wax order, and Energy tradeoffs...",
         "ancient-tezcatara.md",
         NativeCategory.EVENT,
         "EVENT.TEZCATARA",
@@ -102,7 +116,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/ancient/vakuu",
         "EVENT.VAKUU",
-        "`EVENT.VAKUU`: weigh cloning, Turn-1 Power/draw spikes, and control tradeoffs...",
         "ancient-vakuu.md",
         NativeCategory.EVENT,
         "EVENT.VAKUU",
@@ -111,7 +124,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/aeonglass",
         "ENCOUNTER.AEONGLASS_BOSS",
-        "Punishes high card-play volume via...",
         "boss-aeonglass.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.AEONGLASS_BOSS",
@@ -120,7 +132,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/ceremonial-beast",
         "ENCOUNTER.CEREMONIAL_BEAST_BOSS",
-        "Burst past `POWER.PLOW_POWER`'s threshold quickly once active...",
         "boss-ceremonial-beast.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.CEREMONIAL_BEAST_BOSS",
@@ -129,7 +140,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/kaiser-crab",
         "ENCOUNTER.KAISER_CRAB_BOSS",
-        "Under `POWER.SURROUNDED_POWER`, face the heavier incoming...",
         "boss-kaiser-crab.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.KAISER_CRAB_BOSS",
@@ -138,7 +148,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/knowledge-demon",
         "ENCOUNTER.KNOWLEDGE_DEMON_BOSS",
-        "Default to `CARD.DISINTEGRATION` over combat-long draw...",
         "boss-knowledge-demon.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.KNOWLEDGE_DEMON_BOSS",
@@ -147,7 +156,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/lagavulin-matriarch",
         "ENCOUNTER.LAGAVULIN_MATRIARCH_BOSS",
-        "Spend the first two sleep turns playing Powers and setup...",
         "boss-lagavulin-matriarch.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.LAGAVULIN_MATRIARCH_BOSS",
@@ -156,7 +164,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/queen",
         "ENCOUNTER.QUEEN_BOSS",
-        "Killing `MONSTER.QUEEN` wins immediately; choose burst-Queen or chip-and-kill-Amalgam...",
         "boss-queen.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.QUEEN_BOSS",
@@ -165,7 +172,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/soul-fysh",
         "ENCOUNTER.SOUL_FYSH_BOSS",
-        "Frontload burst damage on Turns 1-4 before...",
         "boss-soul-fysh.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.SOUL_FYSH_BOSS",
@@ -174,7 +180,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/test-subject",
         "ENCOUNTER.TEST_SUBJECT_BOSS",
-        "Three-form fight with a mandatory respawn turn between forms...",
         "boss-test-subject.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.TEST_SUBJECT_BOSS",
@@ -183,7 +188,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/the-insatiable",
         "ENCOUNTER.THE_INSATIABLE_BOSS",
-        "`POWER.SANDPIT_POWER` forces instant death at 0 bypassing...",
         "boss-the-insatiable.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.THE_INSATIABLE_BOSS",
@@ -192,7 +196,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/the-kin",
         "ENCOUNTER.THE_KIN_BOSS",
-        "Killing `MONSTER.KIN_PRIEST` ends the fight automatically...",
         "boss-the-kin.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.THE_KIN_BOSS",
@@ -201,7 +204,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/vantom",
         "ENCOUNTER.VANTOM_BOSS",
-        "Strip `POWER.SLIPPERY_POWER` quickly with cheap or multi-hit...",
         "boss-vantom.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.VANTOM_BOSS",
@@ -210,7 +212,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/boss/waterfall-giant",
         "ENCOUNTER.WATERFALL_GIANT_BOSS",
-        "Killing it before Turn 1 Pressurize ends combat immediately...",
         "boss-waterfall-giant.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.WATERFALL_GIANT_BOSS",
@@ -219,7 +220,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/abrasive",
         "CARD.ABRASIVE",
-        "`CARD.ABRASIVE` (3E Rare Power, `Sly`): grants +4 (+6+)...",
         "card-abrasive.md",
         NativeCategory.CARD,
         "CARD.ABRASIVE",
@@ -228,7 +228,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/accelerant",
         "CARD.ACCELERANT",
-        "`CARD.ACCELERANT` (1E Uncommon Power): makes enemy...",
         "card-accelerant.md",
         NativeCategory.CARD,
         "CARD.ACCELERANT",
@@ -237,7 +236,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/accuracy",
         "CARD.ACCURACY",
-        "`CARD.ACCURACY` (1 Energy Power): grants 4 (6 upgraded)...",
         "card-accuracy.md",
         NativeCategory.CARD,
         "CARD.ACCURACY",
@@ -246,7 +244,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/afterimage",
         "CARD.AFTERIMAGE",
-        "`CARD.AFTERIMAGE` (1E Rare Power; upgrade adds `Innate`): grants...",
         "card-afterimage.md",
         NativeCategory.CARD,
         "CARD.AFTERIMAGE",
@@ -255,7 +252,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/aggression",
         "CARD.AGGRESSION",
-        "`CARD.AGGRESSION` (1E Power; upgrade adds `Innate`): starting...",
         "card-aggression.md",
         NativeCategory.CARD,
         "CARD.AGGRESSION",
@@ -264,7 +260,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/alignment",
         "CARD.ALIGNMENT",
-        "`CARD.ALIGNMENT` (0E, 2-Star Uncommon Skill): converts 2 Stars...",
         "card-alignment.md",
         NativeCategory.CARD,
         "CARD.ALIGNMENT",
@@ -273,7 +268,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/all-is-well",
         "CARD.ALL_IS_WELL",
-        "`CARD.ALL_IS_WELL` (1E Uncommon Power): gains 4 (6+) unpowered...",
         "card-all-is-well.md",
         NativeCategory.CARD,
         "CARD.ALL_IS_WELL",
@@ -282,7 +276,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/armaments",
         "CARD.ARMAMENTS",
-        "`CARD.ARMAMENTS` (1E Common Skill): gains 5 Block and upgrades 1...",
         "card-armaments.md",
         NativeCategory.CARD,
         "CARD.ARMAMENTS",
@@ -291,7 +284,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/arsenal",
         "CARD.ARSENAL",
-        "`CARD.ARSENAL` (1E Rare Power; upgrade adds `Innate`): grants +1...",
         "card-arsenal.md",
         NativeCategory.CARD,
         "CARD.ARSENAL",
@@ -300,7 +292,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/astral-pulse",
         "CARD.ASTRAL_PULSE",
-        "`CARD.ASTRAL_PULSE` (0E, 3-Star Attack): deals 6x2 (8x2+) AoE...",
         "card-astral-pulse.md",
         NativeCategory.CARD,
         "CARD.ASTRAL_PULSE",
@@ -309,7 +300,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/ball-lightning",
         "CARD.BALL_LIGHTNING",
-        "`CARD.BALL_LIGHTNING`: 1E Common Attack dealing 7 (10+) and c...",
         "card-ball-lightning.md",
         NativeCategory.CARD,
         "CARD.BALL_LIGHTNING",
@@ -318,7 +308,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/barricade",
         "CARD.BARRICADE",
-        "`CARD.BARRICADE` (3E -> 2E+ Rare Power): Block no longer expires...",
         "card-barricade.md",
         NativeCategory.CARD,
         "CARD.BARRICADE",
@@ -327,7 +316,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/biased-cognition",
         "CARD.BIASED_COGNITION",
-        "`CARD.BIASED_COGNITION` (1E Ancient Power, via...",
         "card-biased-cognition.md",
         NativeCategory.CARD,
         "CARD.BIASED_COGNITION",
@@ -336,7 +324,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/big-bang",
         "CARD.BIG_BANG",
-        "`CARD.BIG_BANG` (0E Exhaust): pure zero-cost tempo accelerator...",
         "card-big-bang.md",
         NativeCategory.CARD,
         "CARD.BIG_BANG",
@@ -345,7 +332,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/blade-dance",
         "CARD.BLADE_DANCE",
-        "`CARD.BLADE_DANCE` (1E Common Exhaust Skill): adds 3 (4+) Shivs...",
         "card-blade-dance.md",
         NativeCategory.CARD,
         "CARD.BLADE_DANCE",
@@ -354,7 +340,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/blood-wall",
         "CARD.BLOOD_WALL",
-        "`CARD.BLOOD_WALL` (2E Common Skill): lose 2 unblockable HP for...",
         "card-blood-wall.md",
         NativeCategory.CARD,
         "CARD.BLOOD_WALL",
@@ -363,7 +348,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/blossom-shot",
         "CARD.BLOSSOM_SHOT",
-        "`CARD.BLOSSOM_SHOT` (2E Uncommon Shoot Attack): deals 14 (18+)...",
         "card-blossom-shot.md",
         NativeCategory.CARD,
         "CARD.BLOSSOM_SHOT",
@@ -372,7 +356,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/bombardment",
         "CARD.BOMBARDMENT",
-        "`CARD.BOMBARDMENT` (3E Rare Exhaust Attack): deals 18 (24+)...",
         "card-bombardment.md",
         NativeCategory.CARD,
         "CARD.BOMBARDMENT",
@@ -381,7 +364,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/borrowed-time",
         "CARD.BORROWED_TIME",
-        "`CARD.BORROWED_TIME` (1E Uncommon Skill): grants +4 (+6+) Energy...",
         "card-borrowed-time.md",
         NativeCategory.CARD,
         "CARD.BORROWED_TIME",
@@ -390,7 +372,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/bounce",
         "CARD.BOUNCE",
-        "`CARD.BOUNCE` (1E Rare Skill): grants 8 (11+)...",
         "card-bounce.md",
         NativeCategory.CARD,
         "CARD.BOUNCE",
@@ -399,7 +380,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/breakthrough",
         "CARD.BREAKTHROUGH",
-        "`CARD.BREAKTHROUGH` (1 Energy Attack): lose 1 unblockable HP and...",
         "card-breakthrough.md",
         NativeCategory.CARD,
         "CARD.BREAKTHROUGH",
@@ -408,7 +388,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/brighten-up",
         "CARD.BRIGHTEN_UP",
-        "`CARD.BRIGHTEN_UP` (1E Rare Exhaust Skill): generates 2 Retain...",
         "card-brighten-up.md",
         NativeCategory.CARD,
         "CARD.BRIGHTEN_UP",
@@ -417,7 +396,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/bubble-bubble",
         "CARD.BUBBLE_BUBBLE",
-        "`CARD.BUBBLE_BUBBLE` (1 Energy Skill): if target already has...",
         "card-bubble-bubble.md",
         NativeCategory.CARD,
         "CARD.BUBBLE_BUBBLE",
@@ -426,7 +404,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/buffer",
         "CARD.BUFFER",
-        "`CARD.BUFFER` (2E Rare Power): grants 1 (2+)...",
         "card-buffer.md",
         NativeCategory.CARD,
         "CARD.BUFFER",
@@ -435,7 +412,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/bulk-up",
         "CARD.BULK_UP",
-        "`CARD.BULK_UP` (2E Uncommon Power): removes 1 back Orb slot...",
         "card-bulk-up.md",
         NativeCategory.CARD,
         "CARD.BULK_UP",
@@ -444,7 +420,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/bully",
         "CARD.BULLY",
-        "`CARD.BULLY` (0E Uncommon Attack): deals 4 damage plus +2...",
         "card-bully.md",
         NativeCategory.CARD,
         "CARD.BULLY",
@@ -453,7 +428,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/bulwark",
         "CARD.BULWARK",
-        "`CARD.BULWARK` (2E Uncommon Skill): gains 12 (15+) Block and...",
         "card-bulwark.md",
         NativeCategory.CARD,
         "CARD.BULWARK",
@@ -462,7 +436,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/burst",
         "CARD.BURST",
-        "`CARD.BURST` (1E Rare Skill): doubles your next 1 (2+) Skills...",
         "card-burst.md",
         NativeCategory.CARD,
         "CARD.BURST",
@@ -471,7 +444,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/calamity",
         "CARD.CALAMITY",
-        "`CARD.CALAMITY` (3E -> 2E+ Rare Colorless Power): whenever you...",
         "card-calamity.md",
         NativeCategory.CARD,
         "CARD.CALAMITY",
@@ -480,7 +452,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/calculated-gamble",
         "CARD.CALCULATED_GAMBLE",
-        "`CARD.CALCULATED_GAMBLE` (0E Uncommon Exhaust Skill; upgrade...",
         "card-calculated-gamble.md",
         NativeCategory.CARD,
         "CARD.CALCULATED_GAMBLE",
@@ -489,7 +460,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/capacitor",
         "CARD.CAPACITOR",
-        "`CARD.CAPACITOR` (1E Uncommon Power): adds +2 (+3+) Orb slots....",
         "card-capacitor.md",
         NativeCategory.CARD,
         "CARD.CAPACITOR",
@@ -498,7 +468,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/capture-spirit",
         "CARD.CAPTURE_SPIRIT",
-        "`CARD.CAPTURE_SPIRIT` (1E Skill): low-tempo trap that spends 1E...",
         "card-capture-spirit.md",
         NativeCategory.CARD,
         "CARD.CAPTURE_SPIRIT",
@@ -507,7 +476,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/cho-firm",
         "CARD.CHO_FIRM",
-        "`CARD.CHO_FIRM` (1E Common Cho Skill): gains 5 (7+) Block once...",
         "card-cho-firm.md",
         NativeCategory.CARD,
         "CARD.CHO_FIRM",
@@ -516,7 +484,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/cho-ki",
         "CARD.CHO_KI",
-        "`CARD.CHO_KI` (1E Uncommon `Cho`+`Ki` Skill): gains 8 (11+)...",
         "card-cho-ki.md",
         NativeCategory.CARD,
         "CARD.CHO_KI",
@@ -525,7 +492,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/cho-limbs",
         "CARD.CHO_LIMBS",
-        "`CARD.CHO_LIMBS` (2E Uncommon `Cho` Skill; cost reduced by...",
         "card-cho-limbs.md",
         NativeCategory.CARD,
         "CARD.CHO_LIMBS",
@@ -534,7 +500,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/claw",
         "CARD.CLAW",
-        "`CARD.CLAW` (0 Energy Attack): deals 3 (4 upgraded) damage and...",
         "card-claw.md",
         NativeCategory.CARD,
         "CARD.CLAW",
@@ -543,7 +508,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/cleanse",
         "CARD.CLEANSE",
-        "`CARD.CLEANSE` (1E Skill): tempo trap in Acts 1-2; spends 1E for...",
         "card-cleanse.md",
         NativeCategory.CARD,
         "CARD.CLEANSE",
@@ -552,7 +516,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/colossus",
         "CARD.COLOSSUS",
-        "`CARD.COLOSSUS` (1 Energy Skill): gains 4 (7 upgraded) Block and...",
         "card-colossus.md",
         NativeCategory.CARD,
         "CARD.COLOSSUS",
@@ -561,7 +524,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/compact",
         "CARD.COMPACT",
-        "`CARD.COMPACT` (1E Uncommon Skill): 6 (7+) Block and transforms...",
         "card-compact.md",
         NativeCategory.CARD,
         "CARD.COMPACT",
@@ -570,7 +532,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/conqueror",
         "CARD.CONQUEROR",
-        "`CARD.CONQUEROR` (1E Skill): clunky Forge trap; Forge 3 (5+) is...",
         "card-conqueror.md",
         NativeCategory.CARD,
         "CARD.CONQUEROR",
@@ -579,7 +540,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/consuming-shadow",
         "CARD.CONSUMING_SHADOW",
-        "`CARD.CONSUMING_SHADOW` (2E Rare Power): channels 2 (3+) Dark...",
         "card-consuming-shadow.md",
         NativeCategory.CARD,
         "CARD.CONSUMING_SHADOW",
@@ -588,7 +548,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/corrosive-wave",
         "CARD.CORROSIVE_WAVE",
-        "`CARD.CORROSIVE_WAVE` (1E Rare Skill): applies 2 (3+) Poison only...",
         "card-corrosive-wave.md",
         NativeCategory.CARD,
         "CARD.CORROSIVE_WAVE",
@@ -597,7 +556,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/countdown",
         "CARD.COUNTDOWN",
-        "`CARD.COUNTDOWN` (1E Uncommon Power): before normal card play...",
         "card-countdown.md",
         NativeCategory.CARD,
         "CARD.COUNTDOWN",
@@ -606,7 +564,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/crash-landing",
         "CARD.CRASH_LANDING",
-        "`CARD.CRASH_LANDING` (1E Rare AoE Attack): deals 21 (26+)...",
         "card-crash-landing.md",
         NativeCategory.CARD,
         "CARD.CRASH_LANDING",
@@ -615,7 +572,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/creative-ai",
         "CARD.CREATIVE_AI",
-        "`CARD.CREATIVE_AI` (3E Rare Power, 2E+): adds 1 random unlocked...",
         "card-creative-ai.md",
         NativeCategory.CARD,
         "CARD.CREATIVE_AI",
@@ -624,7 +580,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/crescent-spear",
         "CARD.CRESCENT_SPEAR",
-        "`CARD.CRESCENT_SPEAR` (1E, 1-Star Common Attack): deals 8 damage...",
         "card-crescent-spear.md",
         NativeCategory.CARD,
         "CARD.CRESCENT_SPEAR",
@@ -633,7 +588,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/crimson-mantle",
         "CARD.CRIMSON_MANTLE",
-        "`CARD.CRIMSON_MANTLE` (1E Rare Power): applies 7 (10+)...",
         "card-crimson-mantle.md",
         NativeCategory.CARD,
         "CARD.CRIMSON_MANTLE",
@@ -642,7 +596,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/cruelty",
         "CARD.CRUELTY",
-        "`CARD.CRUELTY` (1E Uncommon Power): grants 25 (50+)...",
         "card-cruelty.md",
         NativeCategory.CARD,
         "CARD.CRUELTY",
@@ -651,7 +604,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/danse-macabre",
         "CARD.DANSE_MACABRE",
-        "`CARD.DANSE_MACABRE` (1E Uncommon Power): grants 4 (6+)...",
         "card-danse-macabre.md",
         NativeCategory.CARD,
         "CARD.DANSE_MACABRE",
@@ -660,7 +612,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/dark-embrace",
         "CARD.DARK_EMBRACE",
-        "`CARD.DARK_EMBRACE` (2E -> 1E+ Rare Power): draws 1 per stack...",
         "card-dark-embrace.md",
         NativeCategory.CARD,
         "CARD.DARK_EMBRACE",
@@ -669,7 +620,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/dark-shackles",
         "CARD.DARK_SHACKLES",
-        "`CARD.DARK_SHACKLES` (0E Uncommon Colorless `Exhaust` Skill)...",
         "card-dark-shackles.md",
         NativeCategory.CARD,
         "CARD.DARK_SHACKLES",
@@ -678,7 +628,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/darkness",
         "CARD.DARKNESS",
-        "`CARD.DARKNESS` (1E Uncommon Skill): channels 1 Dark Orb and...",
         "card-darkness.md",
         NativeCategory.CARD,
         "CARD.DARKNESS",
@@ -687,7 +636,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/death-march",
         "CARD.DEATH_MARCH",
-        "`CARD.DEATH_MARCH` (0E Uncommon Attack): deals 4 (6+) plus 4...",
         "card-death-march.md",
         NativeCategory.CARD,
         "CARD.DEATH_MARCH",
@@ -696,7 +644,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/deathbringer",
         "CARD.DEATHBRINGER",
-        "`CARD.DEATHBRINGER` (2E Uncommon Skill): applies 21 (26+)...",
         "card-deathbringer.md",
         NativeCategory.CARD,
         "CARD.DEATHBRINGER",
@@ -705,7 +652,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/deaths-door",
         "CARD.DEATHS_DOOR",
-        "`CARD.DEATHS_DOOR` (1E Uncommon Skill): gains 6 (7+) Block once...",
         "card-deaths-door.md",
         NativeCategory.CARD,
         "CARD.DEATHS_DOOR",
@@ -714,7 +660,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/debilitate",
         "CARD.DEBILITATE",
-        "`CARD.DEBILITATE` (1E Uncommon Attack): deals 10 (12+) damage...",
         "card-debilitate.md",
         NativeCategory.CARD,
         "CARD.DEBILITATE",
@@ -723,7 +668,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/decisions-decisions",
         "CARD.DECISIONS_DECISIONS",
-        "`CARD.DECISIONS_DECISIONS` (0E, 6-Star Rare Exhaust Skill)...",
         "card-decisions-decisions.md",
         NativeCategory.CARD,
         "CARD.DECISIONS_DECISIONS",
@@ -732,7 +676,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/deflect",
         "CARD.DEFLECT",
-        "`CARD.DEFLECT` (0 Energy Skill): gains 4 (7 upgraded) Block....",
         "card-deflect.md",
         NativeCategory.CARD,
         "CARD.DEFLECT",
@@ -741,7 +684,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/defragment",
         "CARD.DEFRAGMENT",
-        "`CARD.DEFRAGMENT` (1E Rare Power): grants +1 (+2+)...",
         "card-defragment.md",
         NativeCategory.CARD,
         "CARD.DEFRAGMENT",
@@ -750,7 +692,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/demesne",
         "CARD.DEMESNE",
-        "`CARD.DEMESNE` (3E -> 2E+ Rare Power, Ethereal): grants +1 max...",
         "card-demesne.md",
         NativeCategory.CARD,
         "CARD.DEMESNE",
@@ -759,7 +700,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/demon-form",
         "CARD.DEMON_FORM",
-        "`CARD.DEMON_FORM` (3E Rare Power): grants +3 (+4+)...",
         "card-demon-form.md",
         NativeCategory.CARD,
         "CARD.DEMON_FORM",
@@ -768,7 +708,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/devastate",
         "CARD.DEVASTATE",
-        "`CARD.DEVASTATE` (1E, 4-Star Uncommon Attack): deals 35 (45+)...",
         "card-devastate.md",
         NativeCategory.CARD,
         "CARD.DEVASTATE",
@@ -777,7 +716,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/discovery",
         "CARD.DISCOVERY",
-        "`CARD.DISCOVERY` (1E Colorless Uncommon Exhaust Skill; upgrade...",
         "card-discovery.md",
         NativeCategory.CARD,
         "CARD.DISCOVERY",
@@ -786,7 +724,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/dodge-and-roll",
         "CARD.DODGE_AND_ROLL",
-        "`CARD.DODGE_AND_ROLL` (1E Skill): gains 4 (6+) Block now, then...",
         "card-dodge-and-roll.md",
         NativeCategory.CARD,
         "CARD.DODGE_AND_ROLL",
@@ -795,7 +732,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/drain-power",
         "CARD.DRAIN_POWER",
-        "`CARD.DRAIN_POWER` (1E Common Attack): deals 10 (12+) damage...",
         "card-drain-power.md",
         NativeCategory.CARD,
         "CARD.DRAIN_POWER",
@@ -804,7 +740,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/dramatic-entrance",
         "CARD.DRAMATIC_ENTRANCE",
-        "`CARD.DRAMATIC_ENTRANCE` (0E Uncommon Colorless `Innate`...",
         "card-dramatic-entrance.md",
         NativeCategory.CARD,
         "CARD.DRAMATIC_ENTRANCE",
@@ -813,7 +748,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/dredge",
         "CARD.DREDGE",
-        "`CARD.DREDGE` (1E Uncommon Exhaust Skill; upgrade adds...",
         "card-dredge.md",
         NativeCategory.CARD,
         "CARD.DREDGE",
@@ -822,7 +756,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/dying-star",
         "CARD.DYING_STAR",
-        "`CARD.DYING_STAR` (1E, 3-Star Rare `Ethereal` Attack): deals 9...",
         "card-dying-star.md",
         NativeCategory.CARD,
         "CARD.DYING_STAR",
@@ -831,7 +764,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/echo-form",
         "CARD.ECHO_FORM",
-        "`CARD.ECHO_FORM` (3E Rare Power, `Ethereal`; upgrade removes...",
         "card-echo-form.md",
         NativeCategory.CARD,
         "CARD.ECHO_FORM",
@@ -840,7 +772,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/end-of-days",
         "CARD.END_OF_DAYS",
-        "`CARD.END_OF_DAYS`: 3E Rare Skill applying 29 (37+) `POWER.DO...",
         "card-end-of-days.md",
         NativeCategory.CARD,
         "CARD.END_OF_DAYS",
@@ -849,7 +780,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/ennui",
         "CARD.ENNUI",
-        "`CARD.ENNUI` (1E Rare Power): requests +2 (+3+) extra draw/turn...",
         "card-ennui.md",
         NativeCategory.CARD,
         "CARD.ENNUI",
@@ -858,7 +788,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/eternal-armor",
         "CARD.ETERNAL_ARMOR",
-        "`CARD.ETERNAL_ARMOR` (3E Rare Colorless Power): grants 9 (12+)...",
         "card-eternal-armor.md",
         NativeCategory.CARD,
         "CARD.ETERNAL_ARMOR",
@@ -867,7 +796,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/expect-a-fight",
         "CARD.EXPECT_A_FIGHT",
-        "`CARD.EXPECT_A_FIGHT` (3E Uncommon Skill): gains 15 (20+) Block...",
         "card-expect-a-fight.md",
         NativeCategory.CARD,
         "CARD.EXPECT_A_FIGHT",
@@ -876,7 +804,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/expertise",
         "CARD.EXPERTISE",
-        "`CARD.EXPERTISE` (1E Uncommon Skill): draws 2 (3+) cards AND...",
         "card-expertise.md",
         NativeCategory.CARD,
         "CARD.EXPERTISE",
@@ -885,7 +812,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/explosive-arrows",
         "CARD.EXPLOSIVE_ARROWS",
-        "`CARD.EXPLOSIVE_ARROWS` (1E Uncommon Power): deals 8 (11+)...",
         "card-explosive-arrows.md",
         NativeCategory.CARD,
         "CARD.EXPLOSIVE_ARROWS",
@@ -894,7 +820,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/expose",
         "CARD.EXPOSE",
-        "`CARD.EXPOSE` (0E Exhaust): strips target Block and all...",
         "card-expose.md",
         NativeCategory.CARD,
         "CARD.EXPOSE",
@@ -903,7 +828,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/fan-of-knives",
         "CARD.FAN_OF_KNIVES",
-        "`CARD.FAN_OF_KNIVES` (2E Rare Power): adds 4 (5+) `CARD.SHIV` on...",
         "card-fan-of-knives.md",
         NativeCategory.CARD,
         "CARD.FAN_OF_KNIVES",
@@ -912,7 +836,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/feed",
         "CARD.FEED",
-        "`CARD.FEED` (1E Rare `Exhaust` Attack): deals 10 (12+) damage...",
         "card-feed.md",
         NativeCategory.CARD,
         "CARD.FEED",
@@ -921,7 +844,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/feel-no-pain",
         "CARD.FEEL_NO_PAIN",
-        "`CARD.FEEL_NO_PAIN` (1E Uncommon Power): grants 3 (4+) unpowered...",
         "card-feel-no-pain.md",
         NativeCategory.CARD,
         "CARD.FEEL_NO_PAIN",
@@ -930,7 +852,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/feral",
         "CARD.FERAL",
-        "`CARD.FERAL` (2E -> 1E+ Uncommon Power): the first non-duplicate...",
         "card-feral.md",
         NativeCategory.CARD,
         "CARD.FERAL",
@@ -939,7 +860,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/fight-me",
         "CARD.FIGHT_ME",
-        "`CARD.FIGHT_ME` (2E Attack): pairs 5x2 (6x2+) Act 1/2 frontload...",
         "card-fight-me.md",
         NativeCategory.CARD,
         "CARD.FIGHT_ME",
@@ -948,7 +868,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/fight-through",
         "CARD.FIGHT_THROUGH",
-        "`CARD.FIGHT_THROUGH` (1E Uncommon Skill): 13 (17+) Block and...",
         "card-fight-through.md",
         NativeCategory.CARD,
         "CARD.FIGHT_THROUGH",
@@ -957,7 +876,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/finesse",
         "CARD.FINESSE",
-        "`CARD.FINESSE` (0E Uncommon Colorless Skill): gains 4 (7+) Block...",
         "card-finesse.md",
         NativeCategory.CARD,
         "CARD.FINESSE",
@@ -966,7 +884,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/finisher",
         "CARD.FINISHER",
-        "`CARD.FINISHER` (1E Uncommon Attack): 6 (8+) per Attack played...",
         "card-finisher.md",
         NativeCategory.CARD,
         "CARD.FINISHER",
@@ -975,7 +892,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/fisticuffs",
         "CARD.FISTICUFFS",
-        "`CARD.FISTICUFFS` (1E Uncommon Colorless Attack): deals 7 (9+)...",
         "card-fisticuffs.md",
         NativeCategory.CARD,
         "CARD.FISTICUFFS",
@@ -984,7 +900,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/flak-cannon",
         "CARD.FLAK_CANNON",
-        "`CARD.FLAK_CANNON` (2E Rare Attack): exhausts every Status card...",
         "card-flak-cannon.md",
         NativeCategory.CARD,
         "CARD.FLAK_CANNON",
@@ -993,7 +908,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/flash-of-steel",
         "CARD.FLASH_OF_STEEL",
-        "`CARD.FLASH_OF_STEEL` (0E Uncommon Colorless Attack): deals 5...",
         "card-flash-of-steel.md",
         NativeCategory.CARD,
         "CARD.FLASH_OF_STEEL",
@@ -1002,7 +916,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/flick-flack",
         "CARD.FLICK_FLACK",
-        "`CARD.FLICK_FLACK` (1E Common `Sly` Attack): deals 7 (9+) AoE...",
         "card-flick-flack.md",
         NativeCategory.CARD,
         "CARD.FLICK_FLACK",
@@ -1011,7 +924,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/footwork",
         "CARD.FOOTWORK",
-        "`CARD.FOOTWORK` (1E Uncommon Power): grants +2 (+3+)...",
         "card-footwork.md",
         NativeCategory.CARD,
         "CARD.FOOTWORK",
@@ -1020,7 +932,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/foregone-conclusion",
         "CARD.FOREGONE_CONCLUSION",
-        "`CARD.FOREGONE_CONCLUSION` (1E Rare Skill): at the start of your...",
         "card-foregone-conclusion.md",
         NativeCategory.CARD,
         "CARD.FOREGONE_CONCLUSION",
@@ -1029,7 +940,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/friendship",
         "CARD.FRIENDSHIP",
-        "`CARD.FRIENDSHIP` (1E Uncommon Power): -2 (-1+)...",
         "card-friendship.md",
         NativeCategory.CARD,
         "CARD.FRIENDSHIP",
@@ -1038,7 +948,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/furnace",
         "CARD.FURNACE",
-        "`CARD.FURNACE` (1E Uncommon Power): Forges 5 (7+) at the start...",
         "card-furnace.md",
         NativeCategory.CARD,
         "CARD.FURNACE",
@@ -1047,7 +956,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/fusion",
         "CARD.FUSION",
-        "`CARD.FUSION` (1E Uncommon Skill, `Exhaust`; upgrade removes...",
         "card-fusion.md",
         NativeCategory.CARD,
         "CARD.FUSION",
@@ -1056,7 +964,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/gamma-blast",
         "CARD.GAMMA_BLAST",
-        "`CARD.GAMMA_BLAST` (0E, 3-Star Attack): 13 (18+) damage, 2...",
         "card-gamma-blast.md",
         NativeCategory.CARD,
         "CARD.GAMMA_BLAST",
@@ -1065,7 +972,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/genetic-algorithm",
         "CARD.GENETIC_ALGORITHM",
-        "`CARD.GENETIC_ALGORITHM` (1E Rare Exhaust Skill): starts at 1...",
         "card-genetic-algorithm.md",
         NativeCategory.CARD,
         "CARD.GENETIC_ALGORITHM",
@@ -1074,7 +980,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/gold-axe",
         "CARD.GOLD_AXE",
-        "`CARD.GOLD_AXE` (1E Colorless Rare Attack): 1 dmg per card played...",
         "card-gold-axe.md",
         NativeCategory.CARD,
         "CARD.GOLD_AXE",
@@ -1083,7 +988,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/hand-of-greed",
         "CARD.HAND_OF_GREED",
-        "`CARD.HAND_OF_GREED` (2E Rare Colorless Attack): deals 20 (25+)...",
         "card-hand-of-greed.md",
         NativeCategory.CARD,
         "CARD.HAND_OF_GREED",
@@ -1092,7 +996,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/haunt",
         "CARD.HAUNT",
-        "`CARD.HAUNT` (1E Uncommon Power): grants 7 (9+)...",
         "card-haunt.md",
         NativeCategory.CARD,
         "CARD.HAUNT",
@@ -1101,7 +1004,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/heavenly-drill",
         "CARD.HEAVENLY_DRILL",
-        "`CARD.HEAVENLY_DRILL` (X-cost Rare Attack): deals 8 (10+) damage...",
         "card-heavenly-drill.md",
         NativeCategory.CARD,
         "CARD.HEAVENLY_DRILL",
@@ -1110,7 +1012,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/heavy-shot",
         "CARD.HEAVY_SHOT",
-        "`CARD.HEAVY_SHOT` (2E Uncommon Shoot Attack): 16 (17+), 3x/4x Aim...",
         "card-heavy-shot.md",
         NativeCategory.CARD,
         "CARD.HEAVY_SHOT",
@@ -1119,7 +1020,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/helix-drill",
         "CARD.HELIX_DRILL",
-        "`CARD.HELIX_DRILL` (0E Rare Attack): hits for 3 (5+) damage once...",
         "card-helix-drill.md",
         NativeCategory.CARD,
         "CARD.HELIX_DRILL",
@@ -1128,7 +1028,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/hidden-cache",
         "CARD.HIDDEN_CACHE",
-        "`CARD.HIDDEN_CACHE` (1E Skill): gain 1 Star now and 3 (4+) Stars...",
         "card-hidden-cache.md",
         NativeCategory.CARD,
         "CARD.HIDDEN_CACHE",
@@ -1137,7 +1036,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/hobbling-shot",
         "CARD.HOBBLING_SHOT",
-        "`CARD.HOBBLING_SHOT` (1E Uncommon Shoot Attack): deals 12 (14+)...",
         "card-hobbling-shot.md",
         NativeCategory.CARD,
         "CARD.HOBBLING_SHOT",
@@ -1146,7 +1044,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/honing",
         "CARD.HONING",
-        "`CARD.HONING` (3E -> 2E+ Rare Power): doubles powered Arrow...",
         "card-honing.md",
         NativeCategory.CARD,
         "CARD.HONING",
@@ -1155,7 +1052,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/hyperbeam",
         "CARD.HYPERBEAM",
-        "`CARD.HYPERBEAM` (2E Rare Attack): deals 24 (30+) AoE damage and...",
         "card-hyperbeam.md",
         NativeCategory.CARD,
         "CARD.HYPERBEAM",
@@ -1164,7 +1060,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/infernal-blade",
         "CARD.INFERNAL_BLADE",
-        "`CARD.INFERNAL_BLADE` (1E -> 0E+ Uncommon `Exhaust` Skill)...",
         "card-infernal-blade.md",
         NativeCategory.CARD,
         "CARD.INFERNAL_BLADE",
@@ -1173,7 +1068,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/inferno",
         "CARD.INFERNO",
-        "`CARD.INFERNO` (1E Uncommon Power): deals 1 unblockable self-HP...",
         "card-inferno.md",
         NativeCategory.CARD,
         "CARD.INFERNO",
@@ -1182,7 +1076,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/iteration",
         "CARD.ITERATION",
-        "`CARD.ITERATION` (1E Uncommon Power): the first Status card you...",
         "card-iteration.md",
         NativeCategory.CARD,
         "CARD.ITERATION",
@@ -1191,7 +1084,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/ki-chant",
         "CARD.KI_CHANT",
-        "`CARD.KI_CHANT`: 1E Common `Ki` Skill inspecting the top 3 (4...",
         "card-ki-chant.md",
         NativeCategory.CARD,
         "CARD.KI_CHANT",
@@ -1200,7 +1092,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/ki-hop",
         "CARD.KI_HOP",
-        "`CARD.KI_HOP` (1E Common Ki Attack): deals 7 (8+) damage and...",
         "card-ki-hop.md",
         NativeCategory.CARD,
         "CARD.KI_HOP",
@@ -1209,7 +1100,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/ki-rest",
         "CARD.KI_REST",
-        "`CARD.KI_REST` (2E Uncommon `Ki` Skill): grants +4 (+5+) Energy...",
         "card-ki-rest.md",
         NativeCategory.CARD,
         "CARD.KI_REST",
@@ -1218,7 +1108,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/ki-whip",
         "CARD.KI_WHIP",
-        "`CARD.KI_WHIP` (1E Common Ki Attack): deals 5 (6+) damage and...",
         "card-ki-whip.md",
         NativeCategory.CARD,
         "CARD.KI_WHIP",
@@ -1227,7 +1116,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/knife-trap",
         "CARD.KNIFE_TRAP",
-        "`CARD.KNIFE_TRAP` (2E Rare Skill): replays each Shiv in your...",
         "card-knife-trap.md",
         NativeCategory.CARD,
         "CARD.KNIFE_TRAP",
@@ -1236,7 +1124,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/know-thy-place",
         "CARD.KNOW_THY_PLACE",
-        "`CARD.KNOW_THY_PLACE` (0E Skill, Exhaust): applies 1...",
         "card-know-thy-place.md",
         NativeCategory.CARD,
         "CARD.KNOW_THY_PLACE",
@@ -1245,7 +1132,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/lethality",
         "CARD.LETHALITY",
-        "`CARD.LETHALITY` (1E Uncommon Ethereal Power): makes the first...",
         "card-lethality.md",
         NativeCategory.CARD,
         "CARD.LETHALITY",
@@ -1254,7 +1140,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/lightning-rod",
         "CARD.LIGHTNING_ROD",
-        "`CARD.LIGHTNING_ROD` (1E Common Skill): gains 4 Block (7...",
         "card-lightning-rod.md",
         NativeCategory.CARD,
         "CARD.LIGHTNING_ROD",
@@ -1263,7 +1148,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/loop",
         "CARD.LOOP",
-        "`CARD.LOOP` (1E Uncommon Power): triggers your front/rightmost...",
         "card-loop.md",
         NativeCategory.CARD,
         "CARD.LOOP",
@@ -1272,7 +1156,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/make-it-so",
         "CARD.MAKE_IT_SO",
-        "`CARD.MAKE_IT_SO` (0E Attack): repeatable zero-cost damage that...",
         "card-make-it-so.md",
         NativeCategory.CARD,
         "CARD.MAKE_IT_SO",
@@ -1281,7 +1164,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/malaise",
         "CARD.MALAISE",
-        "`CARD.MALAISE` (XE Rare Exhaust Skill): permanently reduces...",
         "card-malaise.md",
         NativeCategory.CARD,
         "CARD.MALAISE",
@@ -1290,7 +1172,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/manifest-authority",
         "CARD.MANIFEST_AUTHORITY",
-        "`CARD.MANIFEST_AUTHORITY` (1E Uncommon Skill): 7 (8+) Block and...",
         "card-manifest-authority.md",
         NativeCategory.CARD,
         "CARD.MANIFEST_AUTHORITY",
@@ -1299,7 +1180,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/master-of-strategy",
         "CARD.MASTER_OF_STRATEGY",
-        "`CARD.MASTER_OF_STRATEGY`: 0E Rare Colorless Exhaust Skill dr...",
         "card-master-of-strategy.md",
         NativeCategory.CARD,
         "CARD.MASTER_OF_STRATEGY",
@@ -1308,7 +1188,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/mayhem",
         "CARD.MAYHEM",
-        "`CARD.MAYHEM` (2E, 1E+ Rare Colorless Power): after normal draw...",
         "card-mayhem.md",
         NativeCategory.CARD,
         "CARD.MAYHEM",
@@ -1317,7 +1196,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/meteor-strike",
         "CARD.METEOR_STRIKE",
-        "`CARD.METEOR_STRIKE` (5 Energy Rare Attack): deals 24 (30...",
         "card-meteor-strike.md",
         NativeCategory.CARD,
         "CARD.METEOR_STRIKE",
@@ -1326,7 +1204,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/mirage",
         "CARD.MIRAGE",
-        "`CARD.MIRAGE` (1 Energy Skill, `Exhaust`; upgrade removes...",
         "card-mirage.md",
         NativeCategory.CARD,
         "CARD.MIRAGE",
@@ -1335,7 +1212,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/monarchs-gaze",
         "CARD.MONARCHS_GAZE",
-        "`CARD.MONARCHS_GAZE` (2E -> 1E+ Rare Power): every powered...",
         "card-monarchs-gaze.md",
         NativeCategory.CARD,
         "CARD.MONARCHS_GAZE",
@@ -1344,7 +1220,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/monologue",
         "CARD.MONOLOGUE",
-        "`CARD.MONOLOGUE` (0E Uncommon Skill; upgrade adds `Retain`)...",
         "card-monologue.md",
         NativeCategory.CARD,
         "CARD.MONOLOGUE",
@@ -1353,7 +1228,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/motif",
         "CARD.MOTIF",
-        "`CARD.MOTIF` (2E -> 1E+ Rare Power): gaining each Melody (`Wah`...",
         "card-motif.md",
         NativeCategory.CARD,
         "CARD.MOTIF",
@@ -1362,7 +1236,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/mourning-blow",
         "CARD.MOURNING_BLOW",
-        "`CARD.MOURNING_BLOW`: 0E Common Fool Attack dealing 10 (15+)...",
         "card-mourning-blow.md",
         NativeCategory.CARD,
         "CARD.MOURNING_BLOW",
@@ -1371,7 +1244,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/multi-cast",
         "CARD.MULTI_CAST",
-        "`CARD.MULTI_CAST` (XE Rare Skill): evokes your front/rightmost...",
         "card-multi-cast.md",
         NativeCategory.CARD,
         "CARD.MULTI_CAST",
@@ -1380,7 +1252,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/mythic-form",
         "CARD.MYTHIC_FORM",
-        "`CARD.MYTHIC_FORM` (3E Rare Ethereal Power; upgrade removes...",
         "card-mythic-form.md",
         NativeCategory.CARD,
         "CARD.MYTHIC_FORM",
@@ -1389,7 +1260,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/negative-pulse",
         "CARD.NEGATIVE_PULSE",
-        "`CARD.NEGATIVE_PULSE` (1E Common Skill): gains 5 (6+) Block and...",
         "card-negative-pulse.md",
         NativeCategory.CARD,
         "CARD.NEGATIVE_PULSE",
@@ -1398,7 +1268,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/neurosurge",
         "CARD.NEUROSURGE",
-        "`CARD.NEUROSURGE` (0E Rare Power): grants +3 (+4+) Energy, draws...",
         "card-neurosurge.md",
         NativeCategory.CARD,
         "CARD.NEUROSURGE",
@@ -1407,7 +1276,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/no-escape",
         "CARD.NO_ESCAPE",
-        "`CARD.NO_ESCAPE` (1E Uncommon Skill): applies 10 (15+)...",
         "card-no-escape.md",
         NativeCategory.CARD,
         "CARD.NO_ESCAPE",
@@ -1416,7 +1284,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/noxious-fumes",
         "CARD.NOXIOUS_FUMES",
-        "`CARD.NOXIOUS_FUMES` (1E Power): applies 2 (3+)...",
         "card-noxious-fumes.md",
         NativeCategory.CARD,
         "CARD.NOXIOUS_FUMES",
@@ -1425,7 +1292,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/null",
         "CARD.NULL",
-        "`CARD.NULL` (2E Uncommon Attack): deals 10 (13+) damage, applies...",
         "card-null.md",
         NativeCategory.CARD,
         "CARD.NULL",
@@ -1434,7 +1300,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/orbit",
         "CARD.ORBIT",
-        "`CARD.ORBIT` (2E -> 1E+ Uncommon Power): tracks cumulative...",
         "card-orbit.md",
         NativeCategory.CARD,
         "CARD.ORBIT",
@@ -1443,7 +1308,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/overclock",
         "CARD.OVERCLOCK",
-        "`CARD.OVERCLOCK` (0E Uncommon Skill): draws 2 (3+) cards and...",
         "card-overclock.md",
         NativeCategory.CARD,
         "CARD.OVERCLOCK",
@@ -1452,7 +1316,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/pale-blue-dot",
         "CARD.PALE_BLUE_DOT",
-        "`CARD.PALE_BLUE_DOT` (1E Uncommon Power): whenever you play 5...",
         "card-pale-blue-dot.md",
         NativeCategory.CARD,
         "CARD.PALE_BLUE_DOT",
@@ -1461,7 +1324,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/pillar-of-creation",
         "CARD.PILLAR_OF_CREATION",
-        "`CARD.PILLAR_OF_CREATION` (1E Uncommon Power): core passive...",
         "card-pillar-of-creation.md",
         NativeCategory.CARD,
         "CARD.PILLAR_OF_CREATION",
@@ -1470,7 +1332,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/predator",
         "CARD.PREDATOR",
-        "`CARD.PREDATOR` (2E Common Attack): deals 15 (20+)...",
         "card-predator.md",
         NativeCategory.CARD,
         "CARD.PREDATOR",
@@ -1479,7 +1340,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/prowess",
         "CARD.PROWESS",
-        "`CARD.PROWESS` (1E Uncommon Colorless Power): grants +1 (+2+)...",
         "card-prowess.md",
         NativeCategory.CARD,
         "CARD.PROWESS",
@@ -1488,7 +1348,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/pull-from-below",
         "CARD.PULL_FROM_BELOW",
-        "`CARD.PULL_FROM_BELOW` (1E Uncommon Attack): deals 5 (7+) damage...",
         "card-pull-from-below.md",
         NativeCategory.CARD,
         "CARD.PULL_FROM_BELOW",
@@ -1497,7 +1356,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/pyre",
         "CARD.PYRE",
-        "`CARD.PYRE` (2E Rare Power): `POWER.PYRE_POWER` grants a fixed...",
         "card-pyre.md",
         NativeCategory.CARD,
         "CARD.PYRE",
@@ -1506,7 +1364,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/quasar",
         "CARD.QUASAR",
-        "`CARD.QUASAR` (0E, 2-Star Uncommon Skill): choose 1 of 3...",
         "card-quasar.md",
         NativeCategory.CARD,
         "CARD.QUASAR",
@@ -1515,7 +1372,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/quietus",
         "CARD.QUIETUS",
-        "`CARD.QUIETUS` (1E Rare `Exhaust` Skill): multiplies the damage...",
         "card-quietus.md",
         NativeCategory.CARD,
         "CARD.QUIETUS",
@@ -1524,7 +1380,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/quiver",
         "CARD.QUIVER",
-        "`CARD.QUIVER` (1E Uncommon Power; upgrade adds `Innate`): adds...",
         "card-quiver.md",
         NativeCategory.CARD,
         "CARD.QUIVER",
@@ -1533,7 +1388,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/rampage",
         "CARD.RAMPAGE",
-        "`CARD.RAMPAGE`: 1E Uncommon Ironclad Attack dealing 10 base d...",
         "card-rampage.md",
         NativeCategory.CARD,
         "CARD.RAMPAGE",
@@ -1542,7 +1396,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/reap",
         "CARD.REAP",
-        "`CARD.REAP` (3E Common Retain Attack): deals 27 (33+) damage....",
         "card-reap.md",
         NativeCategory.CARD,
         "CARD.REAP",
@@ -1551,7 +1404,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/reaper-form",
         "CARD.REAPER_FORM",
-        "`CARD.REAPER_FORM` (3E Rare Power; upgrade adds `Retain`): makes...",
         "card-reaper-form.md",
         NativeCategory.CARD,
         "CARD.REAPER_FORM",
@@ -1560,7 +1412,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/refine-blade",
         "CARD.REFINE_BLADE",
-        "`CARD.REFINE_BLADE` (1E Common Skill): Forges 8 (12+) and grants...",
         "card-refine-blade.md",
         NativeCategory.CARD,
         "CARD.REFINE_BLADE",
@@ -1569,7 +1420,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/refract",
         "CARD.REFRACT",
-        "`CARD.REFRACT` (3E Uncommon Attack): deals 10x2 (13x2+) damage...",
         "card-refract.md",
         NativeCategory.CARD,
         "CARD.REFRACT",
@@ -1578,7 +1428,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/repeat-shot",
         "CARD.REPEAT_SHOT",
-        "`CARD.REPEAT_SHOT` (X-cost Rare Shoot Attack): 13 (16+) X times...",
         "card-repeat-shot.md",
         NativeCategory.CARD,
         "CARD.REPEAT_SHOT",
@@ -1587,7 +1436,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/rocket-punch",
         "CARD.ROCKET_PUNCH",
-        "`CARD.ROCKET_PUNCH` (2E Uncommon Attack): deals 13 and draws 1...",
         "card-rocket-punch.md",
         NativeCategory.CARD,
         "CARD.ROCKET_PUNCH",
@@ -1596,7 +1444,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/royal-gamble",
         "CARD.ROYAL_GAMBLE",
-        "`CARD.ROYAL_GAMBLE` (0E, 5-Star Exhaust; +Retain): gains 9 Stars...",
         "card-royal-gamble.md",
         NativeCategory.CARD,
         "CARD.ROYAL_GAMBLE",
@@ -1605,7 +1452,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/royalties",
         "CARD.ROYALTIES",
-        "`CARD.ROYALTIES` (1E Rare Power): grants 30 (40+) extra Gold...",
         "card-royalties.md",
         NativeCategory.CARD,
         "CARD.ROYALTIES",
@@ -1614,7 +1460,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/sacrifice",
         "CARD.SACRIFICE",
-        "`CARD.SACRIFICE` (1E -> 0E+ Rare Retain Skill): kills Osty and...",
         "card-sacrifice.md",
         NativeCategory.CARD,
         "CARD.SACRIFICE",
@@ -1623,7 +1468,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/scavenge",
         "CARD.SCAVENGE",
-        "`CARD.SCAVENGE` (1E Uncommon Skill): exhausts 1 card in hand to...",
         "card-scavenge.md",
         NativeCategory.CARD,
         "CARD.SCAVENGE",
@@ -1632,7 +1476,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/seance",
         "CARD.SEANCE",
-        "`CARD.SEANCE` (1E -> 0E+ Rare `Ethereal` Skill): choose 1 card...",
         "card-seance.md",
         NativeCategory.CARD,
         "CARD.SEANCE",
@@ -1641,7 +1484,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/second-wind",
         "CARD.SECOND_WIND",
-        "`CARD.SECOND_WIND` (1E Uncommon Skill): Exhausts all non-Attack...",
         "card-second-wind.md",
         NativeCategory.CARD,
         "CARD.SECOND_WIND",
@@ -1650,7 +1492,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/seeking-edge",
         "CARD.SEEKING_EDGE",
-        "`CARD.SEEKING_EDGE` (1E Power): slow Forge trap; 1E buys small...",
         "card-seeking-edge.md",
         NativeCategory.CARD,
         "CARD.SEEKING_EDGE",
@@ -1659,7 +1500,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/serrated-arrows",
         "CARD.SERRATED_ARROWS",
-        "`CARD.SERRATED_ARROWS` (1E Uncommon Power): multiplies powered...",
         "card-serrated-arrows.md",
         NativeCategory.CARD,
         "CARD.SERRATED_ARROWS",
@@ -1668,7 +1508,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/shadow-shield",
         "CARD.SHADOW_SHIELD",
-        "`CARD.SHADOW_SHIELD` (2E Uncommon Skill): gains 11 (15+) Block...",
         "card-shadow-shield.md",
         NativeCategory.CARD,
         "CARD.SHADOW_SHIELD",
@@ -1677,7 +1516,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/shadowmeld",
         "CARD.SHADOWMELD",
-        "`CARD.SHADOWMELD` (1E -> 0E+ Rare Skill): doubles all Block...",
         "card-shadowmeld.md",
         NativeCategory.CARD,
         "CARD.SHADOWMELD",
@@ -1686,7 +1524,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/shared-fate",
         "CARD.SHARED_FATE",
-        "`CARD.SHARED_FATE`: 0E Rare Necrobinder Exhaust Skill permane...",
         "card-shared-fate.md",
         NativeCategory.CARD,
         "CARD.SHARED_FATE",
@@ -1695,7 +1532,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/shatter",
         "CARD.SHATTER",
-        "`CARD.SHATTER` (1E Rare Exhaust Attack): 7 (11+) AoE and evokes...",
         "card-shatter.md",
         NativeCategory.CARD,
         "CARD.SHATTER",
@@ -1704,7 +1540,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/shockwave",
         "CARD.SHOCKWAVE",
-        "`CARD.SHOCKWAVE`: 2E Uncommon Colorless Exhaust Skill applyin...",
         "card-shockwave.md",
         NativeCategory.CARD,
         "CARD.SHOCKWAVE",
@@ -1713,7 +1548,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/show-off",
         "CARD.SHOW_OFF",
-        "`CARD.SHOW_OFF` (0E Rare `Exhaust` Skill): grants 5...",
         "card-show-off.md",
         NativeCategory.CARD,
         "CARD.SHOW_OFF",
@@ -1722,7 +1556,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/shroud",
         "CARD.SHROUD",
-        "`CARD.SHROUD` (1E Uncommon Power): grants 3 (4+) unpowered Block...",
         "card-shroud.md",
         NativeCategory.CARD,
         "CARD.SHROUD",
@@ -1731,7 +1564,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/simpleton",
         "CARD.SIMPLETON",
-        "`CARD.SIMPLETON` (1E Rare Power): after manual play and before...",
         "card-simpleton.md",
         NativeCategory.CARD,
         "CARD.SIMPLETON",
@@ -1740,7 +1572,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/skewer",
         "CARD.SKEWER",
-        "`CARD.SKEWER` (X-cost Uncommon Attack): 8 (11+) damage X times...",
         "card-skewer.md",
         NativeCategory.CARD,
         "CARD.SKEWER",
@@ -1749,7 +1580,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/sleight-of-flesh",
         "CARD.SLEIGHT_OF_FLESH",
-        "`CARD.SLEIGHT_OF_FLESH` (2E Uncommon Power): deals 9 (13+)...",
         "card-sleight-of-flesh.md",
         NativeCategory.CARD,
         "CARD.SLEIGHT_OF_FLESH",
@@ -1758,7 +1588,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/snakebite",
         "CARD.SNAKEBITE",
-        "`CARD.SNAKEBITE` (2 Energy Skill, `Retain`): applies 7 (10...",
         "card-snakebite.md",
         NativeCategory.CARD,
         "CARD.SNAKEBITE",
@@ -1767,7 +1596,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/song-path",
         "CARD.SONG_PATH",
-        "`CARD.SONG_PATH` (1E Uncommon Power): grants 4 (6+)...",
         "card-song-path.md",
         NativeCategory.CARD,
         "CARD.SONG_PATH",
@@ -1776,7 +1604,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/sorrowful-strike",
         "CARD.SORROWFUL_STRIKE",
-        "`CARD.SORROWFUL_STRIKE`: 1E Common Fool Attack dealing 13 (17...",
         "card-sorrowful-strike.md",
         NativeCategory.CARD,
         "CARD.SORROWFUL_STRIKE",
@@ -1785,7 +1612,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/sow",
         "CARD.SOW",
-        "`CARD.SOW` (2E Common Necrobinder `Retain` Attack): deals 12...",
         "card-sow.md",
         NativeCategory.CARD,
         "CARD.SOW",
@@ -1794,7 +1620,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/spectrum-shift",
         "CARD.SPECTRUM_SHIFT",
-        "`CARD.SPECTRUM_SHIFT` (2E -> 1E+ Uncommon Power): standalone...",
         "card-spectrum-shift.md",
         NativeCategory.CARD,
         "CARD.SPECTRUM_SHIFT",
@@ -1803,7 +1628,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/speedster",
         "CARD.SPEEDSTER",
-        "`CARD.SPEEDSTER` (2E Uncommon Power): extra draws after setup deal...",
         "card-speedster.md",
         NativeCategory.CARD,
         "CARD.SPEEDSTER",
@@ -1812,7 +1636,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/spinner",
         "CARD.SPINNER",
-        "`CARD.SPINNER` (1E Rare Power): channels 1 Glass Orb each turn...",
         "card-spinner.md",
         NativeCategory.CARD,
         "CARD.SPINNER",
@@ -1821,7 +1644,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/splash",
         "CARD.SPLASH",
-        "`CARD.SPLASH` (1E Rare Colorless Skill; no `Exhaust`)...",
         "card-splash.md",
         NativeCategory.CARD,
         "CARD.SPLASH",
@@ -1830,7 +1652,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/spoils-of-battle",
         "CARD.SPOILS_OF_BATTLE",
-        "`CARD.SPOILS_OF_BATTLE` (1E Common Skill): Forges 6 (9+) and...",
         "card-spoils-of-battle.md",
         NativeCategory.CARD,
         "CARD.SPOILS_OF_BATTLE",
@@ -1839,7 +1660,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/steady-cadence",
         "CARD.STEADY_CADENCE",
-        "`CARD.STEADY_CADENCE` (0E Uncommon `Exhaust` Skill): draws 1...",
         "card-steady-cadence.md",
         NativeCategory.CARD,
         "CARD.STEADY_CADENCE",
@@ -1848,7 +1668,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/stoke",
         "CARD.STOKE",
-        "`CARD.STOKE` (1E Rare Skill, does NOT self-Exhaust): exhausts...",
         "card-stoke.md",
         NativeCategory.CARD,
         "CARD.STOKE",
@@ -1857,7 +1676,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/stone-armor",
         "CARD.STONE_ARMOR",
-        "`CARD.STONE_ARMOR` (1E Power): grants 4 (6+)...",
         "card-stone-armor.md",
         NativeCategory.CARD,
         "CARD.STONE_ARMOR",
@@ -1866,7 +1684,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/storm",
         "CARD.STORM",
-        "`CARD.STORM` (1E Uncommon Power): channels 1 (2+) Lightning Orb...",
         "card-storm.md",
         NativeCategory.CARD,
         "CARD.STORM",
@@ -1875,7 +1692,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/subroutine",
         "CARD.SUBROUTINE",
-        "`CARD.SUBROUTINE` (1E -> 0E+ Uncommon Power): grants +1 Energy...",
         "card-subroutine.md",
         NativeCategory.CARD,
         "CARD.SUBROUTINE",
@@ -1884,7 +1700,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/sunder",
         "CARD.SUNDER",
-        "`CARD.SUNDER`: 3E Uncommon Defect Attack dealing 26 (34+) and...",
         "card-sunder.md",
         NativeCategory.CARD,
         "CARD.SUNDER",
@@ -1893,7 +1708,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/sword-sage",
         "CARD.SWORD_SAGE",
-        "`CARD.SWORD_SAGE` (2E -> 1E+ Power): adds +1 Replay to existing...",
         "card-sword-sage.md",
         NativeCategory.CARD,
         "CARD.SWORD_SAGE",
@@ -1902,7 +1716,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/synchronize",
         "CARD.SYNCHRONIZE",
-        "`CARD.SYNCHRONIZE`: 1E Uncommon Defect Skill granting tempora...",
         "card-synchronize.md",
         NativeCategory.CARD,
         "CARD.SYNCHRONIZE",
@@ -1911,7 +1724,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/synthesis",
         "CARD.SYNTHESIS",
-        "`CARD.SYNTHESIS` (2E Uncommon Attack, 14/20+ dmg, next Power...",
         "card-synthesis.md",
         NativeCategory.CARD,
         "CARD.SYNTHESIS",
@@ -1920,7 +1732,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/tempest",
         "CARD.TEMPEST",
-        "`CARD.TEMPEST` (XE Uncommon Skill): channels X (X+1+) Lightning...",
         "card-tempest.md",
         NativeCategory.CARD,
         "CARD.TEMPEST",
@@ -1929,7 +1740,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/terraforming",
         "CARD.TERRAFORMING",
-        "`CARD.TERRAFORMING`: 1E Uncommon Regent Skill granting 7 (10+...",
         "card-terraforming.md",
         NativeCategory.CARD,
         "CARD.TERRAFORMING",
@@ -1938,7 +1748,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/tesla-coil",
         "CARD.TESLA_COIL",
-        "`CARD.TESLA_COIL`: 0E Uncommon Defect Attack dealing 3 (4+) a...",
         "card-tesla-coil.md",
         NativeCategory.CARD,
         "CARD.TESLA_COIL",
@@ -1947,7 +1756,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/the-bomb",
         "CARD.THE_BOMB",
-        "`CARD.THE_BOMB` (2E Uncommon Colorless Skill): sets a 3-turn...",
         "card-the-bomb.md",
         NativeCategory.CARD,
         "CARD.THE_BOMB",
@@ -1956,7 +1764,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/the-scythe",
         "CARD.THE_SCYTHE",
-        "`CARD.THE_SCYTHE` (2E Rare `Exhaust` Attack): deals 13 base...",
         "card-the-scythe.md",
         NativeCategory.CARD,
         "CARD.THE_SCYTHE",
@@ -1965,7 +1772,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/the-smith",
         "CARD.THE_SMITH",
-        "`CARD.THE_SMITH` (1E, 4-Star Skill): slow Forge trap with zero...",
         "card-the-smith.md",
         NativeCategory.CARD,
         "CARD.THE_SMITH",
@@ -1974,7 +1780,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/thrash",
         "CARD.THRASH",
-        "`CARD.THRASH`: 1E Rare Ironclad Attack dealing 4x2 (6x2+), th...",
         "card-thrash.md",
         NativeCategory.CARD,
         "CARD.THRASH",
@@ -1983,7 +1788,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/thunder",
         "CARD.THUNDER",
-        "`CARD.THUNDER` (1E Uncommon Power): adds a separate 8 (11+)...",
         "card-thunder.md",
         NativeCategory.CARD,
         "CARD.THUNDER",
@@ -1992,7 +1796,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/trash-to-treasure",
         "CARD.TRASH_TO_TREASURE",
-        "`CARD.TRASH_TO_TREASURE` (1E -> 0E+ Rare Power): channels 1...",
         "card-trash-to-treasure.md",
         NativeCategory.CARD,
         "CARD.TRASH_TO_TREASURE",
@@ -2001,7 +1804,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/true-grit",
         "CARD.TRUE_GRIT",
-        "`CARD.TRUE_GRIT` (1 Energy Skill): gains 7 (9 upgraded) Block...",
         "card-true-grit.md",
         NativeCategory.CARD,
         "CARD.TRUE_GRIT",
@@ -2010,7 +1812,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/twin-shot",
         "CARD.TWIN_SHOT",
-        "`CARD.TWIN_SHOT` (1E Common Shoot Attack): 8x2 (11x2+) damage...",
         "card-twin-shot.md",
         NativeCategory.CARD,
         "CARD.TWIN_SHOT",
@@ -2019,7 +1820,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/tyranny",
         "CARD.TYRANNY",
-        "`CARD.TYRANNY` (1E Rare Power; upgrade adds `Innate`): grants +1...",
         "card-tyranny.md",
         NativeCategory.CARD,
         "CARD.TYRANNY",
@@ -2028,7 +1828,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/unmovable",
         "CARD.UNMOVABLE",
-        "`CARD.UNMOVABLE` (2E -> 1E+ Rare Power): with `N` stacks of...",
         "card-unmovable.md",
         NativeCategory.CARD,
         "CARD.UNMOVABLE",
@@ -2037,7 +1836,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/up-my-sleeve",
         "CARD.UP_MY_SLEEVE",
-        "`CARD.UP_MY_SLEEVE` (2E Uncommon Skill): adds 3 (4+) Shivs...",
         "card-up-my-sleeve.md",
         NativeCategory.CARD,
         "CARD.UP_MY_SLEEVE",
@@ -2046,7 +1844,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/uppercut",
         "CARD.UPPERCUT",
-        "`CARD.UPPERCUT` (2E Attack): compresses frontload...",
         "card-uppercut.md",
         NativeCategory.CARD,
         "CARD.UPPERCUT",
@@ -2055,7 +1852,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/violent-chord",
         "CARD.VIOLENT_CHORD",
-        "`CARD.VIOLENT_CHORD` (0E Uncommon Fool Power): whenever you...",
         "card-violent-chord.md",
         NativeCategory.CARD,
         "CARD.VIOLENT_CHORD",
@@ -2064,7 +1860,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/void-form",
         "CARD.VOID_FORM",
-        "`CARD.VOID_FORM` (3E Rare Ethereal Power; upgrade removes...",
         "card-void-form.md",
         NativeCategory.CARD,
         "CARD.VOID_FORM",
@@ -2073,7 +1868,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/volley",
         "CARD.VOLLEY",
-        "`CARD.VOLLEY` (XE Uncommon Colorless Attack): deals 10 (14+)...",
         "card-volley.md",
         NativeCategory.CARD,
         "CARD.VOLLEY",
@@ -2082,7 +1876,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/voltaic",
         "CARD.VOLTAIC",
-        "`CARD.VOLTAIC` (3E Rare Skill, Exhaust; upgraded drops Exhaust)...",
         "card-voltaic.md",
         NativeCategory.CARD,
         "CARD.VOLTAIC",
@@ -2091,7 +1884,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/wah-cho",
         "CARD.WAH_CHO",
-        "`CARD.WAH_CHO` (0E Uncommon `Wah`+`Cho` Attack): gains 3 (5+)...",
         "card-wah-cho.md",
         NativeCategory.CARD,
         "CARD.WAH_CHO",
@@ -2100,7 +1892,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/wah-ki",
         "CARD.WAH_KI",
-        "`CARD.WAH_KI`: 1E Uncommon Fool dual-melody (`Wah` and `Ki`)...",
         "card-wah-ki.md",
         NativeCategory.CARD,
         "CARD.WAH_KI",
@@ -2109,7 +1900,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/wah-sweep",
         "CARD.WAH_SWEEP",
-        "`CARD.WAH_SWEEP` (1E Common `Wah` Attack): 8 (11+) AOE damage...",
         "card-wah-sweep.md",
         NativeCategory.CARD,
         "CARD.WAH_SWEEP",
@@ -2118,7 +1908,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/wah-symphony",
         "CARD.WAH_SYMPHONY",
-        "`CARD.WAH_SYMPHONY` (2E Rare `Wah` Attack): deals `6 + 4*N` (`6...",
         "card-wah-symphony.md",
         NativeCategory.CARD,
         "CARD.WAH_SYMPHONY",
@@ -2127,7 +1916,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/well-laid-plans",
         "CARD.WELL_LAID_PLANS",
-        "`CARD.WELL_LAID_PLANS` (2E -> 1E+ Rare Power, non-stacking)...",
         "card-well-laid-plans.md",
         NativeCategory.CARD,
         "CARD.WELL_LAID_PLANS",
@@ -2136,7 +1924,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/whirlwind",
         "CARD.WHIRLWIND",
-        "`CARD.WHIRLWIND` (X Energy Attack): deals 5 (8 upgraded) damage...",
         "card-whirlwind.md",
         NativeCategory.CARD,
         "CARD.WHIRLWIND",
@@ -2145,7 +1932,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/yah",
         "CARD.YAH",
-        "`CARD.YAH` (1E Rare Fool Power; 0E+): grants 1 Energy every...",
         "card-yah.md",
         NativeCategory.CARD,
         "CARD.YAH",
@@ -2154,7 +1940,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/character/defect",
         "CHARACTER.DEFECT",
-        "`CHARACTER.DEFECT` (75 HP, 3 slots, `CARD.ZAP`, `CARD.DUALCAST`...",
         "char-defect.md",
         NativeCategory.CHARACTER,
         "CHARACTER.DEFECT",
@@ -2163,7 +1948,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/character/fool",
         "CHARACTER.FOOL",
-        "`CHARACTER.FOOL` (77 HP, 1 Arrow slot, `CARD.FOOLISH_SHOT`...",
         "char-fool.md",
         NativeCategory.CHARACTER,
         "CHARACTER.FOOL",
@@ -2172,7 +1956,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/character/ironclad",
         "CHARACTER.IRONCLAD",
-        "`CHARACTER.IRONCLAD` (80 HP, `CARD.BASH`, `RELIC.BURNING_BLOOD`...",
         "char-ironclad.md",
         NativeCategory.CHARACTER,
         "CHARACTER.IRONCLAD",
@@ -2181,7 +1964,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/character/necrobinder",
         "CHARACTER.NECROBINDER",
-        "`CHARACTER.NECROBINDER` (66 HP, `CARD.BODYGUARD`...",
         "char-necrobinder.md",
         NativeCategory.CHARACTER,
         "CHARACTER.NECROBINDER",
@@ -2190,7 +1972,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/character/regent",
         "CHARACTER.REGENT",
-        "`CHARACTER.REGENT` (75 HP, `CARD.FALLING_STAR`, `CARD.VENERATE`...",
         "char-regent.md",
         NativeCategory.CHARACTER,
         "CHARACTER.REGENT",
@@ -2199,7 +1980,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/character/silent",
         "CHARACTER.SILENT",
-        "`CHARACTER.SILENT` (70 HP, `CARD.NEUTRALIZE`, `CARD.SURVIVOR`...",
         "char-silent.md",
         NativeCategory.CHARACTER,
         "CHARACTER.SILENT",
@@ -2208,7 +1988,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/bygone-effigy",
         "ENCOUNTER.BYGONE_EFFIGY_ELITE",
-        "Play cheap or non-attack cards before your strongest Attacks...",
         "elite-bygone-effigy.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.BYGONE_EFFIGY_ELITE",
@@ -2217,7 +1996,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/byrdonis",
         "ENCOUNTER.BYRDONIS_ELITE",
-        "`MONSTER.BYRDONIS` scales Strength every turn into heavy...",
         "elite-byrdonis.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.BYRDONIS_ELITE",
@@ -2226,7 +2004,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/decimillipede",
         "ENCOUNTER.DECIMILLIPEDE_ELITE",
-        "A segment downed on your turn skips the next enemy turn...",
         "elite-decimillipede.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.DECIMILLIPEDE_ELITE",
@@ -2235,7 +2012,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/entomancer",
         "ENCOUNTER.ENTOMANCER_ELITE",
-        "While `MONSTER.ENTOMANCER` survives, favor heavy single-hit...",
         "elite-entomancer.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.ENTOMANCER_ELITE",
@@ -2244,7 +2020,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/infested-prisms",
         "ENCOUNTER.INFESTED_PRISMS_ELITE",
-        "Price every Tainted Skill by net HP change (effective Block or...",
         "elite-infested-prisms.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.INFESTED_PRISMS_ELITE",
@@ -2253,7 +2028,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/knights",
         "ENCOUNTER.KNIGHTS_ELITE",
-        "Killing `MONSTER.MAGI_KNIGHT` restores upgrades stripped by...",
         "elite-knights.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.KNIGHTS_ELITE",
@@ -2262,7 +2036,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/mecha-knight",
         "ENCOUNTER.MECHA_KNIGHT_ELITE",
-        "Strip `POWER.ARTIFACT_POWER` with cheap debuffs before key...",
         "elite-mecha-knight.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.MECHA_KNIGHT_ELITE",
@@ -2271,7 +2044,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/phantasmal-gardeners",
         "ENCOUNTER.PHANTASMAL_GARDENERS_ELITE",
-        "Lead with lethal or heavy hits; once per turn `SKITTISH_POWER`...",
         "elite-phantasmal-gardeners.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.PHANTASMAL_GARDENERS_ELITE",
@@ -2280,7 +2052,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/phrog-parasite",
         "ENCOUNTER.PHROG_PARASITE_ELITE",
-        "The spawned `MONSTER.WRIGGLER`s are non-minions that all must...",
         "elite-phrog-parasite.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.PHROG_PARASITE_ELITE",
@@ -2289,7 +2060,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/skulking-colony",
         "ENCOUNTER.SKULKING_COLONY_ELITE",
-        "`POWER.HARDENED_SHELL_POWER` caps HP loss per side's turn...",
         "elite-skulking-colony.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.SKULKING_COLONY_ELITE",
@@ -2298,7 +2068,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/soul-nexus",
         "ENCOUNTER.SOUL_NEXUS_ELITE",
-        "Race with fast single-target damage backed by reliable Block...",
         "elite-soul-nexus.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.SOUL_NEXUS_ELITE",
@@ -2307,7 +2076,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/elite/terror-eel",
         "ENCOUNTER.TERROR_EEL_ELITE",
-        "`POWER.VIGOR_POWER` from Thrash persists through Stun and...",
         "elite-terror-eel.md",
         NativeCategory.ENCOUNTER,
         "ENCOUNTER.TERROR_EEL_ELITE",
@@ -2316,7 +2084,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/abyssal-baths",
         "EVENT.ABYSSAL_BATHS",
-        "In `EVENT.ABYSSAL_BATHS`, weigh `ABSTAIN` (heal 10) vs cheap Max HP...",
         "event-abyssal-baths.md",
         NativeCategory.EVENT,
         "EVENT.ABYSSAL_BATHS",
@@ -2325,7 +2092,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/amalgamator",
         "EVENT.AMALGAMATOR",
-        "In `EVENT.AMALGAMATOR`, most classes (Ironclad, Silent, Regent...",
         "event-amalgamator.md",
         NativeCategory.EVENT,
         "EVENT.AMALGAMATOR",
@@ -2334,7 +2100,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/aroma-of-chaos",
         "EVENT.AROMA_OF_CHAOS",
-        "`EVENT.AROMA_OF_CHAOS`: `LET_GO` randomly transforms 1 chosen...",
         "event-aroma-of-chaos.md",
         NativeCategory.EVENT,
         "EVENT.AROMA_OF_CHAOS",
@@ -2343,7 +2108,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/battleworn-dummy",
         "EVENT.BATTLEWORN_DUMMY",
-        "In `EVENT.BATTLEWORN_DUMMY`, the dummy does nothing for 3 turns...",
         "event-battleworn-dummy.md",
         NativeCategory.EVENT,
         "EVENT.BATTLEWORN_DUMMY",
@@ -2352,7 +2116,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/brain-leech",
         "EVENT.BRAIN_LEECH",
-        "In `EVENT.BRAIN_LEECH` (Acts 1-2), weigh unskippable class pick...",
         "event-brain-leech.md",
         NativeCategory.EVENT,
         "EVENT.BRAIN_LEECH",
@@ -2361,7 +2124,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/bugslayer",
         "EVENT.BUGSLAYER",
-        "In `EVENT.BUGSLAYER`, default to `EXTERMINATION` (adds 1E Attack...",
         "event-bugslayer.md",
         NativeCategory.EVENT,
         "EVENT.BUGSLAYER",
@@ -2370,7 +2132,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/byrdonis-nest",
         "EVENT.BYRDONIS_NEST",
-        "In `EVENT.BYRDONIS_NEST`, weigh `EAT` (+7 Max HP/heal) vs `TAKE`...",
         "event-byrdonis-nest.md",
         NativeCategory.EVENT,
         "EVENT.BYRDONIS_NEST",
@@ -2379,7 +2140,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/colorful-philosophers",
         "EVENT.COLORFUL_PHILOSOPHERS",
-        "In `EVENT.COLORFUL_PHILOSOPHERS` (offers up to 3 other-character...",
         "event-colorful-philosophers.md",
         NativeCategory.EVENT,
         "EVENT.COLORFUL_PHILOSOPHERS",
@@ -2388,7 +2148,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/colossal-flower",
         "EVENT.COLOSSAL_FLOWER",
-        "Cashouts in `EVENT.COLOSSAL_FLOWER` never stack: take 35g now...",
         "event-colossal-flower.md",
         NativeCategory.EVENT,
         "EVENT.COLOSSAL_FLOWER",
@@ -2397,7 +2156,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/crystal-sphere",
         "EVENT.CRYSTAL_SPHERE",
-        "`EVENT.CRYSTAL_SPHERE` gives 3 reveals for 51-99g or 6 reveals...",
         "event-crystal-sphere.md",
         NativeCategory.EVENT,
         "EVENT.CRYSTAL_SPHERE",
@@ -2406,7 +2164,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/dense-vegetation",
         "EVENT.DENSE_VEGETATION",
-        "`EVENT.DENSE_VEGETATION`: `REST` heals as a Rest Site (about...",
         "event-dense-vegetation.md",
         NativeCategory.EVENT,
         "EVENT.DENSE_VEGETATION",
@@ -2415,7 +2172,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/doll-room",
         "EVENT.DOLL_ROOM",
-        "In `EVENT.DOLL_ROOM` (Act 2), weigh `RANDOM` (1-in-3 `BING_BONG`)...",
         "event-doll-room.md",
         NativeCategory.EVENT,
         "EVENT.DOLL_ROOM",
@@ -2424,7 +2180,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/doors-of-light-and-dark",
         "EVENT.DOORS_OF_LIGHT_AND_DARK",
-        "In `EVENT.DOORS_OF_LIGHT_AND_DARK`, favor `DARK` (free targeted...",
         "event-doors-of-light-and-dark.md",
         NativeCategory.EVENT,
         "EVENT.DOORS_OF_LIGHT_AND_DARK",
@@ -2433,7 +2188,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/drowning-beacon",
         "EVENT.DROWNING_BEACON",
-        "`EVENT.DROWNING_BEACON`: `BOTTLE` grants `POTION.GLOWWATER_PO...",
         "event-drowning-beacon.md",
         NativeCategory.EVENT,
         "EVENT.DROWNING_BEACON",
@@ -2442,7 +2196,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/endless-conveyor",
         "EVENT.ENDLESS_CONVEYOR",
-        "`EVENT.ENDLESS_CONVEYOR` page 1 offers dish #1 (40g) or Observe...",
         "event-endless-conveyor.md",
         NativeCategory.EVENT,
         "EVENT.ENDLESS_CONVEYOR",
@@ -2451,7 +2204,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/fake-merchant",
         "EVENT.FAKE_MERCHANT",
-        "`EVENT.FAKE_MERCHANT` stocks 6 of 9 fake relics (~43-57g); buy/skip...",
         "event-fake-merchant.md",
         NativeCategory.EVENT,
         "EVENT.FAKE_MERCHANT",
@@ -2460,7 +2212,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/field-of-man-sized-holes",
         "EVENT.FIELD_OF_MAN_SIZED_HOLES",
-        "`EVENT.FIELD_OF_MAN_SIZED_HOLES`: `ENTER_YOUR_HOLE` enchants...",
         "event-field-of-man-sized-holes.md",
         NativeCategory.EVENT,
         "EVENT.FIELD_OF_MAN_SIZED_HOLES",
@@ -2469,7 +2220,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/grave-of-the-forgotten",
         "EVENT.GRAVE_OF_THE_FORGOTTEN",
-        "`EVENT.GRAVE_OF_THE_FORGOTTEN`: `ACCEPT` grants `RELIC.FORGOT...",
         "event-grave-of-the-forgotten.md",
         NativeCategory.EVENT,
         "EVENT.GRAVE_OF_THE_FORGOTTEN",
@@ -2478,7 +2228,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/hungry-for-mushrooms",
         "EVENT.HUNGRY_FOR_MUSHROOMS",
-        "In `EVENT.HUNGRY_FOR_MUSHROOMS`, default to `BIG_MUSHROOM`...",
         "event-hungry-for-mushrooms.md",
         NativeCategory.EVENT,
         "EVENT.HUNGRY_FOR_MUSHROOMS",
@@ -2487,7 +2236,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/infested-automaton",
         "EVENT.INFESTED_AUTOMATON",
-        "In `EVENT.INFESTED_AUTOMATON`, weigh random Power vs 0-cost card...",
         "event-infested-automaton.md",
         NativeCategory.EVENT,
         "EVENT.INFESTED_AUTOMATON",
@@ -2496,7 +2244,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/lost-wisp",
         "EVENT.LOST_WISP",
-        "In `EVENT.LOST_WISP`, claiming `RELIC.LOST_WISP` permanently...",
         "event-lost-wisp.md",
         NativeCategory.EVENT,
         "EVENT.LOST_WISP",
@@ -2505,7 +2252,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/morphic-grove",
         "EVENT.MORPHIC_GROVE",
-        "`EVENT.MORPHIC_GROVE`: `GROUP` spends ALL current Gold (not j...",
         "event-morphic-grove.md",
         NativeCategory.EVENT,
         "EVENT.MORPHIC_GROVE",
@@ -2514,7 +2260,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/museum-of-torture",
         "EVENT.MUSEUM_OF_TORTURE",
-        "In `EVENT.MUSEUM_OF_TORTURE`, weigh the shown relic plus 1...",
         "event-museum-of-torture.md",
         NativeCategory.EVENT,
         "EVENT.MUSEUM_OF_TORTURE",
@@ -2523,7 +2268,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/potion-courier",
         "EVENT.POTION_COURIER",
-        "In `EVENT.POTION_COURIER` (Act 2+), take `GRAB_POTIONS` with open...",
         "event-potion-courier.md",
         NativeCategory.EVENT,
         "EVENT.POTION_COURIER",
@@ -2532,7 +2276,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/punch-off",
         "EVENT.PUNCH_OFF",
-        "In `EVENT.PUNCH_OFF`, default to `I_CAN_TAKE_THEM` (fights two...",
         "event-punch-off.md",
         NativeCategory.EVENT,
         "EVENT.PUNCH_OFF",
@@ -2541,7 +2284,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/ranwid-the-elder",
         "EVENT.RANWID_THE_ELDER",
-        "In `EVENT.RANWID_THE_ELDER`, `RELIC` trades the shown tradable...",
         "event-ranwid-the-elder.md",
         NativeCategory.EVENT,
         "EVENT.RANWID_THE_ELDER",
@@ -2550,7 +2292,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/reflections",
         "EVENT.REFLECTIONS",
-        "In `EVENT.REFLECTIONS`, always prefer `TOUCH_A_MIRROR` (randomly...",
         "event-reflections.md",
         NativeCategory.EVENT,
         "EVENT.REFLECTIONS",
@@ -2559,7 +2300,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/relic-trader",
         "EVENT.RELIC_TRADER",
-        "In `EVENT.RELIC_TRADER`, trade spent or low-impact relics for...",
         "event-relic-trader.md",
         NativeCategory.EVENT,
         "EVENT.RELIC_TRADER",
@@ -2568,7 +2308,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/room-full-of-cheese",
         "EVENT.ROOM_FULL_OF_CHEESE",
-        "In `EVENT.ROOM_FULL_OF_CHEESE` (Acts 1-2), weigh `SEARCH`...",
         "event-room-full-of-cheese.md",
         NativeCategory.EVENT,
         "EVENT.ROOM_FULL_OF_CHEESE",
@@ -2577,7 +2316,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/round-tea-party",
         "EVENT.ROUND_TEA_PARTY",
-        "`EVENT.ROUND_TEA_PARTY`: `PICK_FIGHT` costs 11 unblockable HP...",
         "event-round-tea-party.md",
         NativeCategory.EVENT,
         "EVENT.ROUND_TEA_PARTY",
@@ -2586,7 +2324,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/self-help-book",
         "EVENT.SELF_HELP_BOOK",
-        "In `EVENT.SELF_HELP_BOOK`, default to `READ_ENTIRE_BOOK` for a core...",
         "event-self-help-book.md",
         NativeCategory.EVENT,
         "EVENT.SELF_HELP_BOOK",
@@ -2595,7 +2332,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/shrine-of-the-warlord",
         "EVENT.SHRINE_OF_THE_WARLORD",
-        "`EVENT.SHRINE_OF_THE_WARLORD` (no leave): take `TAKE_WINGS` for 30+...",
         "event-shrine-of-the-warlord.md",
         NativeCategory.EVENT,
         "EVENT.SHRINE_OF_THE_WARLORD",
@@ -2604,7 +2340,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/slippery-bridge",
         "EVENT.SLIPPERY_BRIDGE",
-        "`EVENT.SLIPPERY_BRIDGE` has no free leave: `OVERCOME` removes...",
         "event-slippery-bridge.md",
         NativeCategory.EVENT,
         "EVENT.SLIPPERY_BRIDGE",
@@ -2613,7 +2348,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/spirit-grafter",
         "EVENT.SPIRIT_GRAFTER",
-        "In `EVENT.SPIRIT_GRAFTER`, default to `REJECTION` (upgrade 1...",
         "event-spirit-grafter.md",
         NativeCategory.EVENT,
         "EVENT.SPIRIT_GRAFTER",
@@ -2622,7 +2356,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/stone-of-all-time",
         "EVENT.STONE_OF_ALL_TIME",
-        "In `EVENT.STONE_OF_ALL_TIME`, weigh discarding the shown potion...",
         "event-stone-of-all-time.md",
         NativeCategory.EVENT,
         "EVENT.STONE_OF_ALL_TIME",
@@ -2631,7 +2364,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/sunken-statue",
         "EVENT.SUNKEN_STATUE",
-        "In `EVENT.SUNKEN_STATUE`, favor `GRAB_SWORD`...",
         "event-sunken-statue.md",
         NativeCategory.EVENT,
         "EVENT.SUNKEN_STATUE",
@@ -2640,7 +2372,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/sunken-treasury",
         "EVENT.SUNKEN_TREASURY",
-        "In `EVENT.SUNKEN_TREASURY`, favor `SECOND_CHEST` (303-363 Gold...",
         "event-sunken-treasury.md",
         NativeCategory.EVENT,
         "EVENT.SUNKEN_TREASURY",
@@ -2649,7 +2380,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/symbiote",
         "EVENT.SYMBIOTE",
-        "In `EVENT.SYMBIOTE`, default to `KILL_WITH_FIRE` (free targeted...",
         "event-symbiote.md",
         NativeCategory.EVENT,
         "EVENT.SYMBIOTE",
@@ -2658,7 +2388,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/tablet-of-truth",
         "EVENT.TABLET_OF_TRUTH",
-        "`EVENT.TABLET_OF_TRUTH`: `SMASH` heals 20 HP for free; `DECIP...",
         "event-tablet-of-truth.md",
         NativeCategory.EVENT,
         "EVENT.TABLET_OF_TRUTH",
@@ -2667,7 +2396,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/tea-master",
         "EVENT.TEA_MASTER",
-        "In `EVENT.TEA_MASTER` (Acts 1-2), weigh free `TEA_OF_DISCOURTESY`...",
         "event-tea-master.md",
         NativeCategory.EVENT,
         "EVENT.TEA_MASTER",
@@ -2676,7 +2404,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/the-future-of-potions",
         "EVENT.THE_FUTURE_OF_POTIONS",
-        "In `EVENT.THE_FUTURE_OF_POTIONS`, entering locks potion...",
         "event-the-future-of-potions.md",
         NativeCategory.EVENT,
         "EVENT.THE_FUTURE_OF_POTIONS",
@@ -2685,7 +2412,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/the-lantern-key",
         "EVENT.THE_LANTERN_KEY",
-        "In `EVENT.THE_LANTERN_KEY`, favor `KEEP_THE_KEY` (fights...",
         "event-the-lantern-key.md",
         NativeCategory.EVENT,
         "EVENT.THE_LANTERN_KEY",
@@ -2694,7 +2420,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/the-legends-were-true",
         "EVENT.THE_LEGENDS_WERE_TRUE",
-        "`EVENT.THE_LEGENDS_WERE_TRUE`: `NAB_THE_MAP` adds unplayable...",
         "event-the-legends-were-true.md",
         NativeCategory.EVENT,
         "EVENT.THE_LEGENDS_WERE_TRUE",
@@ -2703,7 +2428,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/thermae-nonupeipe",
         "EVENT.THERMAE_NONUPEIPE",
-        "In `EVENT.THERMAE_NONUPEIPE`, default to `THERMAL_BATHS` (88...",
         "event-thermae-nonupeipe.md",
         NativeCategory.EVENT,
         "EVENT.THERMAE_NONUPEIPE",
@@ -2712,7 +2436,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/this-or-that",
         "EVENT.THIS_OR_THAT",
-        "In `EVENT.THIS_OR_THAT`, default to `ORNATE` (full Relic plus...",
         "event-this-or-that.md",
         NativeCategory.EVENT,
         "EVENT.THIS_OR_THAT",
@@ -2721,7 +2444,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/tinker-time",
         "EVENT.TINKER_TIME",
-        "`EVENT.TINKER_TIME` (Act 3) offers 2 of 3 types then 2 of 3 riders...",
         "event-tinker-time.md",
         NativeCategory.EVENT,
         "EVENT.TINKER_TIME",
@@ -2730,7 +2452,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/trash-heap",
         "EVENT.TRASH_HEAP",
-        "`EVENT.TRASH_HEAP`: `GRAB` grants 100 Gold plus 1 random card...",
         "event-trash-heap.md",
         NativeCategory.EVENT,
         "EVENT.TRASH_HEAP",
@@ -2739,7 +2460,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/trial",
         "EVENT.TRIAL",
-        "In `EVENT.TRIAL`, `REJECT` returns to the same `ACCEPT` entry...",
         "event-trial.md",
         NativeCategory.EVENT,
         "EVENT.TRIAL",
@@ -2748,7 +2468,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/unrest-site",
         "EVENT.UNREST_SITE",
-        "In `EVENT.UNREST_SITE`, default to `KILL` (-8 Max HP for a...",
         "event-unrest-site.md",
         NativeCategory.EVENT,
         "EVENT.UNREST_SITE",
@@ -2757,7 +2476,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/war-historian-repy",
         "EVENT.WAR_HISTORIAN_REPY",
-        "In `EVENT.WAR_HISTORIAN_REPY`, weigh `UNLOCK_CAGE` (`RELIC.HISTORY_COURSE`...",
         "event-war-historian-repy.md",
         NativeCategory.EVENT,
         "EVENT.WAR_HISTORIAN_REPY",
@@ -2766,7 +2484,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/waterfall-of-obvious-secrets",
         "EVENT.WATERFALL_OF_OBVIOUS_SECRETS",
-        "In `EVENT.WATERFALL_OF_OBVIOUS_SECRETS` (Act 1), avoid `NEGOTIATE`...",
         "event-waterfall-of-obvious-secrets.md",
         NativeCategory.EVENT,
         "EVENT.WATERFALL_OF_OBVIOUS_SECRETS",
@@ -2775,7 +2492,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/waterlogged-scriptorium",
         "EVENT.WATERLOGGED_SCRIPTORIUM",
-        "`EVENT.WATERLOGGED_SCRIPTORIUM`: `BLOODY_INK` grants +6 perma...",
         "event-waterlogged-scriptorium.md",
         NativeCategory.EVENT,
         "EVENT.WATERLOGGED_SCRIPTORIUM",
@@ -2784,7 +2500,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/welcome-to-wongos",
         "EVENT.WELCOME_TO_WONGOS",
-        "`EVENT.WELCOME_TO_WONGOS`: `BARGAIN_BIN` (100 Gold) gives 1 r...",
         "event-welcome-to-wongos.md",
         NativeCategory.EVENT,
         "EVENT.WELCOME_TO_WONGOS",
@@ -2793,7 +2508,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/wellspring",
         "EVENT.WELLSPRING",
-        "In `EVENT.WELLSPRING`, weigh a free permanent removal after 5...",
         "event-wellspring.md",
         NativeCategory.EVENT,
         "EVENT.WELLSPRING",
@@ -2802,7 +2516,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/whispering-hollow",
         "EVENT.WHISPERING_HOLLOW",
-        "In `EVENT.WHISPERING_HOLLOW`, default to `HUG` (transforms 1...",
         "event-whispering-hollow.md",
         NativeCategory.EVENT,
         "EVENT.WHISPERING_HOLLOW",
@@ -2811,7 +2524,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/wood-carvings",
         "EVENT.WOOD_CARVINGS",
-        "In `EVENT.WOOD_CARVINGS` (Act 1), pick between two Basic-card...",
         "event-wood-carvings.md",
         NativeCategory.EVENT,
         "EVENT.WOOD_CARVINGS",
@@ -2820,7 +2532,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/wuppy-in-trouble",
         "EVENT.WUPPY_IN_TROUBLE",
-        "In `EVENT.WUPPY_IN_TROUBLE`, `RELIC.WUPPY` summons a persistent...",
         "event-wuppy-in-trouble.md",
         NativeCategory.EVENT,
         "EVENT.WUPPY_IN_TROUBLE",
@@ -2829,7 +2540,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/event/zen-weaver",
         "EVENT.ZEN_WEAVER",
-        "In `EVENT.ZEN_WEAVER`, weigh 1-2 removals vs `CARD.ENLIGHTENMENT`...",
         "event-zen-weaver.md",
         NativeCategory.EVENT,
         "EVENT.ZEN_WEAVER",
@@ -2838,7 +2548,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/big-mushroom",
         "RELIC.BIG_MUSHROOM",
-        "`RELIC.BIG_MUSHROOM` (Event, from `EVENT.HUNGRY_FOR_MUSHROOMS`)...",
         "relic-big-mushroom.md",
         NativeCategory.RELIC,
         "RELIC.BIG_MUSHROOM",
@@ -2847,7 +2556,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/book-of-five-rings",
         "RELIC.BOOK_OF_FIVE_RINGS",
-        "`RELIC.BOOK_OF_FIVE_RINGS` heals 20 HP every 5 cards added to...",
         "relic-book-of-five-rings.md",
         NativeCategory.RELIC,
         "RELIC.BOOK_OF_FIVE_RINGS",
@@ -2856,7 +2564,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/chemical-x",
         "RELIC.CHEMICAL_X",
-        "`RELIC.CHEMICAL_X` (Shop): adds +2 to the X value of all Energy...",
         "relic-chemical-x.md",
         NativeCategory.RELIC,
         "RELIC.CHEMICAL_X",
@@ -2865,7 +2572,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/cloak-clasp",
         "RELIC.CLOAK_CLASP",
-        "`RELIC.CLOAK_CLASP` (Rare): at the end of your turn, grants 1...",
         "relic-cloak-clasp.md",
         NativeCategory.RELIC,
         "RELIC.CLOAK_CLASP",
@@ -2874,7 +2580,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/data-disk",
         "RELIC.DATA_DISK",
-        "`RELIC.DATA_DISK` (Common, `CHARACTER.DEFECT`): grants +1...",
         "relic-data-disk.md",
         NativeCategory.RELIC,
         "RELIC.DATA_DISK",
@@ -2883,7 +2588,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/exercise-mat",
         "RELIC.EXERCISE_MAT",
-        "`RELIC.EXERCISE_MAT`: Fool Common relic granting 6 `POWER.STRETCH_POWER`...",
         "relic-exercise-mat.md",
         NativeCategory.RELIC,
         "RELIC.EXERCISE_MAT",
@@ -2892,7 +2596,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/ghost-seed",
         "RELIC.GHOST_SEED",
-        "`RELIC.GHOST_SEED` (Shop): value by remaining Basic Strikes/Defends...",
         "relic-ghost-seed.md",
         NativeCategory.RELIC,
         "RELIC.GHOST_SEED",
@@ -2901,7 +2604,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/history-course",
         "RELIC.HISTORY_COURSE",
-        "`RELIC.HISTORY_COURSE` (Event, from `EVENT.WAR_HISTORIAN_REPY`)...",
         "relic-history-course.md",
         NativeCategory.RELIC,
         "RELIC.HISTORY_COURSE",
@@ -2910,7 +2612,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/ice-cream",
         "RELIC.ICE_CREAM",
-        "`RELIC.ICE_CREAM` (Rare): unused Energy is no longer lost at end...",
         "relic-ice-cream.md",
         NativeCategory.RELIC,
         "RELIC.ICE_CREAM",
@@ -2919,7 +2620,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/kifuda",
         "RELIC.KIFUDA",
-        "`RELIC.KIFUDA` (Shop): on pickup, enchants up to 3 chosen cards...",
         "relic-kifuda.md",
         NativeCategory.RELIC,
         "RELIC.KIFUDA",
@@ -2928,7 +2628,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/lizard-tail",
         "RELIC.LIZARD_TAIL",
-        "`RELIC.LIZARD_TAIL` (Rare): once per run, prevents lethal damage...",
         "relic-lizard-tail.md",
         NativeCategory.RELIC,
         "RELIC.LIZARD_TAIL",
@@ -2937,7 +2636,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/lords-parasol",
         "RELIC.LORDS_PARASOL",
-        "`RELIC.LORDS_PARASOL` (Ancient, Act 3): entering any Shop...",
         "relic-lords-parasol.md",
         NativeCategory.RELIC,
         "RELIC.LORDS_PARASOL",
@@ -2946,7 +2644,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/lost-wisp",
         "RELIC.LOST_WISP",
-        "`RELIC.LOST_WISP` deals 8 unpowered damage to all enemies...",
         "relic-lost-wisp.md",
         NativeCategory.RELIC,
         "RELIC.LOST_WISP",
@@ -2955,7 +2652,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/miniature-tent",
         "RELIC.MINIATURE_TENT",
-        "`RELIC.MINIATURE_TENT` (Shop): completing a Rest Site action...",
         "relic-miniature-tent.md",
         NativeCategory.RELIC,
         "RELIC.MINIATURE_TENT",
@@ -2964,7 +2660,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/pocketwatch",
         "RELIC.POCKETWATCH",
-        "`RELIC.POCKETWATCH` (Rare): starting on Turn 2, draws +3 cards...",
         "relic-pocketwatch.md",
         NativeCategory.RELIC,
         "RELIC.POCKETWATCH",
@@ -2973,7 +2668,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/rainbow-ring",
         "RELIC.RAINBOW_RING",
-        "`RELIC.RAINBOW_RING` (Rare): once per turn, playing at least 1...",
         "relic-rainbow-ring.md",
         NativeCategory.RELIC,
         "RELIC.RAINBOW_RING",
@@ -2982,7 +2676,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/royal-stamp",
         "RELIC.ROYAL_STAMP",
-        "`RELIC.ROYAL_STAMP` (Shop): on pickup, enchants 1 chosen...",
         "relic-royal-stamp.md",
         NativeCategory.RELIC,
         "RELIC.ROYAL_STAMP",
@@ -2991,7 +2684,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/runic-capacitor",
         "RELIC.RUNIC_CAPACITOR",
-        "`RELIC.RUNIC_CAPACITOR` (Shop, `CHARACTER.DEFECT`): adds +3 Orb...",
         "relic-runic-capacitor.md",
         NativeCategory.RELIC,
         "RELIC.RUNIC_CAPACITOR",
@@ -3000,7 +2692,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/runic-pyramid",
         "RELIC.RUNIC_PYRAMID",
-        "`RELIC.RUNIC_PYRAMID` (Ancient, Acts 2-3): prevents your hand...",
         "relic-runic-pyramid.md",
         NativeCategory.RELIC,
         "RELIC.RUNIC_PYRAMID",
@@ -3009,7 +2700,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/seal-of-gold",
         "RELIC.SEAL_OF_GOLD",
-        "`RELIC.SEAL_OF_GOLD` (Ancient, Act 2): strong Act 2 energy...",
         "relic-seal-of-gold.md",
         NativeCategory.RELIC,
         "RELIC.SEAL_OF_GOLD",
@@ -3018,7 +2708,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/shovel",
         "RELIC.SHOVEL",
-        "`RELIC.SHOVEL` (Rare): zero pickup power; `DIG` costs Smith/Rest...",
         "relic-shovel.md",
         NativeCategory.RELIC,
         "RELIC.SHOVEL",
@@ -3027,7 +2716,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/snecko-eye",
         "RELIC.SNECKO_EYE",
-        "`RELIC.SNECKO_EYE` (Ancient): judge by Energy-cost curve (Stars...",
         "relic-snecko-eye.md",
         NativeCategory.RELIC,
         "RELIC.SNECKO_EYE",
@@ -3036,7 +2724,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/stone-calendar",
         "RELIC.STONE_CALENDAR",
-        "`RELIC.STONE_CALENDAR` (Rare): 52 unpowered AoE at end of Turn 7...",
         "relic-stone-calendar.md",
         NativeCategory.RELIC,
         "RELIC.STONE_CALENDAR",
@@ -3045,7 +2732,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/stone-cracker",
         "RELIC.STONE_CRACKER",
-        "`RELIC.STONE_CRACKER`: Uncommon relic that randomly upgrades...",
         "relic-stone-cracker.md",
         NativeCategory.RELIC,
         "RELIC.STONE_CRACKER",
@@ -3054,7 +2740,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/stone-humidifier",
         "RELIC.STONE_HUMIDIFIER",
-        "`RELIC.STONE_HUMIDIFIER` grants +5 Max HP whenever you Rest...",
         "relic-stone-humidifier.md",
         NativeCategory.RELIC,
         "RELIC.STONE_HUMIDIFIER",
@@ -3063,7 +2748,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/sturdy-clamp",
         "RELIC.STURDY_CLAMP",
-        "`RELIC.STURDY_CLAMP` (Rare): prevents Block from clearing at...",
         "relic-sturdy-clamp.md",
         NativeCategory.RELIC,
         "RELIC.STURDY_CLAMP",
@@ -3072,7 +2756,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/sword-of-stone",
         "RELIC.SWORD_OF_STONE",
-        "`RELIC.SWORD_OF_STONE` transforms into `RELIC.SWORD_OF_JADE` (+3...",
         "relic-sword-of-stone.md",
         NativeCategory.RELIC,
         "RELIC.SWORD_OF_STONE",
@@ -3081,7 +2764,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/thumbscrew",
         "RELIC.THUMBSCREW",
-        "`RELIC.THUMBSCREW`: Event relic (`EVENT.MUSEUM_OF_TORTURE`,...",
         "relic-thumbscrew.md",
         NativeCategory.RELIC,
         "RELIC.THUMBSCREW",
@@ -3090,7 +2772,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/toolbox",
         "RELIC.TOOLBOX",
-        "`RELIC.TOOLBOX` (Shop): before drawing your Turn-1 hand, choose...",
         "relic-toolbox.md",
         NativeCategory.RELIC,
         "RELIC.TOOLBOX",
@@ -3099,7 +2780,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/twisted-funnel",
         "RELIC.TWISTED_FUNNEL",
-        "`RELIC.TWISTED_FUNNEL`: Silent Uncommon relic applying 4 `POW...",
         "relic-twisted-funnel.md",
         NativeCategory.RELIC,
         "RELIC.TWISTED_FUNNEL",
@@ -3108,7 +2788,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/unceasing-top",
         "RELIC.UNCEASING_TOP",
-        "`RELIC.UNCEASING_TOP` (Rare): Rare Shop cost; rarely fires with...",
         "relic-unceasing-top.md",
         NativeCategory.RELIC,
         "RELIC.UNCEASING_TOP",
@@ -3117,7 +2796,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/velvet-choker",
         "RELIC.VELVET_CHOKER",
-        "`RELIC.VELVET_CHOKER` (Ancient): +1 Max Energy; judge 6-play limit by...",
         "relic-velvet-choker.md",
         NativeCategory.RELIC,
         "RELIC.VELVET_CHOKER",
@@ -3126,7 +2804,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/wuppy",
         "RELIC.WUPPY",
-        "`RELIC.WUPPY` absorbs powered attacks before Block and `MONSTER.OSTY`...",
         "relic-wuppy.md",
         NativeCategory.RELIC,
         "RELIC.WUPPY",
@@ -3135,7 +2812,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/backstab",
         "CARD.BACKSTAB",
-        "`CARD.BACKSTAB`: Innate Exhaust opener; avoid over core Silent...",
         "card-backstab.md",
         NativeCategory.CARD,
         "CARD.BACKSTAB",
@@ -3144,7 +2820,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/blade-of-ink",
         "CARD.BLADE_OF_INK",
-        "`CARD.BLADE_OF_INK`: Shiv-generating Rare; skip over core...",
         "card-blade-of-ink.md",
         NativeCategory.CARD,
         "CARD.BLADE_OF_INK",
@@ -3153,7 +2828,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/cloak-and-dagger",
         "CARD.CLOAK_AND_DAGGER",
-        "`CARD.CLOAK_AND_DAGGER`: reliable Block plus chip Shiv damage...",
         "card-cloak-and-dagger.md",
         NativeCategory.CARD,
         "CARD.CLOAK_AND_DAGGER",
@@ -3162,7 +2836,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/dagger-spray",
         "CARD.DAGGER_SPRAY",
-        "`CARD.DAGGER_SPRAY`: low-ceiling AoE Attack; skip and do not...",
         "card-dagger-spray.md",
         NativeCategory.CARD,
         "CARD.DAGGER_SPRAY",
@@ -3171,7 +2844,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/dagger-throw",
         "CARD.DAGGER_THROW",
-        "`CARD.DAGGER_THROW`: early Attack cycling a card and Sly...",
         "card-dagger-throw.md",
         NativeCategory.CARD,
         "CARD.DAGGER_THROW",
@@ -3180,7 +2852,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/echoing-slash",
         "CARD.ECHOING_SLASH",
-        "`CARD.ECHOING_SLASH`: AoE Attack trap; do not draft or buy...",
         "card-echoing-slash.md",
         NativeCategory.CARD,
         "CARD.ECHOING_SLASH",
@@ -3189,7 +2860,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/envenom",
         "CARD.ENVENOM",
-        "`CARD.ENVENOM`: high-cost Rare Power needing Shiv density...",
         "card-envenom.md",
         NativeCategory.CARD,
         "CARD.ENVENOM",
@@ -3198,7 +2868,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/flechettes",
         "CARD.FLECHETTES",
-        "`CARD.FLECHETTES`: inconsistent Skill-count flat Attack; skip...",
         "card-flechettes.md",
         NativeCategory.CARD,
         "CARD.FLECHETTES",
@@ -3207,7 +2876,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/haze",
         "CARD.HAZE",
-        "`CARD.HAZE`: AoE Poison plus Weak in one card; top draft and...",
         "card-haze.md",
         NativeCategory.CARD,
         "CARD.HAZE",
@@ -3216,7 +2884,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/memento-mori",
         "CARD.MEMENTO_MORI",
-        "`CARD.MEMENTO_MORI`: discard-synergy lowest-HP Attack...",
         "card-memento-mori.md",
         NativeCategory.CARD,
         "CARD.MEMENTO_MORI",
@@ -3225,7 +2892,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/prepared",
         "CARD.PREPARED",
-        "`CARD.PREPARED`: 0-cost filter triggering Sly discards...",
         "card-prepared.md",
         NativeCategory.CARD,
         "CARD.PREPARED",
@@ -3234,7 +2900,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/serpent-form",
         "CARD.SERPENT_FORM",
-        "`CARD.SERPENT_FORM`: slow random per-play Power; skip over...",
         "card-serpent-form.md",
         NativeCategory.CARD,
         "CARD.SERPENT_FORM",
@@ -3243,7 +2908,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/slice",
         "CARD.SLICE",
-        "`CARD.SLICE`: 0-cost flat Attack costing a draw slot; skip...",
         "card-slice.md",
         NativeCategory.CARD,
         "CARD.SLICE",
@@ -3252,7 +2916,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/strangle",
         "CARD.STRANGLE",
-        "`CARD.STRANGLE`: single-turn play-count Attack; skip over...",
         "card-strangle.md",
         NativeCategory.CARD,
         "CARD.STRANGLE",
@@ -3261,7 +2924,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/card/sucker-punch",
         "CARD.SUCKER_PUNCH",
-        "`CARD.SUCKER_PUNCH`: flat Weak Attack redundant with core...",
         "card-sucker-punch.md",
         NativeCategory.CARD,
         "CARD.SUCKER_PUNCH",
@@ -3270,7 +2932,6 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/festive-popper",
         "RELIC.FESTIVE_POPPER",
-        "`RELIC.FESTIVE_POPPER` (Common): unscaling 9 Turn-1 AoE vs Shop...",
         "relic-festive-popper.md",
         NativeCategory.RELIC,
         "RELIC.FESTIVE_POPPER",
@@ -3279,10 +2940,65 @@ SOURCES: tuple[DocumentSource, ...] = (
     _doc(
         "guides/relic/petrified-toad",
         "RELIC.PETRIFIED_TOAD",
-        "`RELIC.PETRIFIED_TOAD` (Uncommon): needs empty slot; unscaling...",
         "relic-petrified-toad.md",
         NativeCategory.RELIC,
         "RELIC.PETRIFIED_TOAD",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/blight-strike",
+        "CARD.BLIGHT_STRIKE",
+        "card-blight-strike.md",
+        NativeCategory.CARD,
+        "CARD.BLIGHT_STRIKE",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/delay",
+        "CARD.DELAY",
+        "card-delay.md",
+        NativeCategory.CARD,
+        "CARD.DELAY",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/fear",
+        "CARD.FEAR",
+        "card-fear.md",
+        NativeCategory.CARD,
+        "CARD.FEAR",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/melancholy",
+        "CARD.MELANCHOLY",
+        "card-melancholy.md",
+        NativeCategory.CARD,
+        "CARD.MELANCHOLY",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/putrefy",
+        "CARD.PUTREFY",
+        "card-putrefy.md",
+        NativeCategory.CARD,
+        "CARD.PUTREFY",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/scourge",
+        "CARD.SCOURGE",
+        "card-scourge.md",
+        NativeCategory.CARD,
+        "CARD.SCOURGE",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/veilpiercer",
+        "CARD.VEILPIERCER",
+        "card-veilpiercer.md",
+        NativeCategory.CARD,
+        "CARD.VEILPIERCER",
         _ROLES_DECK_RUN,
     ),
 )

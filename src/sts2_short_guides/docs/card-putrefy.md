@@ -1,0 +1,1 @@
+`CARD.PUTREFY` (1E Uncommon Exhaust Skill): applies 2 (3+) `POWER.WEAK_POWER` and 2 (3+) `POWER.VULNERABLE_POWER`, then Exhausts. Premier all-act staple that softens heavy Elite and Boss swings while amplifying burst (`CARD.REAP`, `CARD.DEFILE`, `CARD.LETHALITY`) without clogging reshuffles—generally stronger than single-purpose `CARD.FEAR`.

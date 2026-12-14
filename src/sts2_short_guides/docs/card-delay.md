@@ -1,0 +1,1 @@
+`CARD.DELAY` (2E Uncommon Skill): gains 11 (13+) Block and grants +1 (+2+) Energy next turn. High-value all-act tempo stabilizer and strong rest-site Smith (+2 next-turn Energy cleanly funds `CARD.REAP`, `CARD.DEMESNE`, and `CARD.ERADICATE` while triggering `CARD.DANSE_MACABRE`). Generally more reliable across single-enemy fights than conditional Block like `CARD.MELANCHOLY`.

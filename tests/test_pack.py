@@ -6,10 +6,12 @@ import asyncio
 import json
 import os
 import re
+import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
 import httpx2 as httpx
+import pytest
 from sts2_harness.client import ModClient
 from sts2_harness.client import models as native
 from sts2_harness.client.models import NativeCategory
@@ -22,7 +24,22 @@ from sts2_harness.knowledge import MaterialRole, SkillRead, SubjectId
 from sts2_short_guides import SOURCES, entry_materials
 from sts2_short_guides.entry import main as cli_main
 
-DOCS_DIR = Path(__file__).resolve().parent.parent / "src" / "sts2_short_guides" / "docs"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DOCS_DIR = REPO_ROOT / "src" / "sts2_short_guides" / "docs"
+DUMP_CATALOG_SCRIPT = REPO_ROOT / "scripts" / "dump-native-catalog"
+GAME_ID_RE = re.compile(
+    r"\b(?:CARD|RELIC|POTION|POWER|MONSTER|EVENT|ENCOUNTER|ENCHANTMENT|CHARACTER|AFFLICTION|ORB)"
+    r"\.[A-Z0-9_]+\b"
+)
+CARD_ID_RE = re.compile(r"\bCARD\.[A-Z0-9_]+\b")
+CHARACTER_CARD_POOLS: dict[str, str] = {
+    "guides/character/ironclad": "IRONCLAD_CARD_POOL",
+    "guides/character/silent": "SILENT_CARD_POOL",
+    "guides/character/defect": "DEFECT_CARD_POOL",
+    "guides/character/regent": "REGENT_CARD_POOL",
+    "guides/character/necrobinder": "NECROBINDER_CARD_POOL",
+    "guides/character/fool": "FOOL_CARD_POOL",
+}
 
 EXPECTED_COMBAT_DOCS = frozenset(
     {
@@ -380,6 +397,21 @@ def test_documents_read_clean() -> None:
             view = await docs.read(SkillRead(id=source.id))
             body = view.text.body
             assert body.strip(), f"Empty doc: {source.id}"
+            first_line = next(
+                (line.strip() for line in body.splitlines() if line.strip()),
+                "",
+            )
+            compact_first = " ".join(first_line.split())
+            assert source.description, f"Empty description: {source.id}"
+            assert len(source.description) <= 80, (
+                f"Description exceeds 80 chars on {source.id}: {source.description!r}"
+            )
+            assert source.description.count("`") % 2 == 0, (
+                f"Unbalanced backticks in description on {source.id}: {source.description!r}"
+            )
+            assert compact_first.startswith(source.description.removesuffix("...")), (
+                f"Description drifted from doc first line on {source.id}: {source.description!r}"
+            )
             assert not NON_ENGLISH_RE.search(body), f"Non-English script in {source.id}"
             low = body.lower()
             for banned in BANNED_PHRASES:
@@ -759,6 +791,27 @@ def test_lookup_delivery_and_cli_forwarding() -> None:
             "guides/event/wood-carvings",
         }
 
+        necro_batch_lookup = await docs.lookup(
+            (
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.BLIGHT_STRIKE"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.DELAY"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.FEAR"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.MELANCHOLY"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.PUTREFY"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.SCOURGE"),
+                SubjectId(category=NativeCategory.CARD, definition_id="CARD.VEILPIERCER"),
+            )
+        )
+        assert {item.id for item in necro_batch_lookup} == {
+            "guides/card/blight-strike",
+            "guides/card/delay",
+            "guides/card/fear",
+            "guides/card/melancholy",
+            "guides/card/putrefy",
+            "guides/card/scourge",
+            "guides/card/veilpiercer",
+        }
+
         pruned_hits = await docs.lookup(
             (
                 SubjectId(category=NativeCategory.CARD, definition_id="CARD.HOLOGRAM"),
@@ -790,3 +843,82 @@ def test_lookup_delivery_and_cli_forwarding() -> None:
         assert len(captured_materials) == 1
         assert isinstance(captured_materials[0], EntryMaterials)
         assert captured_materials[0].settings.entry_documents_enabled is True
+
+
+def test_native_catalog_ids_and_pools() -> None:
+    proc = subprocess.run(
+        [str(DUMP_CATALOG_SCRIPT)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout).strip()
+        missing_prereq = "sts2.dll not found" in detail or "dotnet SDK 9.0+ is required" in detail
+        require_catalog = os.environ.get("STS2_REQUIRE_NATIVE_CATALOG") == "1" or bool(
+            os.environ.get("STS2_GAME_DIR")
+        )
+        if not missing_prereq or require_catalog:
+            raise AssertionError(f"Native catalog extraction failed: {detail}")
+        pytest.skip(f"Native sts2.dll catalog unavailable: {detail}")
+
+    catalog_path = Path(proc.stdout.strip())
+    raw = json.loads(catalog_path.read_text(encoding="utf-8"))
+    valid_ids = set(raw["ids"])
+    card_pools: dict[str, set[str]] = {
+        pool_name: set(cards) for pool_name, cards in raw["card_pools"].items()
+    }
+    assert valid_ids, "Native catalog returned zero ModelDb IDs"
+
+    banned_cards = card_pools.get("DEPRECATED_CARD_POOL", set()) | card_pools.get(
+        "MOCK_CARD_POOL", set()
+    )
+
+    missing_subjects: list[tuple[str, str]] = []
+    missing_refs: list[tuple[str, str]] = []
+    banned_refs: list[tuple[str, str]] = []
+    cross_class_refs: list[tuple[str, str, str]] = []
+
+    char_pool_sets: dict[str, set[str]] = {}
+    for guide_id, pool_name in CHARACTER_CARD_POOLS.items():
+        assert pool_name in card_pools, f"Missing expected card pool {pool_name} in sts2.dll"
+        char_pool_sets[guide_id] = card_pools[pool_name]
+
+    for source in SOURCES:
+        for subj in source.subjects:
+            if subj.definition_id not in valid_ids:
+                missing_subjects.append((source.id, subj.definition_id))
+            elif subj.definition_id in banned_cards:
+                banned_refs.append((source.id, subj.definition_id))
+
+        body = source.path.read_text(encoding="utf-8")
+        for match in GAME_ID_RE.finditer(body):
+            game_id = match.group(0)
+            if game_id not in valid_ids:
+                missing_refs.append((source.id, game_id))
+            elif game_id in banned_cards:
+                banned_refs.append((source.id, game_id))
+
+        own_pool = char_pool_sets.get(source.id)
+        if own_pool is not None:
+            other_class_cards = {
+                card_id: other_guide
+                for other_guide, other_cards in char_pool_sets.items()
+                if other_guide != source.id
+                for card_id in other_cards
+                if card_id not in own_pool
+            }
+            for match in CARD_ID_RE.finditer(body):
+                card_id = match.group(0)
+                if card_id in other_class_cards:
+                    cross_class_refs.append((source.id, card_id, other_class_cards[card_id]))
+
+    assert not missing_subjects, (
+        f"Unknown SubjectIds not in sts2.dll: {sorted(set(missing_subjects))}"
+    )
+    assert not missing_refs, f"Unknown game IDs referenced in docs: {sorted(set(missing_refs))}"
+    assert not banned_refs, f"Deprecated/mock cards referenced in docs: {sorted(set(banned_refs))}"
+    assert not cross_class_refs, (
+        f"Character guides referencing another character's exclusive cards: "
+        f"{sorted(set(cross_class_refs))}"
+    )

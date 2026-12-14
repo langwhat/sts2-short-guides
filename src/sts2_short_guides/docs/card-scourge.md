@@ -1,0 +1,1 @@
+`CARD.SCOURGE` (1E Common Skill): applies 13 (16+) `POWER.DOOM_POWER` and draws 1 (2+) card. Unupgraded it spends 1 Energy for zero net draw and delayed damage that checks *after* enemies attack; weigh it against Energy or recursion engines (`CARD.INVOKE`, `CARD.DREDGE`, `CARD.DELAY`, `CARD.PUTREFY`) unless building around Doom or planning an upgrade for net draw.

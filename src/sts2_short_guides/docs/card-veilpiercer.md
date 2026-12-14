@@ -1,0 +1,1 @@
+`CARD.VEILPIERCER` (1E Uncommon Attack): deals 10 (13+) damage and reduces the next Ethereal card you play to 0 Energy. High-tempo Act 1-3 accelerator that pairs solid frontload with 1-3 Energy discounts on `CARD.DEMESNE`, `CARD.DEFILE`, `CARD.DEFY`, `CARD.ENFEEBLING_TOUCH`, or `CARD.PARSE`.
