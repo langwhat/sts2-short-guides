@@ -1882,6 +1882,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         _ROLES_DECK_RUN,
     ),
     _doc(
+        "guides/card/trick-shot",
+        "CARD.TRICK_SHOT",
+        "card-trick-shot.md",
+        NativeCategory.CARD,
+        "CARD.TRICK_SHOT",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
         "guides/card/true-grit",
         "CARD.TRUE_GRIT",
         "card-true-grit.md",
@@ -1930,6 +1938,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         _ROLES_DECK_RUN,
     ),
     _doc(
+        "guides/card/uproot",
+        "CARD.UPROOT",
+        "card-uproot.md",
+        NativeCategory.CARD,
+        "CARD.UPROOT",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
         "guides/card/violent-chord",
         "CARD.VIOLENT_CHORD",
         "card-violent-chord.md",
@@ -1962,11 +1978,27 @@ SOURCES: tuple[DocumentSource, ...] = (
         _ROLES_DECK_RUN,
     ),
     _doc(
+        "guides/card/wah-blast",
+        "CARD.WAH_BLAST",
+        "card-wah-blast.md",
+        NativeCategory.CARD,
+        "CARD.WAH_BLAST",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
         "guides/card/wah-cho",
         "CARD.WAH_CHO",
         "card-wah-cho.md",
         NativeCategory.CARD,
         "CARD.WAH_CHO",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/wah-cho-ki",
+        "CARD.WAH_CHO_KI",
+        "card-wah-cho-ki.md",
+        NativeCategory.CARD,
+        "CARD.WAH_CHO_KI",
         _ROLES_DECK_RUN,
     ),
     _doc(
@@ -2007,6 +2039,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         "card-whirlwind.md",
         NativeCategory.CARD,
         "CARD.WHIRLWIND",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/wrest",
+        "CARD.WREST",
+        "card-wrest.md",
+        NativeCategory.CARD,
+        "CARD.WREST",
         _ROLES_DECK_RUN,
     ),
     _doc(
