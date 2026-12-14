@@ -274,6 +274,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         _ROLES_DECK_RUN,
     ),
     _doc(
+        "guides/card/anguish",
+        "CARD.ANGUISH",
+        "card-anguish.md",
+        NativeCategory.CARD,
+        "CARD.ANGUISH",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
         "guides/card/armaments",
         "CARD.ARMAMENTS",
         "card-armaments.md",
@@ -770,6 +778,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         _ROLES_DECK_RUN,
     ),
     _doc(
+        "guides/card/encore",
+        "CARD.ENCORE",
+        "card-encore.md",
+        NativeCategory.CARD,
+        "CARD.ENCORE",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
         "guides/card/end-of-days",
         "CARD.END_OF_DAYS",
         "card-end-of-days.md",
@@ -783,6 +799,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         "card-ennui.md",
         NativeCategory.CARD,
         "CARD.ENNUI",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/epic-retrieval",
+        "CARD.EPIC_RETRIEVAL",
+        "card-epic-retrieval.md",
+        NativeCategory.CARD,
+        "CARD.EPIC_RETRIEVAL",
         _ROLES_DECK_RUN,
     ),
     _doc(
@@ -994,6 +1018,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         _ROLES_DECK_RUN,
     ),
     _doc(
+        "guides/card/harmonic-shield",
+        "CARD.HARMONIC_SHIELD",
+        "card-harmonic-shield.md",
+        NativeCategory.CARD,
+        "CARD.HARMONIC_SHIELD",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
         "guides/card/haunt",
         "CARD.HAUNT",
         "card-haunt.md",
@@ -1031,6 +1063,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         "card-hidden-cache.md",
         NativeCategory.CARD,
         "CARD.HIDDEN_CACHE",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/hidden-roots",
+        "CARD.HIDDEN_ROOTS",
+        "card-hidden-roots.md",
+        NativeCategory.CARD,
+        "CARD.HIDDEN_ROOTS",
         _ROLES_DECK_RUN,
     ),
     _doc(
@@ -1106,6 +1146,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         _ROLES_DECK_RUN,
     ),
     _doc(
+        "guides/card/ki-verse",
+        "CARD.KI_VERSE",
+        "card-ki-verse.md",
+        NativeCategory.CARD,
+        "CARD.KI_VERSE",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
         "guides/card/ki-whip",
         "CARD.KI_WHIP",
         "card-ki-whip.md",
@@ -1154,6 +1202,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         _ROLES_DECK_RUN,
     ),
     _doc(
+        "guides/card/lullaby",
+        "CARD.LULLABY",
+        "card-lullaby.md",
+        NativeCategory.CARD,
+        "CARD.LULLABY",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
         "guides/card/make-it-so",
         "CARD.MAKE_IT_SO",
         "card-make-it-so.md",
@@ -1191,6 +1247,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         "card-mayhem.md",
         NativeCategory.CARD,
         "CARD.MAYHEM",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/melodic-shot",
+        "CARD.MELODIC_SHOT",
+        "card-melodic-shot.md",
+        NativeCategory.CARD,
+        "CARD.MELODIC_SHOT",
         _ROLES_DECK_RUN,
     ),
     _doc(
@@ -1255,6 +1319,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         "card-mythic-form.md",
         NativeCategory.CARD,
         "CARD.MYTHIC_FORM",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/nail",
+        "CARD.NAIL",
+        "card-nail.md",
+        NativeCategory.CARD,
+        "CARD.NAIL",
         _ROLES_DECK_RUN,
     ),
     _doc(
@@ -1383,6 +1455,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         "card-quiver.md",
         NativeCategory.CARD,
         "CARD.QUIVER",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/card/rain-shot",
+        "CARD.RAIN_SHOT",
+        "card-rain-shot.md",
+        NativeCategory.CARD,
+        "CARD.RAIN_SHOT",
         _ROLES_DECK_RUN,
     ),
     _doc(
@@ -2578,6 +2658,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         _ROLES_DECK_RUN,
     ),
     _doc(
+        "guides/relic/conductors-baton",
+        "RELIC.CONDUCTORS_BATON",
+        "relic-conductors-baton.md",
+        NativeCategory.RELIC,
+        "RELIC.CONDUCTORS_BATON",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
         "guides/relic/data-disk",
         "RELIC.DATA_DISK",
         "relic-data-disk.md",
@@ -2591,6 +2679,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         "relic-exercise-mat.md",
         NativeCategory.RELIC,
         "RELIC.EXERCISE_MAT",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/relic/fertilizer",
+        "RELIC.FERTILIZER",
+        "relic-fertilizer.md",
+        NativeCategory.RELIC,
+        "RELIC.FERTILIZER",
         _ROLES_DECK_RUN,
     ),
     _doc(
@@ -2775,6 +2871,14 @@ SOURCES: tuple[DocumentSource, ...] = (
         "relic-toolbox.md",
         NativeCategory.RELIC,
         "RELIC.TOOLBOX",
+        _ROLES_DECK_RUN,
+    ),
+    _doc(
+        "guides/relic/twine",
+        "RELIC.TWINE",
+        "relic-twine.md",
+        NativeCategory.RELIC,
+        "RELIC.TWINE",
         _ROLES_DECK_RUN,
     ),
     _doc(
